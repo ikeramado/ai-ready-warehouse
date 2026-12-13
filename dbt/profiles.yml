@@ -1,0 +1,17 @@
+sano:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('SANO_DUCKDB') }}"
+      # Set when DuckDB opens, because the attach below already needs the extension. It is
+      # installed by scripts/duckdb_extensions.sh and loaded on the attach, never installed here:
+      # so no `extensions` key, which would call INSTALL.
+      config_options:
+        extension_directory: "{{ env_var('SANO_DUCKDB_EXTENSIONS') }}"
+        autoinstall_known_extensions: false
+      attach:
+        - path: "{{ env_var('SANO_PG_URI') }}"
+          alias: pg
+          type: postgres
+          read_only: true

@@ -1,0 +1,150 @@
+{
+  "measured_at": "2026-12-12",
+  "source": {
+    "trips": {
+      "file": "fhvhv_tripdata_2026-07.parquet",
+      "sha256": "8da280d9d23813aae02a6e1d1d1caa8b96eb5e8d38efcbc9a570faf1e418f5a8"
+    },
+    "zones": {
+      "file": "taxi_zone_lookup.csv",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    }
+  },
+  "rows_raw": 20921249,
+  "readings": [
+    {
+      "id": "uber_shared",
+      "question": "uber_shared_trips",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+      "base": 163473,
+      "other_sql": "SELECT count(*) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND t.shared_request_flag = 'Y'",
+      "other": 286905,
+      "change_pct": 75.50604687012535,
+      "changed": true,
+      "settled_by": "matched with another passenger"
+    },
+    {
+      "id": "lyft_shared",
+      "question": "lyft_shared_trips",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+      "base": 2545,
+      "other_sql": "SELECT count(*) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND t.shared_match_flag = 'Y'",
+      "other": 2340,
+      "change_pct": 8.055009823182711,
+      "changed": true,
+      "settled_by": "requested a shared ride"
+    },
+    {
+      "id": "uber_miles_in_city",
+      "question": "uber_avg_trip_miles",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "base": 5.033571152440965,
+      "other_sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND NOT (coalesce(t.pu_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false) OR coalesce(t.do_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false))",
+      "other": 4.460790861277364,
+      "change_pct": 11.37920323001371,
+      "changed": true,
+      "settled_by": null
+    },
+    {
+      "id": "lyft_miles_in_city",
+      "question": "lyft_avg_trip_miles",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "base": 4.742620916336274,
+      "other_sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND NOT (coalesce(t.pu_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false) OR coalesce(t.do_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false))",
+      "other": 4.103509656210809,
+      "change_pct": 13.475908604122324,
+      "changed": true,
+      "settled_by": null
+    },
+    {
+      "id": "uber_minutes_in_city",
+      "question": "uber_avg_trip_minutes",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "base": 19.755295941679293,
+      "other_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND NOT (coalesce(t.pu_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false) OR coalesce(t.do_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false))",
+      "other": 18.855451505583304,
+      "change_pct": 4.554952954146929,
+      "changed": true,
+      "settled_by": null
+    },
+    {
+      "id": "lyft_minutes_in_city",
+      "question": "lyft_avg_trip_minutes",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "base": 18.78654952132675,
+      "other_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND NOT (coalesce(t.pu_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false) OR coalesce(t.do_location_id IN (SELECT location_id FROM tlc.zones WHERE borough = 'Unknown' OR zone = 'Outside of NYC'), false))",
+      "other": 17.767908772024477,
+      "change_pct": 5.422181162889437,
+      "changed": true,
+      "settled_by": null
+    },
+    {
+      "id": "uber_minutes_by_clock",
+      "question": "uber_avg_trip_minutes",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "base": 19.755295941679353,
+      "other_sql": "SELECT avg((date_diff('microsecond', t.pickup_datetime, t.dropoff_datetime) / 1000000.0) / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "other": 19.75535113587913,
+      "change_pct": 0.0002793893847030803,
+      "changed": false,
+      "settled_by": null
+    },
+    {
+      "id": "lyft_minutes_by_clock",
+      "question": "lyft_avg_trip_minutes",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "base": 18.78654952132684,
+      "other_sql": "SELECT avg((date_diff('microsecond', t.pickup_datetime, t.dropoff_datetime) / 1000000.0) / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "other": 18.439104268261527,
+      "change_pct": 1.8494362292068953,
+      "changed": true,
+      "settled_by": null
+    },
+    {
+      "id": "uber_pay_by_dropoff_day",
+      "question": "uber_driver_pay_july_15",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "base": 11198393.340000553,
+      "other_sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND t.dropoff_datetime >= '2026-07-15' AND t.dropoff_datetime < '2026-07-16'",
+      "other": 11141948.32000052,
+      "change_pct": 0.5040456991130327,
+      "changed": false,
+      "settled_by": "picked up on 15 July"
+    },
+    {
+      "id": "lyft_pay_by_dropoff_day",
+      "question": "lyft_driver_pay_july_15",
+      "tolerance_pct": 1.0,
+      "base_sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "base": 3346701.089999998,
+      "other_sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND t.dropoff_datetime >= '2026-07-15' AND t.dropoff_datetime < '2026-07-16'",
+      "other": 3321258.610000005,
+      "change_pct": 0.7602256465632852,
+      "changed": false,
+      "settled_by": "picked up on 15 July"
+    }
+  ],
+  "counts": {
+    "uber": {
+      "trips": 15215374,
+      "outside_city": 693826,
+      "matched_not_requested": 0,
+      "clock_differs": 553
+    },
+    "lyft": {
+      "trips": 5705875,
+      "outside_city": 285374,
+      "matched_not_requested": 2255,
+      "clock_differs": 621708
+    }
+  }
+}

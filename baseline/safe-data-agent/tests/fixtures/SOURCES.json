@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "file": "fhvhv_2026-07_sample.parquet",
+      "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-07.parquet",
+      "source_sha256": "8da280d9d23813aae02a6e1d1d1caa8b96eb5e8d38efcbc9a570faf1e418f5a8",
+      "source_size_bytes": 511176663,
+      "license_name": "NYC Open Data Law (NYC Administrative Code, Title 23, Chapter 5)",
+      "license_url": "https://www.nyc.gov/opendata/get-started/what-is-open-data-",
+      "selection_rule": "For each licence in HV0003, HV0005, in that order, the first 1000 rows of that licence (hvfhs_license_num) in the source file's order; every column and type kept.",
+      "sha256": "531397b04919e9d130000369a80ad8c1e66a44c3cc8a9da89b6961f705777346",
+      "rows": 2000
+    },
+    {
+      "file": "taxi_zone_lookup.csv",
+      "source_url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+      "source_sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "source_size_bytes": 12331,
+      "license_name": "NYC Open Data Law (NYC Administrative Code, Title 23, Chapter 5)",
+      "license_url": "https://www.nyc.gov/opendata/get-started/what-is-open-data-",
+      "selection_rule": "The whole file, copied unchanged.",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "rows": 265
+    }
+  ]
+}

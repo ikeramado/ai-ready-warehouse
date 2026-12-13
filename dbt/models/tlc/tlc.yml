@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: trips
+    description: The July 2026 trips that are not impossible (docs/quarantine.md).
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: hvfhs_license_num
+        data_type: varchar
+      - name: dispatching_base_num
+        data_type: varchar
+      - name: originating_base_num
+        data_type: varchar
+      - name: request_datetime
+        data_type: timestamp
+      - name: on_scene_datetime
+        data_type: timestamp
+      - name: pickup_datetime
+        data_type: timestamp
+      - name: dropoff_datetime
+        data_type: timestamp
+      - name: pu_location_id
+        data_type: integer
+      - name: do_location_id
+        data_type: integer
+      - name: trip_miles
+        data_type: double
+      - name: trip_time
+        data_type: bigint
+      - name: base_passenger_fare
+        data_type: double
+      - name: tolls
+        data_type: double
+      - name: bcf
+        data_type: double
+      - name: sales_tax
+        data_type: double
+      - name: congestion_surcharge
+        data_type: double
+      - name: airport_fee
+        data_type: double
+      - name: tips
+        data_type: double
+      - name: driver_pay
+        data_type: double
+      - name: shared_request_flag
+        data_type: varchar
+      - name: shared_match_flag
+        data_type: varchar
+      - name: access_a_ride_flag
+        data_type: varchar
+      - name: wav_request_flag
+        data_type: varchar
+      - name: wav_match_flag
+        data_type: varchar
+      - name: cbd_congestion_fee
+        data_type: double
+  - name: zones
+    description: The TLC taxi zone lookup, unchanged.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: location_id
+        data_type: integer
+      - name: borough
+        data_type: varchar
+      - name: zone
+        data_type: varchar
+      - name: service_zone
+        data_type: varchar

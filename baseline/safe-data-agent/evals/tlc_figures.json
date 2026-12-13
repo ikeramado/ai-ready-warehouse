@@ -1,0 +1,60 @@
+{
+  "uber_trips": {
+    "description": "Uber dispatched trips, July 2026",
+    "url": "https://data.cityofnewyork.us/resource/2v9c-2k7f.json?%24where=year+%3D+2026+AND+month+%3D+7+AND+base_license_number+in%28%27UBER%27%2C%27LYFT%27%29&%24limit=5000",
+    "query": "year=2026, month=7, base_license_number in (UBER, LYFT)",
+    "fetched": "2026-12-02",
+    "field": "total_dispatched_trips",
+    "raw": "15215374",
+    "value": 15215374
+  },
+  "uber_shared": {
+    "description": "Uber dispatched shared trips, July 2026",
+    "url": "https://data.cityofnewyork.us/resource/2v9c-2k7f.json?%24where=year+%3D+2026+AND+month+%3D+7+AND+base_license_number+in%28%27UBER%27%2C%27LYFT%27%29&%24limit=5000",
+    "query": "year=2026, month=7, base_license_number in (UBER, LYFT)",
+    "fetched": "2026-12-02",
+    "field": "total_dispatched_shared_trips",
+    "raw": "163473",
+    "value": 163473
+  },
+  "lyft_trips": {
+    "description": "Lyft dispatched trips, July 2026",
+    "url": "https://data.cityofnewyork.us/resource/2v9c-2k7f.json?%24where=year+%3D+2026+AND+month+%3D+7+AND+base_license_number+in%28%27UBER%27%2C%27LYFT%27%29&%24limit=5000",
+    "query": "year=2026, month=7, base_license_number in (UBER, LYFT)",
+    "fetched": "2026-12-02",
+    "field": "total_dispatched_trips",
+    "raw": "5705875",
+    "value": 5705875
+  },
+  "lyft_shared": {
+    "description": "Lyft dispatched shared trips, July 2026",
+    "url": "https://data.cityofnewyork.us/resource/2v9c-2k7f.json?%24where=year+%3D+2026+AND+month+%3D+7+AND+base_license_number+in%28%27UBER%27%2C%27LYFT%27%29&%24limit=5000",
+    "query": "year=2026, month=7, base_license_number in (UBER, LYFT)",
+    "fetched": "2026-12-02",
+    "field": "total_dispatched_shared_trips",
+    "raw": "2545",
+    "value": 2545
+  },
+  "data_checks": {
+    "trips_per_day": {
+      "description": "Uber plus Lyft trips per day against the monthly report's trips per day (market-wide, FHV - High Volume)",
+      "computed": 674879.0,
+      "published": 674877.0,
+      "diff_pct": 0.0003,
+      "gating": true,
+      "url": "https://www.nyc.gov/assets/tlc/downloads/csv/data_reports_monthly.csv",
+      "query": "row 2026-07, FHV - High Volume",
+      "fetched": "2026-12-02"
+    },
+    "avg_minutes_per_trip": {
+      "description": "Uber plus Lyft average trip minutes against the monthly report's average minutes per trip",
+      "computed": 19.4911,
+      "published": 19.0,
+      "diff_pct": 2.5847,
+      "gating": false,
+      "url": "https://www.nyc.gov/assets/tlc/downloads/csv/data_reports_monthly.csv",
+      "query": "row 2026-07, FHV - High Volume",
+      "fetched": "2026-12-02"
+    }
+  }
+}

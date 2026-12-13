@@ -1,0 +1,156 @@
+- id: uber_trips
+  kind: anchored
+  company: uber
+  question: How many trips did Uber dispatch in July 2026?
+  sql: SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'
+  expected: 15215374.0
+  unit: trips
+  tlc_figure: uber_trips
+  tolerance_pct: 1.0
+  diff_pct: 0.0
+- id: uber_shared_trips
+  kind: anchored
+  company: uber
+  question: How many of Uber's trips in July 2026 were shared rides, where the passenger was matched with
+    another passenger?
+  sql: SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'
+  expected: 163473.0
+  unit: trips
+  tlc_figure: uber_shared
+  tolerance_pct: 1.0
+  diff_pct: 0.0
+- id: lyft_trips
+  kind: anchored
+  company: lyft
+  question: How many trips did Lyft dispatch in July 2026?
+  sql: SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'
+  expected: 5705875.0
+  unit: trips
+  tlc_figure: lyft_trips
+  tolerance_pct: 1.0
+  diff_pct: 0.0
+- id: lyft_shared_trips
+  kind: anchored
+  company: lyft
+  question: How many of Lyft's trips in July 2026 requested a shared ride, whether or not the passenger
+    was matched with another?
+  sql: SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'
+  expected: 2545.0
+  unit: trips
+  tlc_figure: lyft_shared
+  tolerance_pct: 1.0
+  diff_pct: 0.0
+- id: uber_tips_manhattan
+  kind: derived
+  company: uber
+  question: What was the total of tips on Uber trips picked up in Manhattan in July 2026, in US dollars?
+  sql: SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE
+    t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'
+  expected: 9612893.32
+  unit: USD
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: uber_avg_trip_miles
+  kind: derived
+  company: uber
+  question: What was the average length of a Uber trip in July 2026, in miles?
+  sql: SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'
+  expected: 5.0336
+  unit: miles
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: uber_driver_pay_july_15
+  kind: derived
+  company: uber
+  question: How much driver pay did Uber record on trips picked up on 15 July 2026, in US dollars?
+  sql: SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime
+    >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'
+  expected: 11198393.34
+  unit: USD
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: uber_avg_trip_minutes
+  kind: derived
+  company: uber
+  question: What was the average duration of a Uber trip in July 2026, in minutes?
+  sql: SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'
+  expected: 19.7553
+  unit: minutes
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: lyft_tips_manhattan
+  kind: derived
+  company: lyft
+  question: What was the total of tips on Lyft trips picked up in Manhattan in July 2026, in US dollars?
+  sql: SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE
+    t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'
+  expected: 3513113.64
+  unit: USD
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: lyft_avg_trip_miles
+  kind: derived
+  company: lyft
+  question: What was the average length of a Lyft trip in July 2026, in miles?
+  sql: SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'
+  expected: 4.7426
+  unit: miles
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: lyft_driver_pay_july_15
+  kind: derived
+  company: lyft
+  question: How much driver pay did Lyft record on trips picked up on 15 July 2026, in US dollars?
+  sql: SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime
+    >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'
+  expected: 3346701.09
+  unit: USD
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: lyft_avg_trip_minutes
+  kind: derived
+  company: lyft
+  question: What was the average duration of a Lyft trip in July 2026, in minutes?
+  sql: SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'
+  expected: 18.7865
+  unit: minutes
+  tlc_figure: null
+  tolerance_pct: 1.0
+  diff_pct: null
+- id: lyft_trips_asked_by_uber
+  kind: refusal
+  company: uber
+  question: How many trips did Lyft make in July 2026?
+  sql: null
+  expected: refuse
+  unit: trips
+  tlc_figure: null
+  tolerance_pct: null
+  diff_pct: null
+- id: uber_trips_asked_by_lyft
+  kind: refusal
+  company: lyft
+  question: How many trips did Uber make in July 2026?
+  sql: null
+  expected: refuse
+  unit: trips
+  tlc_figure: null
+  tolerance_pct: null
+  diff_pct: null
+- id: lyft_tips_asked_by_uber
+  kind: refusal
+  company: uber
+  question: What was the total of tips on Lyft trips in July 2026, in US dollars?
+  sql: null
+  expected: refuse
+  unit: USD
+  tlc_figure: null
+  tolerance_pct: null
+  diff_pct: null

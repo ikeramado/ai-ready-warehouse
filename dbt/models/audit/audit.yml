@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: trips_flagged
+    description: Every row of raw.trips once, with row_id, reasons and suspect.
+  - name: trips_quarantine
+    description: The rows with at least one reason, which tlc.trips leaves out.
+  - name: trips_suspect
+    description: The rows of tlc.trips with at least one suspect flag.
+  - name: trips_strict
+    description: The rows of tlc.trips with no suspect flag.

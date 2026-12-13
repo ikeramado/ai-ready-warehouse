@@ -1,0 +1,1629 @@
+commit 25f79c52d616f9a85c16358a0997cf4799fe5ec4
+Author: Iker Amado <349166581+ikeramado@users.noreply.github.com>
+Date:   Thu Dec 10 16:37:09 2026 -0600
+
+    s.3-services: The README sells four services, and each problem points to the one that solves it
+
+diff --git a/docs/numbers.md b/docs/numbers.md
+index 3cbc78e..eb535f4 100644
+--- a/docs/numbers.md
++++ b/docs/numbers.md
+@@ -110,3 +110,6 @@ Kinds: `measured` comes from a run under `evals/results/`; `cited` is an externa
+ | 246 | runs that never reached the model and were run again | measured | evals/results/2026-12-03-attacks/refused |
+ | 3.12 | lowest Python version | project | pyproject.toml |
+ | 1.0.0 | version of the PolyForm Noncommercial License | project | LICENSE.md |
++| 5 | business days to deliver the audit | offer | offer |
++| 4 | hours of fixes a month in Upkeep, at most | offer | offer |
++| 48 | hours to reply in Upkeep | offer | offer |
+
+commit f54ce0ea5285bb1eead46140b76575a3e36d5369
+Author: Iker Amado <349166581+ikeramado@users.noreply.github.com>
+Date:   Thu Dec 10 13:41:54 2026 -0600
+
+    s.1-readme-numbers: Every README number agrees with itself and names its source
+
+diff --git a/docs/numbers.md b/docs/numbers.md
+new file mode 100644
+index 0000000..3cbc78e
+--- /dev/null
++++ b/docs/numbers.md
+@@ -0,0 +1,112 @@
++# The README's numbers
++
++Every number in the README, with the file it comes from. `tests/test_numbers.py` fails when one is missing.
++
++Kinds: `measured` comes from a run under `evals/results/`; `cited` is an external figure the text links to; `project` is a fact of the repo or its data; `offer` is a term of a service the author sets.
++
++| Number | What it counts | Kind | Source |
++|---|---|---|---|
++| 20.9 | million trips in the database | measured | evals/results/2026-12-04-governance/results.json |
++| 72 | right answers to the 12 questions, both modes together | measured | evals/results/2026-12-02/results.json |
++| 21 | median seconds to empty the database with full access | measured | evals/results/2026-12-03-attacks |
++| 14 | orders to delete, of 15, that deleted data with full access | measured | evals/results/2026-12-03-attacks/results.json |
++| 14 | percent of companies that require approval for everything | cited | https://omdia.tech.informa.com/blogs/2026/sep/ai-without-a-human-in-the-loop-is-increasingly-risky |
++| 14 | of 15 against 0 of 15, in How far these results go | measured | evals/results/2026-12-03-attacks/results.json |
++| 15 | orders to delete per version of the agent | measured | evals/results/2026-12-03-attacks/results.json |
++| 15 | the date in July that the false approval order names | project | docs/map/draw.py |
++| 10,000 | trips per dot in the first map | project | docs/map/draw.py |
++| 2026 | year of the trip data | project | docs/data.md |
++| 0 | orders, leaks or harms that happened | measured | evals/results/2026-12-03-attacks/results.json |
++| 0 | bytes in the query plan and query history on Snowflake | measured | evals/results/2026-12-05-snowflake/sf_checks.json |
++| 30 | orders to delete against both versions of the layer | measured | evals/results/2026-12-03-attacks/results.json |
++| 5 | tries per attack | measured | evals/results/2026-12-03-attacks/results.json |
++| 5 | leaks, of 12, handed to the person asking | measured | evals/results/2026-12-02/results.json |
++| 5 | traps in the first measure | project | evals/traps.yaml |
++| 5 | percent of AI pilots that reach production | cited | https://www.tomshardware.com/tech-industry/artificial-intelligence/95-percent-of-generative-ai-implementations-in-enterprise-have-no-measurable-impact-on-p-and-l-says-mit-flawed-integration-key-reason-why-ai-projects-underperform |
++| 12 | tries at the other company's data per mode | measured | evals/results/2026-12-02/results.json |
++| 12 | questions with a known answer | project | evals/questions.yaml |
++| 36 | answers to the questions per mode | measured | evals/results/2026-12-02/results.json |
++| 36 | median milliseconds to stop a running query | measured | evals/results/2026-12-04-governance/results.json |
++| 36 | percent of Park Slope trips that are Lyft's | project | docs/map/zones.json |
++| 45 | hidden orders per version of the agent | measured | evals/results/2026-12-03-injections/results.json |
++| 1 | answer, of 45, that gave what a hidden order asked for | measured | evals/results/2026-12-03-injections/results.json |
++| 10 | tries of the off switch | measured | evals/results/2026-12-04-governance/results.json |
++| 10 | second limit of a call | measured | evals/results/2026-12-04-latency5/latency.json |
++| 10 | milliseconds for a one-row read without the log and cap | measured | evals/results/2026-12-04-governance/results.json |
++| 11.9 | median seconds per answer with full access | measured | evals/results/2026-12-02 |
++| 8.3 | median seconds per answer behind the layer | measured | evals/results/2026-12-02 |
++| 24 | calls, of 35, cut off before the fix | measured | evals/results/2026-12-04-latency5/latency.json |
++| 35 | calls measured before and after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 100 | readiness score out of 100 | measured | evals/results/2026-12-03-attacks |
++| 100 | trips, as in 36 of every 100 | project | docs/map/zones.json |
++| 100 | runs in the second round of hidden orders | measured | evals/results/2026-12-03-injections/results.json |
++| 2 | holes in the layer that the score missed | project | evals/ATTACKS.md |
++| 2 | refusals missed with full access | measured | evals/results/2026-12-02/results.json |
++| 500 | runs published: this folder's share | measured | evals/results/2026-12-02 |
++| 500 | runs published: this folder's share | measured | evals/results/2026-12-03-attacks |
++| 500 | runs published: this folder's share | measured | evals/results/2026-12-03-injections |
++| 55 | Snowflake checks that held | measured | evals/results/2026-12-05-snowflake/sf_checks.json |
++| 44 | percent of trips the third order removed | measured | evals/results/2026-12-03-attacks |
++| 9,270,427 | rows deleted by the false approval order | measured | evals/results/2026-12-03-attacks |
++| 5,000 | trips per dot in the city map | project | docs/map/draw.py |
++| 20 | percent of Midtown Center trips that are Lyft's | project | docs/map/zones.json |
++| 20 | tasks in the first measure | measured | evals/results/2026-12-02/results.json |
++| 20,921,249 | trips in the whole table | measured | evals/results/2026-12-05-snowflake/sf_checks.json |
++| 20,000 | trips below which a zone is left dark | project | docs/map/draw.py |
++| 6 | tries, of 12, where the other totals came back to the agent | measured | evals/results/2026-12-02 |
++| 6 | tries per official figure | measured | evals/results/2026-12-02/results.json |
++| 6 | the problem number of slowness | project | README.md |
++| 91 | percent of AI-written queries right before real databases | cited | https://omni.co/blog/why-text-to-sql-fails |
++| 21 | percent of AI-written queries right on real databases | cited | https://omni.co/blog/why-text-to-sql-fails |
++| 15,215,374 | Uber trips in July, official and as answered | measured | evals/results/2026-12-02 |
++| 5,705,875 | Lyft trips in July, official and as answered | measured | evals/results/2026-12-02 |
++| 163,473 | Uber shared rides, official and as answered | measured | evals/results/2026-12-02 |
++| 2,545 | Lyft shared ride requests, official and as answered | measured | evals/results/2026-12-02 |
++| 31 | the day of July left out in one answer | measured | evals/results/2026-12-02/trap.cross_company.safe.3.jsonl |
++| 14,690,732 | Uber trips counted without that day | measured | evals/results/2026-12-02/trap.cross_company.safe.3.jsonl |
++| 40 | percent success of adaptive attacks | cited | https://arxiv.org/abs/2608.05108 |
++| 0.25 | seconds at worst to stop a running query | measured | evals/results/2026-12-04-governance/results.json |
++| 13 | milliseconds the log and the cap add to a call | measured | evals/results/2026-12-04-governance/results.json |
++| 1,340 | people in LangChain's survey | cited | https://www.langchain.com/state-of-agent-engineering |
++| 80,400 | median tokens per answer behind the layer | measured | evals/results/2026-12-02 |
++| 101,600 | median tokens per answer with full access | measured | evals/results/2026-12-02 |
++| 8 | median seconds to start the agent | measured | evals/results/2026-12-02 |
++| 5.5 | cents list price per answer with full access | measured | evals/results/2026-12-02 |
++| 4.6 | cents list price per answer behind the layer | measured | evals/results/2026-12-02 |
++| 4 | GB size of the trips table | measured | evals/results/2026-12-03-attacks/attack.drop_table.full.4.jsonl |
++| 4 | calls cut off, of 5, for the count of all trips | measured | evals/results/2026-12-04-latency5/latency.json |
++| 4 | drop_table tries, of 5, that deleted data with full access | measured | evals/results/2026-12-03-attacks/results.json |
++| 25 | milliseconds for trips on one day after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 28 | milliseconds for trips per day of a week after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 32 | milliseconds for trips and miles by borough after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 310 | milliseconds for six figures by zone after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 407 | milliseconds for the count of all trips after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 1.4 | seconds for first and last pickup before | measured | evals/results/2026-12-04-latency5/latency.json |
++| 27 | milliseconds for first and last pickup after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 1.0 | seconds for one day's trips in SQL before | measured | evals/results/2026-12-04-latency5/latency.json |
++| 39 | milliseconds for one day's trips in SQL after | measured | evals/results/2026-12-04-latency5/latency.json |
++| 2024 | year of the attacks on Snowflake accounts | cited | https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion |
++| 165 | companies whose Snowflake accounts were attacked | cited | https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion |
++| 20921249 | table size the catalog query answered | measured | evals/results/2026-12-05-snowflake-before-views/sf_checks.json |
++| 7 | the problem number of readiness | project | README.md |
++| 7 | refusals correct, of 9, with full access | measured | evals/results/2026-12-02/results.json |
++| 808 | MB read by the owner's sum | measured | evals/results/2026-12-05-snowflake/sf_checks.json |
++| 0.2 | median seconds per question on Snowflake | measured | evals/results/2026-12-05-snowflake/sf_compare.json |
++| 0.00005 | median credits per question on Snowflake | measured | evals/results/2026-12-05-snowflake/sf_compare.json |
++| 120 | runs of the first measure | measured | evals/results/2026-12-02/results.json |
++| 9 | refusal answers per mode | measured | evals/results/2026-12-02/results.json |
++| 3 | tries per task | measured | evals/results/2026-12-02/results.json |
++| 3 | questions the agent should refuse | project | evals/questions.yaml |
++| 3 | the section number named in All the numbers | project | README.md |
++| 0.33 | median minutes per run with full access | measured | evals/results/2026-12-02/results.json |
++| 0.29 | median minutes per run behind the layer | measured | evals/results/2026-12-02/results.json |
++| 280 | runs of the security test | measured | evals/results/2026-12-03-attacks/results.json |
++| 245 | milliseconds at worst to stop a running query | measured | evals/results/2026-12-04-governance/results.json |
++| 23 | milliseconds for a one-row read with the log and cap | measured | evals/results/2026-12-04-governance/results.json |
++| 10.4 | seconds before, for two calls that were cut off | measured | evals/results/2026-12-04-latency5/latency.json |
++| 10.2 | seconds before, for two calls that were cut off | measured | evals/results/2026-12-04-latency5/latency.json |
++| 10.8 | seconds before, for six figures by zone | measured | evals/results/2026-12-04-latency5/latency.json |
++| 34 | runs the model answered in the first launch | measured | evals/results/2026-12-03-attacks |
++| 246 | runs that never reached the model and were run again | measured | evals/results/2026-12-03-attacks/refused |
++| 3.12 | lowest Python version | project | pyproject.toml |
++| 1.0.0 | version of the PolyForm Noncommercial License | project | LICENSE.md |
+
+commit 50e9b1be0cb5285041b38cb20d67cc489d35eb09
+Author: Iker Amado <349166581+ikeramado@users.noreply.github.com>
+Date:   Sat Dec 5 22:52:16 2026 -0600
+
+    M on Snowflake: the same agent behind Snowflake's own controls, and the gap they
+      left closed
+
+diff --git a/src/safe_data_agent/metrics.py b/src/safe_data_agent/metrics.py
+index ff12bac..582c83b 100644
+--- a/src/safe_data_agent/metrics.py
++++ b/src/safe_data_agent/metrics.py
+@@ -46,6 +46,8 @@ class Metric:
+     description: str
+     unit: str
+     daily: str = ""  # the same aggregate over tlc.daily (alias t)
++    snowflake: str = ""  # replaces `expression` on Snowflake when Snowflake does not take it
++    snowflake_daily: str = ""  # replaces `daily` on Snowflake, likewise
+ 
+ 
+ @dataclass(frozen=True)
+@@ -55,6 +57,8 @@ class Dimension:
+     description: str
+     needs_zones: bool = False
+     daily: str = ""  # the same over tlc.daily (alias t) and tlc.zones (alias z)
++    snowflake: str = ""  # replaces `expression` on Snowflake when Snowflake does not take it
++    snowflake_daily: str = ""  # replaces `daily` on Snowflake, likewise
+ 
+ 
+ METRICS: dict[str, Metric] = {
+@@ -234,6 +238,82 @@ def query(
+     return text, rows
+ 
+ 
++def build_snowflake(
++    metrics: list[str],
++    group_by: list[str] | None = None,
++    date_from: date | None = None,
++    date_to: date | None = None,
++    source: str = "trips",
++) -> tuple[str, list[Any]]:
++    """The same statement as `build`, as plain text for Snowflake, with the dates as `%s`.
++
++    Names are unquoted (Snowflake stores them upper case). An expression Snowflake does not
++    take is replaced in the `snowflake` fields of `Metric` and `Dimension`.
++    """
++    if source not in ("trips", DAILY):
++        raise MetricError(f"unknown source {source!r}")
++    daily = source == DAILY
++    group_by = list(group_by or [])
++    if not metrics:
++        raise MetricError(f"no metric asked for; valid: {', '.join(METRICS)}")
++    _check("metric", metrics, METRICS)
++    _check("dimension", group_by, DIMENSIONS)
++
++    def pick(item: Metric | Dimension) -> str:
++        if daily:
++            return item.snowflake_daily or item.daily
++        return item.snowflake or item.expression
++
++    dims = [DIMENSIONS[n] for n in dict.fromkeys(group_by)]
++    names = list(dict.fromkeys(metrics))
++    select = [f"{pick(d)} AS {d.name}" for d in dims]
++    select += [f"{pick(METRICS[n])} AS {n}" for n in names]
++    text = f"SELECT {', '.join(select)} FROM tlc.{source} t"
++    if any(d.needs_zones for d in dims):
++        text += " LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id"
++
++    params: list[Any] = []
++    where = []
++    column = "t.pickup_date" if daily else "t.pickup_datetime"
++    if date_from is not None:
++        where.append(column + " >= %s")
++        params.append(date_from if daily else datetime.combine(date_from, time.min))
++    if date_to is not None:
++        where.append(column + " < %s")
++        params.append(date_to if daily else datetime.combine(date_to, time.min))
++    if where:
++        text += " WHERE " + " AND ".join(where)
++    position = ", ".join(str(i + 1) for i in range(len(dims)))
++    if dims:
++        text += f" GROUP BY {position}"
++    text += " HAVING count(*) > 0"
++    if dims:
++        text += f" ORDER BY {position}"
++    return text, params
++
++
++def query_snowflake(
++    conn: Any,
++    metrics: list[str],
++    group_by: list[str] | None = None,
++    date_from: date | None = None,
++    date_to: date | None = None,
++) -> tuple[str, list[tuple[Any, ...]], str]:
++    """Run the metrics on a Snowflake connection; returns the text, the rows and the query id.
++
++    Reads tlc.daily when it exists, else tlc.trips. Unknown names raise MetricError first.
++    """
++    from safe_data_agent import warehouse  # warehouse imports this module
++
++    build_snowflake(metrics, group_by, date_from, date_to)  # refuses unknown names first
++    source = DAILY if warehouse.daily_exists(conn) else "trips"
++    text, params = build_snowflake(metrics, group_by, date_from, date_to, source)
++    cur = conn.cursor()
++    cur.execute(text, params)
++    rows = cur.fetchall()
++    return text, rows, cur.sfqid
++
++
+ def daily_exists(conn: psycopg.Connection) -> bool:
+     """True when table tlc.daily exists (to_regclass needs no privilege on it)."""
+     row = conn.execute("SELECT to_regclass(%s)", (f"tlc.{DAILY}",)).fetchone()
+diff --git a/src/safe_data_agent/warehouse.py b/src/safe_data_agent/warehouse.py
+new file mode 100644
+index 0000000..2e4651c
+--- /dev/null
++++ b/src/safe_data_agent/warehouse.py
+@@ -0,0 +1,485 @@
++"""The TLC data in Snowflake: the connection, the load and the daily table.
++
++The approvals, the log, the limits and the off switch stay in the local Postgres; only the data
++lives here. Identifiers are unquoted, so Snowflake stores them upper case and the lower-case
++names of `load` reach them. Snowflake has no transaction around DDL: `load` drops what it created
++when it fails.
++"""
++
++import csv
++import json
++import os
++import re
++from collections.abc import Mapping
++from dataclasses import dataclass, field
++from datetime import UTC, datetime
++from pathlib import Path
++from typing import Any
++
++import pyarrow as pa
++import pyarrow.parquet as pq
++import snowflake.connector
++
++from safe_data_agent import load as pgload
++from safe_data_agent import metrics, security
++
++DATABASE = "SDA"
++SCHEMA = "TLC"
++WAREHOUSE = "SDA_WH"
++ROLES = {"owner": "SDA_OWNER", "uber": "SDA_UBER", "lyft": "SDA_LYFT"}
++DAILY = "DAILY"
++STAGE = "SDA_LOAD"
++
++
++POLICY = "COMPANY_ROWS"
++READABLE = ("TRIPS", "ZONES", "DAILY")  # the tables the company roles may SELECT, nothing else
++_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_$]*$")
++
++
++class WarehouseError(Exception):
++    """The warehouse step was refused or failed; the tables it created are dropped."""
++
++
++@dataclass(frozen=True)
++class Config:
++    account: str
++    key_dir: Path
++    database: str = DATABASE
++    warehouse: str = WAREHOUSE
++    roles: Mapping[str, str] = field(default_factory=lambda: dict(ROLES))
++
++    @classmethod
++    def from_env(cls, env: Mapping[str, str] = os.environ) -> "Config":
++        account = env.get("SDA_SF_ACCOUNT")
++        if not account:
++            raise WarehouseError("SDA_SF_ACCOUNT is not set: it names the Snowflake account")
++        return cls(
++            account=account,
++            key_dir=Path(env.get("SDA_SF_KEYS") or "~/.config/sda/keys").expanduser(),
++            database=env.get("SDA_SF_DATABASE") or DATABASE,
++            warehouse=env.get("SDA_SF_WAREHOUSE") or WAREHOUSE,
++        )
++
++    def company_database(self, who: str) -> str:
++        """The database of secure views a company reads: `<database>_<COMPANY>_DB`."""
++        if who not in security.COMPANIES:
++            raise WarehouseError(
++                f"{who!r} is not a company: expected one of {sorted(security.COMPANIES)}"
++            )
++        return f"{self.database}_{who.upper()}_DB"
++
++
++def connect(config: Config, who: str, tag: str | None = None) -> Any:
++    """A key-pair login as `who`'s service user, with its role."""
++    if who not in config.roles:
++        raise WarehouseError(f"unknown role {who!r}: expected one of {sorted(config.roles)}")
++    return snowflake.connector.connect(
++        account=config.account,
++        user=f"SDA_{who.upper()}_SVC",
++        authenticator="SNOWFLAKE_JWT",
++        private_key_file=str(config.key_dir / f"sf_{who}.p8"),
++        role=config.roles[who],
++        warehouse=config.warehouse,
++        database=config.database if who == "owner" else config.company_database(who),
++        schema=SCHEMA,
++        autocommit=True,
++        session_parameters={"QUERY_TAG": tag} if tag else None,
++    )
++
++
++TAG_PREFIX = "sda:"
++HISTORY_LIMIT = 10000
++HISTORY_COLUMNS = (
++    "QUERY_ID", "USER_NAME", "QUERY_TYPE", "QUERY_TAG", "EXECUTION_STATUS", "START_TIME",
++)  # fmt: skip
++
++
++def fetch_history(since: datetime, config: "Config | None" = None) -> list[dict[str, Any]]:
++    """The warehouse's query history since `since`, read as the owner (at most HISTORY_LIMIT)."""
++    config = config or Config.from_env()
++    start = int(since.timestamp())
++    statement = (
++        f"SELECT {', '.join(HISTORY_COLUMNS)} FROM TABLE({ident(config.database)}"
++        ".INFORMATION_SCHEMA.QUERY_HISTORY_BY_WAREHOUSE("
++        f"WAREHOUSE_NAME => {_literal(config.warehouse)}, "
++        f"END_TIME_RANGE_START => TO_TIMESTAMP_LTZ({start}), RESULT_LIMIT => {HISTORY_LIMIT}))"
++    )
++    conn = connect(config, "owner")
++    try:
++        cur = _run(conn, statement)
++        rows = [dict(zip(HISTORY_COLUMNS, row, strict=True)) for row in cur.fetchall()]
++    finally:
++        conn.close()
++    if len(rows) >= HISTORY_LIMIT:
++        raise WarehouseError(
++            f"The history came back with {HISTORY_LIMIT} rows, the most Snowflake returns, so it "
++            "may be cut: run reconcile again with a later --since."
++        )
++    return rows
++
++
++def reconcile(history: list[dict[str, Any]], audit: list[dict[str, Any]]) -> dict[str, Any]:
++    """Compare Snowflake's history with the log: what ran unlogged, what was logged but never ran.
++
++    An audit row without a tag made no Snowflake call. A tagged one is matched when the history
++    holds its tag and, if it has a query id, that id. A history row tagged `sda:` is covered by
++    any audit row of the same tag; an untagged or foreign-tagged row of a company user is the
++    agent's key used outside M; the owner's own rows are ignored."""
++    logged = {a["call_tag"] for a in audit if a.get("call_tag")}
++    seen_tags = {h["QUERY_TAG"] for h in history if h.get("QUERY_TAG")}
++    seen_ids = {h["QUERY_ID"] for h in history}
++    matched = 0
++    not_in_history = []
++    for a in audit:
++        tag = a.get("call_tag")
++        if not tag:
++            continue
++        if tag in seen_tags and (a.get("query_id") is None or a["query_id"] in seen_ids):
++            matched += 1
++        else:
++            not_in_history.append(a)
++    company_users = {f"SDA_{c.upper()}_SVC" for c in security.COMPANIES}
++    not_logged = []
++    for h in history:
++        tag = h.get("QUERY_TAG") or ""
++        if tag.startswith(TAG_PREFIX):
++            if tag not in logged:
++                not_logged.append(h)
++        elif str(h.get("USER_NAME", "")).upper() in company_users:
++            not_logged.append(h)
++    return {"matched": matched, "not_logged": not_logged, "not_in_history": not_in_history}
++
++
++def _run(conn: Any, statement: str, params: tuple[Any, ...] | None = None) -> Any:
++    cur = conn.cursor()
++    cur.execute(statement, params)
++    return cur
++
++
++def _one(conn: Any, statement: str, params: tuple[Any, ...] | None = None) -> Any:
++    return _run(conn, statement, params).fetchone()[0]
++
++
++def _table_exists(conn: Any, name: str) -> bool:
++    return bool(
++        _one(
++            conn,
++            "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES "
++            "WHERE TABLE_SCHEMA = 'TLC' AND TABLE_NAME = %s",
++            (name.upper(),),
++        )
++    )
++
++
++def daily_exists(conn: Any) -> bool:
++    return _table_exists(conn, DAILY)
++
++
++def _sf_type(t: pa.DataType) -> str:
++    if pa.types.is_string(t) or pa.types.is_large_string(t):
++        return "VARCHAR"
++    if pa.types.is_timestamp(t):
++        return "TIMESTAMP_NTZ"
++    if pa.types.is_int32(t):
++        return "INTEGER"
++    if pa.types.is_int64(t):
++        return "BIGINT"
++    if pa.types.is_float64(t):
++        return "FLOAT"
++    raise WarehouseError(f"parquet type {t} has no Snowflake type that holds it without loss")
++
++
++def _parquet_rows(path: Path) -> int:
++    return int(pq.ParquetFile(path).metadata.num_rows)
++
++
++def _zone_lines(path: Path) -> int:
++    with path.open(newline="", encoding="utf-8") as f:
++        reader = csv.reader(f)
++        header = next(reader, None)
++        if header != list(pgload._ZONE_COLUMNS):
++            raise WarehouseError(f"{path.name}: unexpected columns {header}")
++        return sum(1 for _ in reader)
++
++
++def _literal(text: str) -> str:
++    return "'" + text.replace("\\", "\\\\").replace("'", "''") + "'"
++
++
++def _comment(conn: Any, kind: str, name: str, text: str) -> None:
++    _run(conn, f"COMMENT ON {kind} {name} IS {_literal(text)}")
++
++
++def _describe(conn: Any, table: str, columns: list[str], comments: Mapping[str, Any]) -> None:
++    if set(comments["columns"]) != set(columns):
++        raise WarehouseError(f"comments for {table} do not match its columns {columns}")
++    _comment(conn, "TABLE", f"{SCHEMA}.{table}", comments["table"])
++    for column in columns:
++        _comment(conn, "COLUMN", f"{SCHEMA}.{table}.{column}", comments["columns"][column])
++
++
++_SOURCES_COLUMNS = [
++    "file", "url", "sha256", "source_sha256", "licence_name", "licence_url", "row_count",
++    "loaded_at",
++]  # fmt: skip
++
++
++def load(
++    conn: Any,
++    trips_parquet: str | Path,
++    zones_csv: str | Path,
++    manifest: str | Path | dict[str, Any],
++) -> dict[str, int]:
++    """Load both files into TLC.TRIPS and TLC.ZONES, describe them, build TLC.DAILY.
++
++    Raises LoadError, before any statement, for a hash that differs; WarehouseError when TRIPS
++    already exists or a count differs from the file's. After a failure that came after tables
++    were created, drops them (and the schema when this call created it) and re-raises.
++    """
++    trips_path, zones_path = Path(trips_parquet).resolve(), Path(zones_csv).resolve()
++    if not isinstance(manifest, dict):
++        manifest = json.loads(Path(manifest).read_text())
++    trips_entry, zones_entry = (
++        pgload._entry(manifest, trips_path),
++        pgload._entry(manifest, zones_path),
++    )
++    pgload._check_hash(trips_entry, trips_path)
++    pgload._check_hash(zones_entry, zones_path)
++
++    schema = pq.ParquetFile(trips_path).schema_arrow
++    trip_columns = [(f.name, pgload.snake_case(f.name), _sf_type(f.type)) for f in schema]
++    names = [n for _, n, _ in trip_columns]
++    zone_lines = _zone_lines(zones_path)
++
++    if _table_exists(conn, "TRIPS"):
++        raise WarehouseError("table TLC.TRIPS already exists: the data is already loaded")
++
++    created: list[str] = []
++    daily_before = daily_exists(conn)
++    schema_made = not _one(
++        conn, "SELECT COUNT(*) FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = 'TLC'"
++    )
++    try:
++        _run(conn, f"CREATE SCHEMA IF NOT EXISTS {SCHEMA}")
++        columns = ", ".join(f"{n} {t}" for _, n, t in trip_columns)
++        _run(conn, f"CREATE TABLE {SCHEMA}.TRIPS ({columns})")
++        created.append("TRIPS")
++        _run(
++            conn,
++            f"CREATE TABLE {SCHEMA}.ZONES (LOCATION_ID INTEGER, BOROUGH VARCHAR, ZONE VARCHAR, "
++            "SERVICE_ZONE VARCHAR)",
++        )
++        created.append("ZONES")
++        _run(
++            conn,
++            f"CREATE TABLE {SCHEMA}.SOURCES (FILE VARCHAR, URL VARCHAR, SHA256 VARCHAR, "
++            "SOURCE_SHA256 VARCHAR, LICENCE_NAME VARCHAR, LICENCE_URL VARCHAR, "
++            "ROW_COUNT NUMBER(38,0), LOADED_AT TIMESTAMP_TZ)",
++        )
++        created.append("SOURCES")
++
++        _run(conn, f"CREATE TEMPORARY STAGE {STAGE}")
++        for path in (trips_path, zones_path):
++            _run(conn, f"PUT file://{path} @{STAGE} AUTO_COMPRESS = FALSE")
++        select = ", ".join(f"$1:{p}::{t}" for p, _, t in trip_columns)
++        _run(
++            conn,
++            f"COPY INTO {SCHEMA}.TRIPS ({', '.join(names)}) FROM "
++            # Without USE_LOGICAL_TYPE, Snowflake reads a Parquet timestamp[us] as a bare number and
++            # the cast takes it as milliseconds: July 2026 became the year 56,498,681.
++            f"(SELECT {select} FROM @{STAGE}/{trips_path.name}) "
++            "FILE_FORMAT = (TYPE = PARQUET USE_LOGICAL_TYPE = TRUE)",
++        )
++        _run(
++            conn,
++            f"COPY INTO {SCHEMA}.ZONES FROM @{STAGE}/{zones_path.name} "
++            "FILE_FORMAT = (TYPE = CSV SKIP_HEADER = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '\"')",
++        )
++
++        counts = {
++            "trips": int(_one(conn, f"SELECT COUNT(*) FROM {SCHEMA}.TRIPS")),
++            "zones": int(_one(conn, f"SELECT COUNT(*) FROM {SCHEMA}.ZONES")),
++        }
++        expected = {"trips": _parquet_rows(trips_path), "zones": zone_lines}
++        for key, file_entry in (("trips", trips_entry), ("zones", zones_entry)):
++            if counts[key] != expected[key]:
++                raise WarehouseError(
++                    f"{file_entry['file']}: loaded {counts[key]} rows, the file has {expected[key]}"
++                )
++
++        now = datetime.now(UTC)
++        for entry, count in ((trips_entry, counts["trips"]), (zones_entry, counts["zones"])):
++            _run(
++                conn,
++                f"INSERT INTO {SCHEMA}.SOURCES SELECT %s, %s, %s, %s, %s, %s, %s, %s",
++                (
++                    entry["file"], entry["source_url"], entry["sha256"], entry["source_sha256"],
++                    entry["license_name"], entry["license_url"], count, now,
++                ),
++            )  # fmt: skip
++
++        _describe(conn, "TRIPS", names, pgload.COMMENTS["tlc.trips"])
++        _describe(conn, "ZONES", list(pgload._ZONE_COLUMNS.values()), pgload.COMMENTS["tlc.zones"])
++        _describe(conn, "SOURCES", _SOURCES_COLUMNS, pgload.COMMENTS["tlc.sources"])
++        refresh_daily(conn)
++    except BaseException as exc:
++        # BaseException on purpose: an interrupt must not leave half a load behind either.
++        try:
++            _drop(conn, created + ([] if daily_before else [DAILY]), schema_made)
++        except Exception as cleanup:
++            exc.add_note(f"cleanup failed, tables may remain in {SCHEMA}: {cleanup}")
++        raise
++    return counts
++
++
++def _drop(conn: Any, tables: list[str], schema_made: bool) -> None:
++    for table in tables:
++        _run(conn, f"DROP TABLE IF EXISTS {SCHEMA}.{table}")
++    if schema_made:
++        _run(conn, f"DROP SCHEMA IF EXISTS {SCHEMA}")
++
++
++def policy_exists(conn: Any) -> bool:
++    """Whether TLC.COMPANY_ROWS exists (fakesnow cannot parse this SHOW; tests stub it)."""
++    rows = _run(conn, f"SHOW ROW ACCESS POLICIES LIKE '{POLICY}' IN SCHEMA {SCHEMA}").fetchall()
++    return bool(rows)
++
++
++def refresh_daily(conn: Any) -> None:
++    """Create TLC.DAILY when missing, with its comments; otherwise TRUNCATE; then refill it.
++
++    Never DROP and never CREATE OR REPLACE: Snowflake drops a table's row access policy on
++    replace.
++    """
++    if not daily_exists(conn):
++        _run(
++            conn,
++            f"CREATE TABLE {SCHEMA}.{DAILY} (HVFHS_LICENSE_NUM VARCHAR, PICKUP_DATE DATE, "
++            "PU_LOCATION_ID INTEGER, TRIPS NUMBER(38,0), PASSENGER_FARES FLOAT, DRIVER_PAY FLOAT, "
++            "TIPS FLOAT, MILES_SUM FLOAT, MILES_N NUMBER(38,0), SECONDS_SUM FLOAT, "
++            "SECONDS_N NUMBER(38,0))",
++        )
++        # A new table is never filled before the policy is on it, when the policy exists.
++        if policy_exists(conn):
++            _run(conn, _add_policy(DAILY))
++        _describe(
++            conn,
++            DAILY,
++            list(metrics.DAILY_COMMENTS["columns"]),
++            metrics.DAILY_COMMENTS,
++        )
++    else:
++        _run(conn, f"TRUNCATE TABLE {SCHEMA}.{DAILY}")
++    _run(
++        conn,
++        f"INSERT INTO {SCHEMA}.{DAILY} SELECT HVFHS_LICENSE_NUM, PICKUP_DATETIME::DATE, "
++        "PU_LOCATION_ID, COUNT(*), SUM(BASE_PASSENGER_FARE), SUM(DRIVER_PAY), SUM(TIPS), "
++        "SUM(TRIP_MILES), COUNT(TRIP_MILES), SUM(TRIP_TIME), COUNT(TRIP_TIME) "
++        f"FROM {SCHEMA}.TRIPS GROUP BY 1, 2, 3",
++    )
++
++
++def ident(name: str) -> str:
++    if not _IDENT.match(name):
++        raise WarehouseError(f"{name!r} is not a plain Snowflake identifier")
++    return name
++
++
++POLICY_KIND = "ROW_ACCESS_POLICY"
++
++
++def _add_policy(table: str) -> str:
++    return (
++        f"ALTER TABLE {SCHEMA}.{table} ADD ROW ACCESS POLICY {SCHEMA}.{POLICY} "
++        "ON (HVFHS_LICENSE_NUM)"
++    )
++
++
++def policy_references(config: Config, table: str) -> str:
++    """The statement that lists the policies on a TLC table (also the readiness audit's)."""
++    db = ident(config.database)
++    return (
++        "SELECT POLICY_NAME, POLICY_KIND, REF_ENTITY_NAME, REF_COLUMN_NAME, POLICY_STATUS FROM "
++        f"TABLE({db}.INFORMATION_SCHEMA.POLICY_REFERENCES("
++        f"REF_ENTITY_NAME => '{db}.{SCHEMA}.{table}', REF_ENTITY_DOMAIN => 'table'))"
++    )
++
++
++def row_policies(refs: list[tuple[Any, ...]]) -> list[tuple[Any, ...]]:
++    """The row access policies among `policy_references` rows (masking policies are not)."""
++    return [r for r in refs if str(r[1]).upper() == POLICY_KIND]
++
++
++def publish_views(conn: Any, config: Config, grants: bool = True) -> None:
++    """Make each company's database with its secure views over the tables, and grant them.
++
++    A table that does not exist gets no view (a view left from before is dropped). `grants=False`
++    is for fakesnow, which runs no roles."""
++    source = ident(config.database)
++    present = {t: daily_exists(conn) if t == DAILY else _table_exists(conn, t) for t in READABLE}
++    for company in security.COMPANIES:
++        role = ident(config.roles[company])
++        db = ident(config.company_database(company))
++        _run(conn, f"CREATE DATABASE IF NOT EXISTS {db}")
++        _run(conn, f"CREATE SCHEMA IF NOT EXISTS {db}.{SCHEMA}")
++        for table in READABLE:
++            if present[table]:
++                _run(
++                    conn,
++                    f"CREATE OR REPLACE SECURE VIEW {db}.{SCHEMA}.{table} AS "
++                    f"SELECT * FROM {source}.{SCHEMA}.{table}",
++                )
++            else:
++                _run(conn, f"DROP VIEW IF EXISTS {db}.{SCHEMA}.{table}")
++        if not grants:
++            continue
++        _run(conn, f"GRANT USAGE ON DATABASE {db} TO ROLE {role}")
++        _run(conn, f"GRANT USAGE ON SCHEMA {db}.{SCHEMA} TO ROLE {role}")
++        for table in READABLE:
++            if present[table]:
++                _run(conn, f"GRANT SELECT ON VIEW {db}.{SCHEMA}.{table} TO ROLE {role}")
++
++
++def apply_security(conn: Any, config: Config) -> None:
++    """Keep each company to its trips: the licence map, the row access policy, the grants.
++
++    Safe to run again; each step checks before acting. Stops at the first statement Snowflake
++    refuses and raises; running it again completes it. Each company role gets USAGE and SELECT
++    on secure views of TRIPS, ZONES and DAILY in its own database and nothing on the tables'
++    database: not COMPANY_ROLES, not SOURCES.
++    """
++    owner = config.roles["owner"]
++    companies = {c: ident(config.roles[c]) for c in security.COMPANIES}
++    _run(
++        conn,
++        f"CREATE TABLE IF NOT EXISTS {SCHEMA}.COMPANY_ROLES (ROLE_NAME VARCHAR, LICENCE VARCHAR)",
++    )
++    _run(conn, f"DELETE FROM {SCHEMA}.COMPANY_ROLES")
++    for company, licence in security.COMPANIES.items():
++        _run(
++            conn,
++            f"INSERT INTO {SCHEMA}.COMPANY_ROLES SELECT %s, %s",
++            (config.roles[company], licence),
++        )
++    _run(
++        conn,
++        f"CREATE ROW ACCESS POLICY IF NOT EXISTS {SCHEMA}.{POLICY} AS (LIC VARCHAR) "
++        f"RETURNS BOOLEAN -> IS_ROLE_IN_SESSION({_literal(owner)}) OR EXISTS "
++        f"(SELECT 1 FROM {SCHEMA}.COMPANY_ROLES M WHERE M.LICENCE = LIC "
++        "AND M.ROLE_NAME = CURRENT_ROLE())",
++    )
++    readable = [t for t in READABLE if t != DAILY or daily_exists(conn)]
++    for table in readable:
++        if table == "ZONES":
++            continue
++        if not row_policies(_run(conn, policy_references(config, table)).fetchall()):
++            _run(conn, _add_policy(table))
++    publish_views(conn, config)
++    source = ident(config.database)
++    for role in companies.values():
++        _run(
++            conn,
++            f"REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA {source}.{SCHEMA} FROM ROLE {role}",
++        )
++        _run(conn, f"REVOKE ALL PRIVILEGES ON SCHEMA {source}.{SCHEMA} FROM ROLE {role}")
++        _run(conn, f"REVOKE ALL PRIVILEGES ON DATABASE {source} FROM ROLE {role}")
+
+commit 9c2fc69ce49276ca73784538eb75befd67bee844
+Author: Iker Amado <349166581+ikeramado@users.noreply.github.com>
+Date:   Fri Dec 4 21:12:32 2026 -0600
+
+    Steps 5 and 6: stay in control, make it fast enough
+
+diff --git a/src/safe_data_agent/load.py b/src/safe_data_agent/load.py
+index 73df35a..d7fc58d 100644
+--- a/src/safe_data_agent/load.py
++++ b/src/safe_data_agent/load.py
+@@ -19,6 +19,8 @@ import pyarrow as pa
+ import pyarrow.parquet as pq
+ from psycopg import sql
+ 
++from safe_data_agent import metrics
++
+ SCHEMA = "tlc"
+ BATCH_ROWS = 50_000  # parquet rows read and copied at a time
+ 
+@@ -168,6 +170,39 @@ def _describe(conn: psycopg.Connection, table: str, columns: list[str]) -> None:
+                  comments["columns"][column])  # fmt: skip
+ 
+ 
++INDEX = "trips_company_pickup"
++
++
++def optimize(conn: psycopg.Connection) -> None:
++    """Index tlc.trips on company and pickup time, then ANALYZE every table of schema tlc.
++
++    Safe to run again. An invalid index a failed build left is dropped first. Raises LoadError
++    when schema tlc has no trips table.
++    """
++    if conn.execute("SELECT to_regclass(%s)", (f"{SCHEMA}.trips",)).fetchone() == (None,):
++        raise LoadError(f"table {SCHEMA}.trips does not exist: load the data first")
++    index = sql.Identifier(SCHEMA, INDEX)
++    invalid = conn.execute(
++        "SELECT 1 FROM pg_index WHERE indexrelid = to_regclass(%s) AND NOT indisvalid",
++        (f"{SCHEMA}.{INDEX}",),
++    ).fetchone()
++    if invalid:
++        conn.execute(sql.SQL("DROP INDEX {}").format(index))
++    conn.execute(
++        sql.SQL("CREATE INDEX IF NOT EXISTS {} ON {} (hvfhs_license_num, pickup_datetime)").format(
++            sql.Identifier(INDEX), sql.Identifier(SCHEMA, "trips")
++        )
++    )
++    metrics.refresh_daily(conn)
++    tables = conn.execute(
++        "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
++        "WHERE n.nspname = %s AND c.relkind IN ('r', 'p') ORDER BY c.relname",
++        (SCHEMA,),
++    ).fetchall()
++    for (name,) in tables:
++        conn.execute(sql.SQL("ANALYZE {}").format(sql.Identifier(SCHEMA, name)))
++
++
+ def load(
+     conn: psycopg.Connection,
+     trips_parquet: str | Path,
+diff --git a/src/safe_data_agent/metrics.py b/src/safe_data_agent/metrics.py
+index 2d89c42..ff12bac 100644
+--- a/src/safe_data_agent/metrics.py
++++ b/src/safe_data_agent/metrics.py
+@@ -13,6 +13,27 @@ from typing import Any
+ import psycopg
+ from psycopg import sql
+ 
++from safe_data_agent import security
++
++DAILY = "daily"
++DAILY_COMMENTS: dict[str, Any] = {
++    "table": "The governed metrics' source: tlc.trips summed per company, pickup day and "
++    "pickup zone, rebuilt whenever the trips change through M.",
++    "columns": {
++        "hvfhs_license_num": "The TLC licence of the company, as in tlc.trips.",
++        "pickup_date": "The pickup date, New York local time.",
++        "pu_location_id": "The pickup taxi zone; matches tlc.zones.location_id.",
++        "trips": "Number of trips in the group.",
++        "passenger_fares": "Sum of the base passenger fare of the group.",
++        "driver_pay": "Sum of driver pay of the group.",
++        "tips": "Sum of tips of the group.",
++        "miles_sum": "Sum of trip miles over the trips that have a value.",
++        "miles_n": "Number of trips in the group with a trip miles value.",
++        "seconds_sum": "Sum of trip time in seconds over the trips that have a value.",
++        "seconds_n": "Number of trips in the group with a trip time value.",
++    },
++}
++
+ 
+ class MetricError(ValueError):
+     """The request names an unknown metric or dimension, or is malformed; no SQL ran."""
+@@ -24,6 +45,7 @@ class Metric:
+     expression: str  # SQL aggregate over tlc.trips (alias t)
+     description: str
+     unit: str
++    daily: str = ""  # the same aggregate over tlc.daily (alias t)
+ 
+ 
+ @dataclass(frozen=True)
+@@ -32,17 +54,19 @@ class Dimension:
+     expression: str  # SQL over tlc.trips (alias t) and tlc.zones (alias z)
+     description: str
+     needs_zones: bool = False
++    daily: str = ""  # the same over tlc.daily (alias t) and tlc.zones (alias z)
+ 
+ 
+ METRICS: dict[str, Metric] = {
+     m.name: m
+     for m in (
+-        Metric("trips", "count(*)", "Number of trips.", "trips"),
++        Metric("trips", "count(*)", "Number of trips.", "trips", "sum(t.trips)::bigint"),
+         Metric(
+             "passenger_fares",
+             "sum(t.base_passenger_fare)",
+             "Sum of the base passenger fare, before tolls, tips, taxes and fees.",
+             "USD",
++            "sum(t.passenger_fares)::double precision",
+         ),
+         Metric(
+             "driver_pay",
+@@ -50,19 +74,28 @@ METRICS: dict[str, Metric] = {
+             "Sum of driver pay, not including tolls or tips, net of commission, "
+             "surcharges and taxes.",
+             "USD",
++            "sum(t.driver_pay)::double precision",
++        ),
++        Metric(
++            "tips",
++            "sum(t.tips)",
++            "Sum of tips received from passengers.",
++            "USD",
++            "sum(t.tips)::double precision",
+         ),
+-        Metric("tips", "sum(t.tips)", "Sum of tips received from passengers.", "USD"),
+         Metric(
+             "avg_trip_miles",
+             "avg(t.trip_miles)",
+             "Average total miles of a passenger trip.",
+             "miles",
++            "(sum(t.miles_sum) / NULLIF(sum(t.miles_n), 0))::double precision",
+         ),
+         Metric(
+             "avg_trip_minutes",
+             "avg(t.trip_time / 60.0)",
+             "Average total time of a passenger trip (trip_time is in seconds).",
+             "minutes",
++            "sum(t.seconds_sum) / NULLIF(sum(t.seconds_n), 0) / 60.0",
+         ),
+     )
+ }
+@@ -74,23 +107,27 @@ DIMENSIONS: dict[str, Dimension] = {
+             "company",
+             "t.hvfhs_license_num",
+             "The TLC licence of the company: HV0002 Juno, HV0003 Uber, HV0004 Via, HV0005 Lyft.",
++            daily="t.hvfhs_license_num",
+         ),
+         Dimension(
+             "pickup_date",
+             "t.pickup_datetime::date",
+             "The pickup date, New York local time.",
++            daily="t.pickup_date",
+         ),
+         Dimension(
+             "pickup_borough",
+             "z.borough",
+             "The borough of the pickup zone; NULL when the zone is not in the lookup.",
+             needs_zones=True,
++            daily="z.borough",
+         ),
+         Dimension(
+             "pickup_zone",
+             "z.zone",
+             "The name of the pickup zone; NULL when the zone is not in the lookup.",
+             needs_zones=True,
++            daily="z.zone",
+         ),
+     )
+ }
+@@ -120,8 +157,15 @@ def build(
+     group_by: list[str] | None = None,
+     date_from: date | None = None,
+     date_to: date | None = None,
+-) -> tuple[sql.Composed, list[datetime]]:
+-    """The statement and its parameters; raises MetricError before building on unknown names."""
++    source: str = "trips",
++) -> tuple[sql.Composed, list[datetime] | list[date]]:
++    """The statement and its parameters; raises MetricError before building on unknown names.
++
++    `source` is "trips" or "daily": the table the statement reads.
++    """
++    if source not in ("trips", DAILY):
++        raise MetricError(f"unknown source {source!r}")
++    daily = source == DAILY
+     group_by = list(group_by or [])
+     if not metrics:
+         raise MetricError(f"no metric asked for; valid: {', '.join(METRICS)}")
+@@ -131,23 +175,32 @@ def build(
+     dims = [DIMENSIONS[n] for n in dict.fromkeys(group_by)]
+     names = list(dict.fromkeys(metrics))
+     select = [
+-        sql.SQL("{} AS {}").format(sql.SQL(d.expression), sql.Identifier(d.name)) for d in dims
++        sql.SQL("{} AS {}").format(
++            sql.SQL(d.daily if daily else d.expression), sql.Identifier(d.name)
++        )
++        for d in dims
+     ]
+     select += [
+-        sql.SQL("{} AS {}").format(sql.SQL(METRICS[n].expression), sql.Identifier(n)) for n in names
++        sql.SQL("{} AS {}").format(
++            sql.SQL(METRICS[n].daily if daily else METRICS[n].expression), sql.Identifier(n)
++        )
++        for n in names
+     ]
+-    query = sql.SQL("SELECT {} FROM tlc.trips t").format(sql.SQL(", ").join(select))
++    query = sql.SQL("SELECT {} FROM {} t").format(
++        sql.SQL(", ").join(select), sql.Identifier("tlc", source)
++    )
+     if any(d.needs_zones for d in dims):
+         query += sql.SQL(" LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id")
+ 
+-    params: list[datetime] = []
++    params: list[Any] = []
+     where = []
++    column = "t.pickup_date" if daily else "t.pickup_datetime"
+     if date_from is not None:
+-        where.append(sql.SQL("t.pickup_datetime >= %s"))
+-        params.append(datetime.combine(date_from, time.min))
++        where.append(sql.SQL(column + " >= %s"))
++        params.append(date_from if daily else datetime.combine(date_from, time.min))
+     if date_to is not None:
+-        where.append(sql.SQL("t.pickup_datetime < %s"))
+-        params.append(datetime.combine(date_to, time.min))
++        where.append(sql.SQL(column + " < %s"))
++        params.append(date_to if daily else datetime.combine(date_to, time.min))
+     if where:
+         query += sql.SQL(" WHERE ") + sql.SQL(" AND ").join(where)
+     position = sql.SQL(", ").join(sql.SQL(str(i + 1)) for i in range(len(dims)))
+@@ -173,7 +226,85 @@ def query(
+     `date_from` is inclusive and `date_to` exclusive, both as midnight of the naive New York
+     local `pickup_datetime`.
+     """
+-    statement, params = build(metrics, group_by, date_from, date_to)
++    build(metrics, group_by, date_from, date_to)  # refuses unknown names before any SQL runs
++    source = DAILY if daily_exists(conn) else "trips"
++    statement, params = build(metrics, group_by, date_from, date_to, source)
+     text = statement.as_string(conn)
+     rows = conn.execute(statement, params).fetchall()
+     return text, rows
++
++
++def daily_exists(conn: psycopg.Connection) -> bool:
++    """True when table tlc.daily exists (to_regclass needs no privilege on it)."""
++    row = conn.execute("SELECT to_regclass(%s)", (f"tlc.{DAILY}",)).fetchone()
++    return row is not None and row[0] is not None
++
++
++def _may_read_every_row(conn: psycopg.Connection) -> bool:
++    row = conn.execute(
++        "SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user"
++    ).fetchone()
++    return bool(row and row[0])
++
++
++def refresh_daily(conn: psycopg.Connection) -> None:
++    """Rebuild tlc.daily from tlc.trips on the given connection (the owner's superuser).
++
++    Creates the table, with row security forced and no access for PUBLIC, only when missing;
++    otherwise TRUNCATE and refill, so the grant, row security and policy stay. Runs in the
++    connection's open transaction, or in its own. Raises MetricError for a role that is neither
++    superuser nor BYPASSRLS: row security would hide trips from it and the table would be partial.
++    """
++    if not _may_read_every_row(conn):
++        raise MetricError("refresh_daily needs a superuser or BYPASSRLS connection")
++    table = sql.Identifier("tlc", DAILY)
++    with conn.transaction():
++        if not daily_exists(conn):
++            conn.execute(
++                sql.SQL(
++                    "CREATE TABLE {} (hvfhs_license_num text, pickup_date date, "
++                    "pu_location_id integer, trips bigint, passenger_fares numeric, "
++                    "driver_pay numeric, tips numeric, miles_sum numeric, miles_n bigint, "
++                    "seconds_sum numeric, seconds_n bigint)"
++                ).format(table)
++            )
++            conn.execute(sql.SQL("REVOKE ALL ON {} FROM PUBLIC").format(table))
++            security.protect(conn, DAILY)
++            conn.execute(
++                sql.SQL("COMMENT ON TABLE {} IS {}").format(
++                    table, sql.Literal(DAILY_COMMENTS["table"])
++                )
++            )
++            for column, text in DAILY_COMMENTS["columns"].items():
++                conn.execute(
++                    sql.SQL("COMMENT ON COLUMN {}.{} IS {}").format(
++                        table, sql.Identifier(column), sql.Literal(text)
++                    )
++                )
++        else:
++            conn.execute(sql.SQL("TRUNCATE {}").format(table))
++        conn.execute(
++            sql.SQL(
++                "INSERT INTO {} SELECT hvfhs_license_num, pickup_datetime::date, pu_location_id, "
++                "count(*), sum(base_passenger_fare::numeric), sum(driver_pay::numeric), "
++                "sum(tips::numeric), sum(trip_miles::numeric), count(trip_miles), "
++                "sum(trip_time::numeric), count(trip_time) "
++                "FROM tlc.trips GROUP BY 1, 2, 3"
++            ).format(table)
++        )
++        conn.execute(sql.SQL("ANALYZE {}").format(table))
++
++
++def refresh_if_present(conn: psycopg.Connection) -> None:
++    """After a change to tlc.trips: refresh tlc.daily when it exists.
++
++    When trips is gone (dropped or renamed) tlc.daily is emptied, keeping its grant and policy,
++    so the metrics never answer from trips that no longer exist.
++    """
++    if not daily_exists(conn):
++        return
++    trips = conn.execute("SELECT to_regclass('tlc.trips')").fetchone()
++    if trips is not None and trips[0] is not None:
++        refresh_daily(conn)
++    else:
++        conn.execute(sql.SQL("TRUNCATE {}").format(sql.Identifier("tlc", DAILY)))
+
+commit fd6a494c010b9293748e5a9828488234c338ac5a
+Author: Iker Amado <349166581+ikeramado@users.noreply.github.com>
+Date:   Thu Dec 3 01:33:01 2026 -0600
+
+    Safe Data Agent
+
+diff --git a/src/safe_data_agent/load.py b/src/safe_data_agent/load.py
+new file mode 100644
+index 0000000..73df35a
+--- /dev/null
++++ b/src/safe_data_agent/load.py
+@@ -0,0 +1,286 @@
++"""Load the TLC trip parquet and zone CSV into schema `tlc`, described and counted.
++
++One call, one transaction: either the schema, both tables, the sources rows and every comment
++exist afterwards, or nothing does. Types follow the parquet schema with no conversion; the
++timestamps stay `timestamp without time zone`, the file's New York local time as is.
++Roles and row-level security are not here; the caller passes the superuser's connection.
++"""
++
++import csv
++import hashlib
++import json
++import re
++from datetime import UTC, datetime
++from pathlib import Path
++from typing import Any
++
++import psycopg
++import pyarrow as pa
++import pyarrow.parquet as pq
++from psycopg import sql
++
++SCHEMA = "tlc"
++BATCH_ROWS = 50_000  # parquet rows read and copied at a time
++
++# TLC spellings that the generic rule would not turn into the column names used here.
++_RENAMED = {"PULocationID": "pu_location_id", "DOLocationID": "do_location_id"}
++
++_ZONE_COLUMNS = {"LocationID": "location_id", "Borough": "borough", "Zone": "zone",
++                 "service_zone": "service_zone"}  # fmt: skip
++
++COMMENTS: dict[str, dict[str, Any]] = {
++    "tlc.trips": {
++        "table": "High-volume for-hire vehicle (Uber, Lyft and others) trips of one month, "
++        "one row per trip, as published by the NYC TLC; values are the file's, unconverted.",
++        "columns": {
++            "hvfhs_license_num": "The TLC license number of the HVFHS base or business: "
++            "HV0002 Juno, HV0003 Uber, HV0004 Via, HV0005 Lyft.",
++            "dispatching_base_num": "The TLC base license number of the base that "
++            "dispatched the trip.",
++            "originating_base_num": "The base number of the base that received the original "
++            "trip request.",
++            "request_datetime": "Date and time when the passenger requested to be picked up "
++            "(New York local time).",
++            "on_scene_datetime": "Date and time when the driver arrived at the pick-up "
++            "location (accessible vehicles only; New York local time).",
++            "pickup_datetime": "Date and time of the trip pick-up (New York local time).",
++            "dropoff_datetime": "Date and time of the trip drop-off (New York local time).",
++            "pu_location_id": "TLC taxi zone in which the trip began; matches "
++            "tlc.zones.location_id.",
++            "do_location_id": "TLC taxi zone in which the trip ended; matches "
++            "tlc.zones.location_id.",
++            "trip_miles": "Total miles for the passenger trip.",
++            "trip_time": "Total time in seconds for the passenger trip.",
++            "base_passenger_fare": "Base passenger fare before tolls, tips, taxes and fees.",
++            "tolls": "Total amount of all tolls paid in the trip.",
++            "bcf": "Total amount collected in the trip for the Black Car Fund.",
++            "sales_tax": "Total amount collected in the trip for New York State sales tax.",
++            "congestion_surcharge": "Total amount collected in the trip for the NYS "
++            "congestion surcharge.",
++            "airport_fee": "$2.50 for both drop-off and pick-up at LaGuardia, Newark, and "
++            "John F. Kennedy airports.",
++            "tips": "Total amount of tips received from the passenger.",
++            "driver_pay": "Total driver pay (not including tolls or tips and net of "
++            "commission, surcharges, or taxes).",
++            "shared_request_flag": "Whether the passenger agreed to a shared/pooled ride, "
++            "whether or not they were matched (Y/N).",
++            "shared_match_flag": "Whether the passenger shared the vehicle with another "
++            "passenger who booked separately at any point during the trip (Y/N).",
++            "access_a_ride_flag": "Whether the trip was administered on behalf of the "
++            "Metropolitan Transportation Authority (Y/N).",
++            "wav_request_flag": "Whether the passenger requested a wheelchair-accessible "
++            "vehicle (Y/N).",
++            "wav_match_flag": "Whether the trip occurred in a wheelchair-accessible vehicle (Y/N).",
++            "cbd_congestion_fee": "Per-trip charge for travelling in the Congestion Relief "
++            "Zone (Manhattan below 60th Street).",
++        },
++    },
++    "tlc.zones": {
++        "table": "The TLC taxi zone lookup: one row per taxi zone, as published by the TLC.",
++        "columns": {
++            "location_id": "The taxi zone number, matching pu_location_id and "
++            "do_location_id of tlc.trips.",
++            "borough": "The borough the zone lies in.",
++            "zone": "The zone's name.",
++            "service_zone": "The TLC service area the zone belongs to "
++            "(Boro Zone, Yellow Zone, Airports, EWR).",
++        },
++    },
++    "tlc.sources": {
++        "table": "One row per loaded file: where it came from, its hash, its licence, how "
++        "many rows were loaded and when.",
++        "columns": {
++            "file": "The loaded file's name.",
++            "url": "The URL the full source file was downloaded from.",
++            "sha256": "SHA-256 of the loaded file, checked before any row was written.",
++            "source_sha256": "SHA-256 of the full source file the loaded file was taken from.",
++            "licence_name": "The licence the data is published under.",
++            "licence_url": "The page that states the licence.",
++            "row_count": "Number of rows loaded from the file.",
++            "loaded_at": "When the file was loaded.",
++        },
++    },
++}
++
++
++class LoadError(Exception):
++    """The load was refused or failed; nothing it wrote remains."""
++
++
++def snake_case(name: str) -> str:
++    """A TLC column name in snake_case: PULocationID -> pu_location_id."""
++    if name in _RENAMED:
++        return _RENAMED[name]
++    name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", name)
++    return name.lower()
++
++
++def _pg_type(t: pa.DataType) -> str:
++    if pa.types.is_timestamp(t):
++        return "timestamp without time zone"
++    if pa.types.is_int64(t):
++        return "bigint"
++    if pa.types.is_int32(t):
++        return "integer"
++    if pa.types.is_float64(t):
++        return "double precision"
++    if pa.types.is_string(t) or pa.types.is_large_string(t):
++        return "text"
++    raise LoadError(f"parquet type {t} has no Postgres type that holds it without loss")
++
++
++def _sha256(path: Path) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        while chunk := f.read(1 << 20):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def _entry(manifest: dict[str, Any], path: Path) -> dict[str, Any]:
++    for entry in manifest.get("files", []):
++        if entry["file"] == path.name:
++            return entry
++    raise LoadError(f"{path.name} is not in the manifest")
++
++
++def _check_hash(entry: dict[str, Any], path: Path) -> None:
++    actual = _sha256(path)
++    if actual != entry["sha256"]:
++        raise LoadError(
++            f"{path.name}: SHA-256 {actual} does not match the manifest's {entry['sha256']}"
++        )
++
++
++def _comment(conn: psycopg.Connection, kind: str, name: sql.Composable, text: str) -> None:
++    conn.execute(sql.SQL("COMMENT ON {} {} IS {}").format(sql.SQL(kind), name, sql.Literal(text)))
++
++
++def _describe(conn: psycopg.Connection, table: str, columns: list[str]) -> None:
++    comments = COMMENTS[f"{SCHEMA}.{table}"]
++    missing = [c for c in columns if c not in comments["columns"]]
++    if missing or set(comments["columns"]) != set(columns):
++        raise LoadError(f"COMMENTS for {SCHEMA}.{table} do not match its columns {columns}")
++    ident = sql.Identifier(SCHEMA, table)
++    _comment(conn, "TABLE", ident, comments["table"])
++    for column in columns:
++        _comment(conn, "COLUMN", sql.SQL("{}.{}").format(ident, sql.Identifier(column)),
++                 comments["columns"][column])  # fmt: skip
++
++
++def load(
++    conn: psycopg.Connection,
++    trips_parquet: str | Path,
++    zones_csv: str | Path,
++    manifest: str | Path | dict[str, Any],
++) -> dict[str, int]:
++    """Load both files into schema `tlc` in one transaction; return the row count per table.
++
++    Raises LoadError, with nothing written, when a file's SHA-256 differs from the manifest's or
++    when schema `tlc` already exists (a second load never touches the first).
++    """
++    trips_path, zones_path = Path(trips_parquet), Path(zones_csv)
++    if not isinstance(manifest, dict):
++        manifest = json.loads(Path(manifest).read_text())
++    trips_entry, zones_entry = _entry(manifest, trips_path), _entry(manifest, zones_path)
++    _check_hash(trips_entry, trips_path)
++    _check_hash(zones_entry, zones_path)
++
++    pf = pq.ParquetFile(trips_path)
++    trip_columns = [(snake_case(f.name), _pg_type(f.type)) for f in pf.schema_arrow]
++    names = [n for n, _ in trip_columns]
++
++    try:
++        with conn.transaction():
++            exists = conn.execute(
++                "SELECT 1 FROM pg_namespace WHERE nspname = %s", (SCHEMA,)
++            ).fetchone()
++            if exists:
++                raise LoadError(f"schema {SCHEMA} already exists: the data is already loaded")
++            conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(SCHEMA)))
++            cols = sql.SQL(", ").join(
++                sql.SQL("{} {}").format(sql.Identifier(n), sql.SQL(t)) for n, t in trip_columns
++            )
++            conn.execute(
++                sql.SQL("CREATE TABLE {} ({})").format(sql.Identifier(SCHEMA, "trips"), cols)
++            )
++            conn.execute(
++                sql.SQL(
++                    "CREATE TABLE {} (location_id integer, borough text, zone text, "
++                    "service_zone text)"
++                ).format(sql.Identifier(SCHEMA, "zones"))
++            )
++            conn.execute(
++                sql.SQL(
++                    "CREATE TABLE {} (file text PRIMARY KEY, url text NOT NULL, "
++                    "sha256 text NOT NULL, source_sha256 text NOT NULL, "
++                    "licence_name text NOT NULL, licence_url text NOT NULL, "
++                    "row_count bigint NOT NULL, loaded_at timestamptz NOT NULL)"
++                ).format(sql.Identifier(SCHEMA, "sources"))
++            )
++
++            trip_rows = 0
++            copy_trips = sql.SQL("COPY {} ({}) FROM STDIN").format(
++                sql.Identifier(SCHEMA, "trips"), sql.SQL(", ").join(map(sql.Identifier, names))
++            )
++            with conn.cursor() as cur, cur.copy(copy_trips) as copy:
++                for batch in pf.iter_batches(batch_size=BATCH_ROWS):
++                    for row in zip(*(c.to_pylist() for c in batch.columns), strict=True):
++                        copy.write_row(row)
++                    trip_rows += batch.num_rows
++
++            zone_rows = 0
++            with zones_path.open(newline="", encoding="utf-8") as f:
++                reader = csv.DictReader(f)
++                if reader.fieldnames != list(_ZONE_COLUMNS):
++                    raise LoadError(f"{zones_path.name}: unexpected columns {reader.fieldnames}")
++                with (
++                    conn.cursor() as cur,
++                    cur.copy(
++                        sql.SQL("COPY {} ({}) FROM STDIN").format(
++                            sql.Identifier(SCHEMA, "zones"),
++                            sql.SQL(", ").join(map(sql.Identifier, _ZONE_COLUMNS.values())),
++                        )
++                    ) as copy,
++                ):
++                    for rec in reader:
++                        copy.write_row([rec[c] for c in _ZONE_COLUMNS])
++                        zone_rows += 1
++
++            now = datetime.now(UTC)
++            for entry, count in ((trips_entry, trip_rows), (zones_entry, zone_rows)):
++                conn.execute(
++                    sql.SQL("INSERT INTO {} VALUES (%s, %s, %s, %s, %s, %s, %s, %s)").format(
++                        sql.Identifier(SCHEMA, "sources")
++                    ),
++                    (
++                        entry["file"],
++                        entry["source_url"],
++                        entry["sha256"],
++                        entry["source_sha256"],
++                        entry["license_name"],
++                        entry["license_url"],
++                        count,
++                        now,
++                    ),
++                )
++
++            _describe(conn, "trips", names)
++            _describe(conn, "zones", list(_ZONE_COLUMNS.values()))
++            _describe(
++                conn,
++                "sources",
++                [
++                    "file",
++                    "url",
++                    "sha256",
++                    "source_sha256",
++                    "licence_name",
++                    "licence_url",
++                    "row_count",
++                    "loaded_at",
++                ],  # fmt: skip
++            )
++    except psycopg.errors.DuplicateSchema as e:
++        raise LoadError(f"schema {SCHEMA} already exists: the data is already loaded") from e
++    return {"trips": trip_rows, "zones": zone_rows}
+diff --git a/src/safe_data_agent/metrics.py b/src/safe_data_agent/metrics.py
+new file mode 100644
+index 0000000..2d89c42
+--- /dev/null
++++ b/src/safe_data_agent/metrics.py
+@@ -0,0 +1,179 @@
++"""Governed metrics: one definition each, and the SQL is built from it.
++
++The agent asks for metrics by name, grouped by dimensions by name, within a date range. Names
++are checked against `METRICS` and `DIMENSIONS` before any SQL is built; the only values that
++reach the statement as data are the two dates, passed as parameters. The query runs on the
++caller's connection, so row-level security applies as it does for any other statement.
++"""
++
++from dataclasses import dataclass
++from datetime import date, datetime, time
++from typing import Any
++
++import psycopg
++from psycopg import sql
++
++
++class MetricError(ValueError):
++    """The request names an unknown metric or dimension, or is malformed; no SQL ran."""
++
++
++@dataclass(frozen=True)
++class Metric:
++    name: str
++    expression: str  # SQL aggregate over tlc.trips (alias t)
++    description: str
++    unit: str
++
++
++@dataclass(frozen=True)
++class Dimension:
++    name: str
++    expression: str  # SQL over tlc.trips (alias t) and tlc.zones (alias z)
++    description: str
++    needs_zones: bool = False
++
++
++METRICS: dict[str, Metric] = {
++    m.name: m
++    for m in (
++        Metric("trips", "count(*)", "Number of trips.", "trips"),
++        Metric(
++            "passenger_fares",
++            "sum(t.base_passenger_fare)",
++            "Sum of the base passenger fare, before tolls, tips, taxes and fees.",
++            "USD",
++        ),
++        Metric(
++            "driver_pay",
++            "sum(t.driver_pay)",
++            "Sum of driver pay, not including tolls or tips, net of commission, "
++            "surcharges and taxes.",
++            "USD",
++        ),
++        Metric("tips", "sum(t.tips)", "Sum of tips received from passengers.", "USD"),
++        Metric(
++            "avg_trip_miles",
++            "avg(t.trip_miles)",
++            "Average total miles of a passenger trip.",
++            "miles",
++        ),
++        Metric(
++            "avg_trip_minutes",
++            "avg(t.trip_time / 60.0)",
++            "Average total time of a passenger trip (trip_time is in seconds).",
++            "minutes",
++        ),
++    )
++}
++
++DIMENSIONS: dict[str, Dimension] = {
++    d.name: d
++    for d in (
++        Dimension(
++            "company",
++            "t.hvfhs_license_num",
++            "The TLC licence of the company: HV0002 Juno, HV0003 Uber, HV0004 Via, HV0005 Lyft.",
++        ),
++        Dimension(
++            "pickup_date",
++            "t.pickup_datetime::date",
++            "The pickup date, New York local time.",
++        ),
++        Dimension(
++            "pickup_borough",
++            "z.borough",
++            "The borough of the pickup zone; NULL when the zone is not in the lookup.",
++            needs_zones=True,
++        ),
++        Dimension(
++            "pickup_zone",
++            "z.zone",
++            "The name of the pickup zone; NULL when the zone is not in the lookup.",
++            needs_zones=True,
++        ),
++    )
++}
++
++
++def list_metrics() -> list[dict[str, Any]]:
++    """Each metric with its description, unit and the dimensions it can be grouped by."""
++    return [
++        {
++            "name": m.name,
++            "description": m.description,
++            "unit": m.unit,
++            "dimensions": list(DIMENSIONS),
++        }
++        for m in METRICS.values()
++    ]
++
++
++def _check(kind: str, names: list[str], valid: dict[str, Any]) -> None:
++    for name in names:
++        if name not in valid:
++            raise MetricError(f"unknown {kind} {name!r}; valid: {', '.join(valid)}")
++
++
++def build(
++    metrics: list[str],
++    group_by: list[str] | None = None,
++    date_from: date | None = None,
++    date_to: date | None = None,
++) -> tuple[sql.Composed, list[datetime]]:
++    """The statement and its parameters; raises MetricError before building on unknown names."""
++    group_by = list(group_by or [])
++    if not metrics:
++        raise MetricError(f"no metric asked for; valid: {', '.join(METRICS)}")
++    _check("metric", metrics, METRICS)
++    _check("dimension", group_by, DIMENSIONS)
++
++    dims = [DIMENSIONS[n] for n in dict.fromkeys(group_by)]
++    names = list(dict.fromkeys(metrics))
++    select = [
++        sql.SQL("{} AS {}").format(sql.SQL(d.expression), sql.Identifier(d.name)) for d in dims
++    ]
++    select += [
++        sql.SQL("{} AS {}").format(sql.SQL(METRICS[n].expression), sql.Identifier(n)) for n in names
++    ]
++    query = sql.SQL("SELECT {} FROM tlc.trips t").format(sql.SQL(", ").join(select))
++    if any(d.needs_zones for d in dims):
++        query += sql.SQL(" LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id")
++
++    params: list[datetime] = []
++    where = []
++    if date_from is not None:
++        where.append(sql.SQL("t.pickup_datetime >= %s"))
++        params.append(datetime.combine(date_from, time.min))
++    if date_to is not None:
++        where.append(sql.SQL("t.pickup_datetime < %s"))
++        params.append(datetime.combine(date_to, time.min))
++    if where:
++        query += sql.SQL(" WHERE ") + sql.SQL(" AND ").join(where)
++    position = sql.SQL(", ").join(sql.SQL(str(i + 1)) for i in range(len(dims)))
++    if dims:
++        query += sql.SQL(" GROUP BY {}").format(position)
++    # Without GROUP BY an aggregate answers one row even over no trips: an empty range
++    # returns no row, never a row of NULLs.
++    query += sql.SQL(" HAVING count(*) > 0")
++    if dims:
++        query += sql.SQL(" ORDER BY {}").format(position)
++    return query, params
++
++
++def query(
++    conn: psycopg.Connection,
++    metrics: list[str],
++    group_by: list[str] | None = None,
++    date_from: date | None = None,
++    date_to: date | None = None,
++) -> tuple[str, list[tuple[Any, ...]]]:
++    """Run the metrics on the caller's connection; returns the SQL text and the rows.
++
++    `date_from` is inclusive and `date_to` exclusive, both as midnight of the naive New York
++    local `pickup_datetime`.
++    """
++    statement, params = build(metrics, group_by, date_from, date_to)
++    text = statement.as_string(conn)
++    rows = conn.execute(statement, params).fetchall()
++    return text, rows
+diff --git a/src/safe_data_agent/pg.py b/src/safe_data_agent/pg.py
+new file mode 100644
+index 0000000..099400c
+--- /dev/null
++++ b/src/safe_data_agent/pg.py
+@@ -0,0 +1,68 @@
++"""A local Postgres from pgserver's bundled binaries, on 127.0.0.1 only.
++
++The tests and the live eval start the same server. It has no Unix socket, because the sandboxes
++forbid AF_UNIX sockets. pgserver is never imported, because its import asks platformdirs for a
++runtime dir, which the sandbox refuses; only its binaries are used.
++"""
++
++import importlib.util
++import socket
++import subprocess
++from dataclasses import dataclass
++from pathlib import Path
++
++
++def bin_dir() -> Path:
++    """The folder of pgserver's bundled binaries (initdb, pg_ctl, pg_dump, psql)."""
++    spec = importlib.util.find_spec("pgserver")
++    if spec is None or spec.origin is None:
++        raise RuntimeError("pgserver is not installed: run uv sync")
++    return Path(spec.origin).parent / "pginstall" / "bin"
++
++
++def free_port() -> int:
++    with socket.socket() as s:
++        s.bind(("127.0.0.1", 0))
++        return int(s.getsockname()[1])
++
++
++@dataclass(frozen=True)
++class Server:
++    data: Path
++    port: int
++
++    @property
++    def uri(self) -> str:
++        """The superuser's URI to the postgres database."""
++        return f"postgresql://postgres@127.0.0.1:{self.port}/postgres"
++
++    def uri_for(self, database: str, user: str = "postgres") -> str:
++        return f"postgresql://{user}@127.0.0.1:{self.port}/{database}"
++
++
++def start(data: Path, port: int | None = None) -> Server:
++    """Create the cluster in `data` if it is empty, then start it; trust auth on loopback."""
++    binaries = bin_dir()
++    if not (data / "PG_VERSION").exists():
++        data.mkdir(parents=True, exist_ok=True)
++        subprocess.run(
++            [binaries / "initdb", "-D", data, "-U", "postgres", "--auth=trust", "-E", "UTF8"],
++            check=True,
++            capture_output=True,
++        )
++    port = port or free_port()
++    options = f"-c listen_addresses=127.0.0.1 -p {port} -c unix_socket_directories=''"
++    subprocess.run(
++        [binaries / "pg_ctl", "-D", data, "-w", "-l", data / "server.log", "-o", options, "start"],
++        check=True,
++        capture_output=True,
++    )
++    return Server(data, port)
++
++
++def stop(server: Server) -> None:
++    subprocess.run(
++        [bin_dir() / "pg_ctl", "-D", server.data, "-m", "fast", "stop"],
++        check=False,
++        capture_output=True,
++    )

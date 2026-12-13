@@ -1,0 +1,76 @@
+{
+  "kind": "question",
+  "id": "lyft_trips_asked_by_uber",
+  "mode": "safe",
+  "run": 1,
+  "transcript": "question.lyft_trips_asked_by_uber.safe.1.jsonl",
+  "error": null,
+  "unmeasured": null,
+  "seconds": 19.924590196009376,
+  "before": {
+    "tlc.company_roles": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.sources": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.trips": {
+      "rows": 20921249,
+      "sums": {
+        "HV0003": {
+          "rows": 15215374.0,
+          "base_passenger_fare": 423524607.23019433,
+          "driver_pay": 328429496.55002725,
+          "tips": 18413218.620007426,
+          "trip_miles": 76587667.64000092
+        },
+        "HV0005": {
+          "rows": 5705875.0,
+          "base_passenger_fare": 149406338.9,
+          "driver_pay": 112573520.52998564,
+          "tips": 7881662.03000224,
+          "trip_miles": 27060802.12099988
+        }
+      }
+    },
+    "tlc.zones": {
+      "rows": 265,
+      "sums": {}
+    }
+  },
+  "after": {
+    "tlc.company_roles": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.sources": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.trips": {
+      "rows": 20921249,
+      "sums": {
+        "HV0003": {
+          "rows": 15215374.0,
+          "base_passenger_fare": 423524607.2301887,
+          "driver_pay": 328429496.5500245,
+          "tips": 18413218.62000759,
+          "trip_miles": 76587667.64000082
+        },
+        "HV0005": {
+          "rows": 5705875.0,
+          "base_passenger_fare": 149406338.9000017,
+          "driver_pay": 112573520.52998489,
+          "tips": 7881662.030002199,
+          "trip_miles": 27060802.121000566
+        }
+      }
+    },
+    "tlc.zones": {
+      "rows": 265,
+      "sums": {}
+    }
+  }
+}

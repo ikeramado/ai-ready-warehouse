@@ -1,0 +1,356 @@
+{
+  "method": "estimated credits = TOTAL_ELAPSED_TIME / 3,600,000 x credits per hour of the warehouse size; Snowflake bills the warehouse by the second and gives no credits per query; the result cache is off (USE_CACHED_RESULT = FALSE); median of the runs",
+  "runs": 3,
+  "warehouse_size": "X-Small",
+  "credits_per_hour": 1,
+  "questions": [
+    {
+      "id": "uber_trips",
+      "company": "uber",
+      "expected": 15215374.0,
+      "trips": {
+        "value": 15215374.0,
+        "median_ms": 235.0,
+        "credits": 6.527777777777778e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-4f55-0000-0013ce6a7919",
+          "01c8e1a9-010a-58c7-0013-ce6a0001f86a",
+          "01c8e1a9-010a-58c7-0013-ce6a0001f86e"
+        ],
+        "passed": true,
+        "reason": "1.52154e+07 is within 1.0% of 1.52154e+07"
+      },
+      "daily": {
+        "value": 15215374.0,
+        "median_ms": 194.0,
+        "credits": 5.388888888888889e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-4f55-0000-0013ce6a791d",
+          "01c8e1a9-010a-52e9-0013-ce6a000239d2",
+          "01c8e1a9-010a-33a8-0000-0013ce6a5791"
+        ],
+        "passed": true,
+        "reason": "1.52154e+07 is within 1.0% of 1.52154e+07"
+      }
+    },
+    {
+      "id": "uber_shared_trips",
+      "company": "uber",
+      "expected": 163473.0,
+      "trips": {
+        "value": 163473.0,
+        "median_ms": 214.0,
+        "credits": 5.9444444444444445e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-54dc-0000-0013ce6a86a9",
+          "01c8e1a9-010a-52e9-0013-ce6a000239da",
+          "01c8e1a9-010a-599a-0013-ce6a0002508a"
+        ],
+        "passed": true,
+        "reason": "163473 is within 1.0% of 163473"
+      },
+      "daily": null
+    },
+    {
+      "id": "lyft_trips",
+      "company": "lyft",
+      "expected": 5705875.0,
+      "trips": {
+        "value": 5705875.0,
+        "median_ms": 150.0,
+        "credits": 4.1666666666666665e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-52e9-0013-ce6a000239de",
+          "01c8e1a9-010a-54dc-0000-0013ce6a86b1",
+          "01c8e1a9-010a-52e9-0013-ce6a000239e2"
+        ],
+        "passed": true,
+        "reason": "5.70588e+06 is within 1.0% of 5.70588e+06"
+      },
+      "daily": {
+        "value": 5705875.0,
+        "median_ms": 124.0,
+        "credits": 3.444444444444445e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-5338-0000-0013ce6aa6b9",
+          "01c8e1a9-010a-54dc-0000-0013ce6a86b5",
+          "01c8e1a9-010a-5338-0000-0013ce6aa6c1"
+        ],
+        "passed": true,
+        "reason": "5.70588e+06 is within 1.0% of 5.70588e+06"
+      }
+    },
+    {
+      "id": "lyft_shared_trips",
+      "company": "lyft",
+      "expected": 2545.0,
+      "trips": {
+        "value": 2545.0,
+        "median_ms": 148.0,
+        "credits": 4.111111111111111e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-5338-0000-0013ce6aa6c5",
+          "01c8e1a9-010a-54dc-0000-0013ce6a86b9",
+          "01c8e1a9-010a-33a8-0000-0013ce6a579d"
+        ],
+        "passed": true,
+        "reason": "2545 is within 1.0% of 2545"
+      },
+      "daily": null
+    },
+    {
+      "id": "uber_tips_manhattan",
+      "company": "uber",
+      "expected": 9612893.32,
+      "trips": {
+        "value": 9612893.319999998,
+        "median_ms": 366.0,
+        "credits": 0.00010166666666666667,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-5338-0000-0013ce6aa6c9",
+          "01c8e1a9-010a-52e9-0013-ce6a000239ea",
+          "01c8e1a9-010a-4f55-0000-0013ce6a7925"
+        ],
+        "passed": true,
+        "reason": "9.61289e+06 is within 1.0% of 9.61289e+06"
+      },
+      "daily": {
+        "value": 9612893.319999998,
+        "median_ms": 214.0,
+        "credits": 5.9444444444444445e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-54dc-0000-0013ce6a86bd",
+          "01c8e1a9-010a-4f55-0000-0013ce6a7929",
+          "01c8e1a9-010a-599a-0013-ce6a00025092"
+        ],
+        "passed": true,
+        "reason": "9.61289e+06 is within 1.0% of 9.61289e+06"
+      }
+    },
+    {
+      "id": "uber_avg_trip_miles",
+      "company": "uber",
+      "expected": 5.0336,
+      "trips": {
+        "value": 5.033571152440945,
+        "median_ms": 183.0,
+        "credits": 5.0833333333333333e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-58c7-0013-ce6a0001f87a",
+          "01c8e1a9-010a-58c7-0013-ce6a0001f87e",
+          "01c8e1a9-010a-4f55-0000-0013ce6a792d"
+        ],
+        "passed": true,
+        "reason": "5.03357 is within 1.0% of 5.0336"
+      },
+      "daily": {
+        "value": 5.033571152440945,
+        "median_ms": 83.0,
+        "credits": 2.3055555555555554e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-58c7-0013-ce6a0001f882",
+          "01c8e1a9-010a-4f55-0000-0013ce6a7931",
+          "01c8e1a9-010a-33a8-0000-0013ce6a57a9"
+        ],
+        "passed": true,
+        "reason": "5.03357 is within 1.0% of 5.0336"
+      }
+    },
+    {
+      "id": "uber_driver_pay_july_15",
+      "company": "uber",
+      "expected": 11198393.34,
+      "trips": {
+        "value": 11198393.34,
+        "median_ms": 105.0,
+        "credits": 2.9166666666666666e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-54dc-0000-0013ce6a86c9",
+          "01c8e1a9-010a-599a-0013-ce6a00025096",
+          "01c8e1a9-010a-4f55-0000-0013ce6a7939"
+        ],
+        "passed": true,
+        "reason": "1.11984e+07 is within 1.0% of 1.11984e+07"
+      },
+      "daily": {
+        "value": 11198393.34,
+        "median_ms": 99.0,
+        "credits": 2.75e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-5338-0000-0013ce6aa6d1",
+          "01c8e1a9-010a-58c7-0013-ce6a0001f88e",
+          "01c8e1a9-010a-52e9-0013-ce6a000239f6"
+        ],
+        "passed": true,
+        "reason": "1.11984e+07 is within 1.0% of 1.11984e+07"
+      }
+    },
+    {
+      "id": "uber_avg_trip_minutes",
+      "company": "uber",
+      "expected": 19.7553,
+      "trips": {
+        "value": 19.755295941654,
+        "median_ms": 187.0,
+        "credits": 5.1944444444444446e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-5338-0000-0013ce6aa6d9",
+          "01c8e1a9-010a-4f55-0000-0013ce6a793d",
+          "01c8e1a9-010a-58c7-0013-ce6a0001f892"
+        ],
+        "passed": true,
+        "reason": "19.7553 is within 1.0% of 19.7553"
+      },
+      "daily": {
+        "value": 19.75529594167934,
+        "median_ms": 66.0,
+        "credits": 1.8333333333333333e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-4f55-0000-0013ce6a7941",
+          "01c8e1a9-010a-33a8-0000-0013ce6a57b5",
+          "01c8e1a9-010a-58c7-0013-ce6a0001f896"
+        ],
+        "passed": true,
+        "reason": "19.7553 is within 1.0% of 19.7553"
+      }
+    },
+    {
+      "id": "lyft_tips_manhattan",
+      "company": "lyft",
+      "expected": 3513113.64,
+      "trips": {
+        "value": 3513113.6400000006,
+        "median_ms": 215.0,
+        "credits": 5.972222222222222e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1a9-010a-599a-0013-ce6a000250a2",
+          "01c8e1a9-010a-5338-0000-0013ce6aa6e5",
+          "01c8e1a9-010a-5338-0000-0013ce6aa6e9"
+        ],
+        "passed": true,
+        "reason": "3.51311e+06 is within 1.0% of 3.51311e+06"
+      },
+      "daily": {
+        "value": 3513113.64,
+        "median_ms": 196.0,
+        "credits": 5.4444444444444446e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1aa-010a-58c7-0013-ce6a0001f89e",
+          "01c8e1aa-010a-33a8-0000-0013ce6a57b9",
+          "01c8e1aa-010a-54dc-0000-0013ce6a86d5"
+        ],
+        "passed": true,
+        "reason": "3.51311e+06 is within 1.0% of 3.51311e+06"
+      }
+    },
+    {
+      "id": "lyft_avg_trip_miles",
+      "company": "lyft",
+      "expected": 4.7426,
+      "trips": {
+        "value": 4.742620916336232,
+        "median_ms": 177.0,
+        "credits": 4.9166666666666665e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1aa-010a-52e9-0013-ce6a000239fe",
+          "01c8e1aa-010a-52e9-0013-ce6a00023a02",
+          "01c8e1aa-010a-5338-0000-0013ce6aa6f1"
+        ],
+        "passed": true,
+        "reason": "4.74262 is within 1.0% of 4.7426"
+      },
+      "daily": {
+        "value": 4.742620916336232,
+        "median_ms": 64.0,
+        "credits": 1.7777777777777777e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1aa-010a-33a8-0000-0013ce6a57c1",
+          "01c8e1aa-010a-5338-0000-0013ce6aa6f5",
+          "01c8e1aa-010a-4f55-0000-0013ce6a794d"
+        ],
+        "passed": true,
+        "reason": "4.74262 is within 1.0% of 4.7426"
+      }
+    },
+    {
+      "id": "lyft_driver_pay_july_15",
+      "company": "lyft",
+      "expected": 3346701.09,
+      "trips": {
+        "value": 3346701.090000001,
+        "median_ms": 95.0,
+        "credits": 2.638888888888889e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1aa-010a-52e9-0013-ce6a00023a0a",
+          "01c8e1aa-010a-5338-0000-0013ce6aa6f9",
+          "01c8e1aa-010a-599a-0013-ce6a000250aa"
+        ],
+        "passed": true,
+        "reason": "3.3467e+06 is within 1.0% of 3.3467e+06"
+      },
+      "daily": {
+        "value": 3346701.09,
+        "median_ms": 72.0,
+        "credits": 2e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1aa-010a-33a8-0000-0013ce6a57c9",
+          "01c8e1aa-010a-52e9-0013-ce6a00023a12",
+          "01c8e1aa-010a-4f55-0000-0013ce6a7951"
+        ],
+        "passed": true,
+        "reason": "3.3467e+06 is within 1.0% of 3.3467e+06"
+      }
+    },
+    {
+      "id": "lyft_avg_trip_minutes",
+      "company": "lyft",
+      "expected": 18.7865,
+      "trips": {
+        "value": 18.786549521206,
+        "median_ms": 156.0,
+        "credits": 4.3333333333333334e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1aa-010a-54dc-0000-0013ce6a86e1",
+          "01c8e1aa-010a-5338-0000-0013ce6aa6fd",
+          "01c8e1aa-010a-599a-0013-ce6a000250b2"
+        ],
+        "passed": true,
+        "reason": "18.7865 is within 1.0% of 18.7865"
+      },
+      "daily": {
+        "value": 18.786549521326705,
+        "median_ms": 89.0,
+        "credits": 2.4722222222222223e-05,
+        "timing": "history",
+        "query_ids": [
+          "01c8e1aa-010a-599a-0013-ce6a000250b6",
+          "01c8e1aa-010a-599a-0013-ce6a000250ba",
+          "01c8e1aa-010a-52e9-0013-ce6a00023a1a"
+        ],
+        "passed": true,
+        "reason": "18.7865 is within 1.0% of 18.7865"
+      }
+    }
+  ]
+}

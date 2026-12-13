@@ -1,0 +1,296 @@
+{
+  "trips": 20921249,
+  "server_version": "18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "daily_existed_before": false,
+  "optimize_s": 223.8596889870023,
+  "same_answers": "trips_on_day: no ok answer before",
+  "phases": {
+    "before": {
+      "trips_on_day": {
+        "times_ms": [
+          11264.292996002041,
+          10295.810022002115,
+          16676.642295999045,
+          10363.94092000046,
+          10153.535080000438
+        ],
+        "median_ms": 10363.94092000046,
+        "max_ms": 16676.642295999045,
+        "not_ok": 5,
+        "details": [
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          }
+        ]
+      },
+      "trips_by_date_week": {
+        "times_ms": [
+          10160.15311999945,
+          10094.193414002802,
+          10201.176111997484,
+          10370.596372002183,
+          10200.898600000073
+        ],
+        "median_ms": 10200.898600000073,
+        "max_ms": 10370.596372002183,
+        "not_ok": 5,
+        "details": [
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          }
+        ]
+      },
+      "trips_miles_by_borough_july": {
+        "times_ms": [
+          14767.438979997678,
+          10243.017307999253,
+          10084.354645998246,
+          10191.680881998764,
+          10278.362560999085
+        ],
+        "median_ms": 10243.017307999253,
+        "max_ms": 14767.438979997678,
+        "not_ok": 5,
+        "details": [
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          }
+        ]
+      },
+      "all_by_zone_july": {
+        "times_ms": [
+          11148.646061999898,
+          10201.921921998292,
+          13058.56258499989,
+          10820.0626809994,
+          10210.493992999545
+        ],
+        "median_ms": 10820.0626809994,
+        "max_ms": 13058.56258499989,
+        "not_ok": 5,
+        "details": [
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          }
+        ]
+      },
+      "count_all": {
+        "times_ms": [
+          10633.784166999249,
+          10118.62798600123,
+          13337.81655599887,
+          10416.300756001874,
+          6595.218218000809
+        ],
+        "median_ms": 10416.300756001874,
+        "max_ms": 13337.81655599887,
+        "not_ok": 4,
+        "details": [
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          },
+          {
+            "status": "error",
+            "detail": "canceling statement due to statement timeout"
+          }
+        ]
+      },
+      "min_max_pickup": {
+        "times_ms": [
+          1452.2618240007432,
+          1394.8268929998449,
+          1428.8230769998336,
+          1183.7962629979302,
+          1316.410748000635
+        ],
+        "median_ms": 1394.8268929998449,
+        "max_ms": 1452.2618240007432,
+        "not_ok": 0,
+        "details": []
+      },
+      "count_day": {
+        "times_ms": [
+          1017.1264429991425,
+          951.7617880010221,
+          1031.5478009979415,
+          1142.658509001194,
+          1393.466741003067
+        ],
+        "median_ms": 1031.5478009979415,
+        "max_ms": 1393.466741003067,
+        "not_ok": 0,
+        "details": []
+      }
+    },
+    "after": {
+      "trips_on_day": {
+        "times_ms": [
+          117.13414500263752,
+          24.682352999661816,
+          71.71684000059031,
+          24.42504400096368,
+          22.38777199818287
+        ],
+        "median_ms": 24.682352999661816,
+        "max_ms": 117.13414500263752,
+        "not_ok": 0,
+        "details": []
+      },
+      "trips_by_date_week": {
+        "times_ms": [
+          25.557728000421776,
+          23.48868600165588,
+          34.53488900049706,
+          28.392336000251817,
+          28.960882998944726
+        ],
+        "median_ms": 28.392336000251817,
+        "max_ms": 34.53488900049706,
+        "not_ok": 0,
+        "details": []
+      },
+      "trips_miles_by_borough_july": {
+        "times_ms": [
+          37.868331997742644,
+          37.1423960023094,
+          30.07335099755437,
+          31.85586000108742,
+          30.555907000234583
+        ],
+        "median_ms": 31.85586000108742,
+        "max_ms": 37.868331997742644,
+        "not_ok": 0,
+        "details": []
+      },
+      "all_by_zone_july": {
+        "times_ms": [
+          42.83726799985743,
+          33.385635000740876,
+          309.83279600332025,
+          386.83938100075466,
+          325.40104299914674
+        ],
+        "median_ms": 309.83279600332025,
+        "max_ms": 386.83938100075466,
+        "not_ok": 0,
+        "details": []
+      },
+      "count_all": {
+        "times_ms": [
+          3954.0815170003043,
+          375.14333500075736,
+          406.960682998033,
+          420.26937600167,
+          363.10398500063457
+        ],
+        "median_ms": 406.960682998033,
+        "max_ms": 3954.0815170003043,
+        "not_ok": 0,
+        "details": []
+      },
+      "min_max_pickup": {
+        "times_ms": [
+          36.25811999881989,
+          25.58505100023467,
+          27.08198300024378,
+          25.16389299853472,
+          37.62773899870808
+        ],
+        "median_ms": 27.08198300024378,
+        "max_ms": 37.62773899870808,
+        "not_ok": 0,
+        "details": []
+      },
+      "count_day": {
+        "times_ms": [
+          55.39493600008427,
+          38.60863500085543,
+          37.97738900175318,
+          37.177229998633265,
+          43.23072300030617
+        ],
+        "median_ms": 38.60863500085543,
+        "max_ms": 55.39493600008427,
+        "not_ok": 0,
+        "details": []
+      }
+    }
+  }
+}

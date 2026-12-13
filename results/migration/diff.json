@@ -1,0 +1,524 @@
+{
+  "measured_at": "2026-12-12",
+  "sources": {
+    "trips": {
+      "file": "fhvhv_tripdata_2026-07.parquet",
+      "sha256": "8da280d9d23813aae02a6e1d1d1caa8b96eb5e8d38efcbc9a570faf1e418f5a8",
+      "rows": 20921249
+    },
+    "zones": {
+      "file": "taxi_zone_lookup.csv",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "rows": 265
+    }
+  },
+  "split": {
+    "rows_clean": 20921219,
+    "rows_quarantined": 30
+  },
+  "agent_table": {
+    "relation": "tlc.trips",
+    "rows": 20921219,
+    "only_in_agent_table": 0,
+    "only_in_copy": 0
+  },
+  "tables": {
+    "trips": {
+      "pg_relation": "raw.trips",
+      "duckdb_relation": "audit.trips_flagged",
+      "rows_pg": 20921249,
+      "rows_duckdb": 20921249,
+      "columns": [
+        {
+          "name": "hvfhs_license_num",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "dispatching_base_num",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "originating_base_num",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "request_datetime",
+          "pg_type": "timestamp without time zone",
+          "duckdb_type": "TIMESTAMP"
+        },
+        {
+          "name": "on_scene_datetime",
+          "pg_type": "timestamp without time zone",
+          "duckdb_type": "TIMESTAMP"
+        },
+        {
+          "name": "pickup_datetime",
+          "pg_type": "timestamp without time zone",
+          "duckdb_type": "TIMESTAMP"
+        },
+        {
+          "name": "dropoff_datetime",
+          "pg_type": "timestamp without time zone",
+          "duckdb_type": "TIMESTAMP"
+        },
+        {
+          "name": "pu_location_id",
+          "pg_type": "integer",
+          "duckdb_type": "INTEGER"
+        },
+        {
+          "name": "do_location_id",
+          "pg_type": "integer",
+          "duckdb_type": "INTEGER"
+        },
+        {
+          "name": "trip_miles",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "trip_time",
+          "pg_type": "bigint",
+          "duckdb_type": "BIGINT"
+        },
+        {
+          "name": "base_passenger_fare",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "tolls",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "bcf",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "sales_tax",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "congestion_surcharge",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "airport_fee",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "tips",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "driver_pay",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        },
+        {
+          "name": "shared_request_flag",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "shared_match_flag",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "access_a_ride_flag",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "wav_request_flag",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "wav_match_flag",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "cbd_congestion_fee",
+          "pg_type": "double precision",
+          "duckdb_type": "DOUBLE"
+        }
+      ],
+      "partitions": [
+        {
+          "key": "2026-07-01",
+          "rows_pg": 669042,
+          "rows_duckdb": 669042,
+          "checksum_pg": "385942911471846008575679",
+          "checksum_duckdb": "385942911471846008575679",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-02",
+          "rows_pg": 707308,
+          "rows_duckdb": 707308,
+          "checksum_pg": "407886573737786501295228",
+          "checksum_duckdb": "407886573737786501295228",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-03",
+          "rows_pg": 721953,
+          "rows_duckdb": 721953,
+          "checksum_pg": "416340145178188863959728",
+          "checksum_duckdb": "416340145178188863959728",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-04",
+          "rows_pg": 664415,
+          "rows_duckdb": 664415,
+          "checksum_pg": "382747989140768273164453",
+          "checksum_duckdb": "382747989140768273164453",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-05",
+          "rows_pg": 608449,
+          "rows_duckdb": 608449,
+          "checksum_pg": "350814454667979031307314",
+          "checksum_duckdb": "350814454667979031307314",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-06",
+          "rows_pg": 637419,
+          "rows_duckdb": 637419,
+          "checksum_pg": "367707187255867413536106",
+          "checksum_duckdb": "367707187255867413536106",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-07",
+          "rows_pg": 580100,
+          "rows_duckdb": 580100,
+          "checksum_pg": "334189389019486654204989",
+          "checksum_duckdb": "334189389019486654204989",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-08",
+          "rows_pg": 609819,
+          "rows_duckdb": 609819,
+          "checksum_pg": "351328528393490990339415",
+          "checksum_duckdb": "351328528393490990339415",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-09",
+          "rows_pg": 671612,
+          "rows_duckdb": 671612,
+          "checksum_pg": "387316902775036211508611",
+          "checksum_duckdb": "387316902775036211508611",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-10",
+          "rows_pg": 730009,
+          "rows_duckdb": 730009,
+          "checksum_pg": "420793465841990461431951",
+          "checksum_duckdb": "420793465841990461431951",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-11",
+          "rows_pg": 781829,
+          "rows_duckdb": 781829,
+          "checksum_pg": "450975143354260865659464",
+          "checksum_duckdb": "450975143354260865659464",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-12",
+          "rows_pg": 683267,
+          "rows_duckdb": 683267,
+          "checksum_pg": "394375914076844181840435",
+          "checksum_duckdb": "394375914076844181840435",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-13",
+          "rows_pg": 582980,
+          "rows_duckdb": 582980,
+          "checksum_pg": "335756806872397340901202",
+          "checksum_duckdb": "335756806872397340901202",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-14",
+          "rows_pg": 622225,
+          "rows_duckdb": 622225,
+          "checksum_pg": "358559054966788213416524",
+          "checksum_duckdb": "358559054966788213416524",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-15",
+          "rows_pg": 685587,
+          "rows_duckdb": 685587,
+          "checksum_pg": "395191052243499547189102",
+          "checksum_duckdb": "395191052243499547189102",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-16",
+          "rows_pg": 708834,
+          "rows_duckdb": 708834,
+          "checksum_pg": "408806330310122138254748",
+          "checksum_duckdb": "408806330310122138254748",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-17",
+          "rows_pg": 750861,
+          "rows_duckdb": 750861,
+          "checksum_pg": "432702123622871126147641",
+          "checksum_duckdb": "432702123622871126147641",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-18",
+          "rows_pg": 812092,
+          "rows_duckdb": 812092,
+          "checksum_pg": "467935267452558279520245",
+          "checksum_duckdb": "467935267452558279520245",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-19",
+          "rows_pg": 684762,
+          "rows_duckdb": 684762,
+          "checksum_pg": "394597502350333516197220",
+          "checksum_duckdb": "394597502350333516197220",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-20",
+          "rows_pg": 608901,
+          "rows_duckdb": 608901,
+          "checksum_pg": "351085444885806352637118",
+          "checksum_duckdb": "351085444885806352637118",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-21",
+          "rows_pg": 617873,
+          "rows_duckdb": 617873,
+          "checksum_pg": "355755396710170573734367",
+          "checksum_duckdb": "355755396710170573734367",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-22",
+          "rows_pg": 638943,
+          "rows_duckdb": 638943,
+          "checksum_pg": "367826623987878405612059",
+          "checksum_duckdb": "367826623987878405612059",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-23",
+          "rows_pg": 668440,
+          "rows_duckdb": 668440,
+          "checksum_pg": "385938495849715525136271",
+          "checksum_duckdb": "385938495849715525136271",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-24",
+          "rows_pg": 727611,
+          "rows_duckdb": 727611,
+          "checksum_pg": "419524549466770597654573",
+          "checksum_duckdb": "419524549466770597654573",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-25",
+          "rows_pg": 762258,
+          "rows_duckdb": 762258,
+          "checksum_pg": "439766265122443656282514",
+          "checksum_duckdb": "439766265122443656282514",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-26",
+          "rows_pg": 674051,
+          "rows_duckdb": 674051,
+          "checksum_pg": "388471197497747633900587",
+          "checksum_duckdb": "388471197497747633900587",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-27",
+          "rows_pg": 602037,
+          "rows_duckdb": 602037,
+          "checksum_pg": "347209332439609437375779",
+          "checksum_duckdb": "347209332439609437375779",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-28",
+          "rows_pg": 618225,
+          "rows_duckdb": 618225,
+          "checksum_pg": "356148272559037134201938",
+          "checksum_duckdb": "356148272559037134201938",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-29",
+          "rows_pg": 650312,
+          "rows_duckdb": 650312,
+          "checksum_pg": "374980858576966582980536",
+          "checksum_duckdb": "374980858576966582980536",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-30",
+          "rows_pg": 699351,
+          "rows_duckdb": 699351,
+          "checksum_pg": "403078900909106041713260",
+          "checksum_duckdb": "403078900909106041713260",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        },
+        {
+          "key": "2026-07-31",
+          "rows_pg": 740684,
+          "rows_duckdb": 740684,
+          "checksum_pg": "426789849250821763000162",
+          "checksum_duckdb": "426789849250821763000162",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        }
+      ],
+      "rows_only_in_pg": 0,
+      "rows_only_in_duckdb": 0
+    },
+    "zones": {
+      "pg_relation": "raw.zones",
+      "duckdb_relation": "tlc.zones",
+      "rows_pg": 265,
+      "rows_duckdb": 265,
+      "columns": [
+        {
+          "name": "location_id",
+          "pg_type": "integer",
+          "duckdb_type": "INTEGER"
+        },
+        {
+          "name": "borough",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "zone",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        },
+        {
+          "name": "service_zone",
+          "pg_type": "text",
+          "duckdb_type": "VARCHAR"
+        }
+      ],
+      "partitions": [
+        {
+          "key": "all",
+          "rows_pg": 265,
+          "rows_duckdb": 265,
+          "checksum_pg": "160817125805174663102",
+          "checksum_duckdb": "160817125805174663102",
+          "only_in_pg": 0,
+          "only_in_duckdb": 0,
+          "samples": []
+        }
+      ],
+      "rows_only_in_pg": 0,
+      "rows_only_in_duckdb": 0
+    }
+  },
+  "time_zones": {
+    "checked": [
+      "UTC",
+      "America/New_York"
+    ],
+    "same": true
+  },
+  "differences": []
+}

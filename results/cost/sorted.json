@@ -1,0 +1,245 @@
+{
+  "measured_at": "2026-12-11",
+  "duckdb_version": "2.0.1",
+  "layout": "table",
+  "trips": "tlc.trips",
+  "trips_rows": 20921219,
+  "questions": [
+    {
+      "id": "uber_trips",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'",
+      "value": 15215345,
+      "bytes_read": 32768118,
+      "duckdb_bytes_read": 0,
+      "row_groups_scanned": 124,
+      "row_groups_total": 171,
+      "rows_scanned": 15237120,
+      "files_read": null,
+      "time_ms": 3.110560999630252,
+      "times_ms": [
+        3.143004003504757,
+        3.110560999630252,
+        4.055096000229241,
+        2.6715579988376703,
+        2.7201359989703633
+      ]
+    },
+    {
+      "id": "uber_shared_trips",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+      "value": 163472,
+      "bytes_read": 63438966,
+      "duckdb_bytes_read": 0,
+      "row_groups_scanned": 124,
+      "row_groups_total": 171,
+      "rows_scanned": 15237120,
+      "files_read": null,
+      "time_ms": 10.721088998252526,
+      "times_ms": [
+        10.721088998252526,
+        10.348042000259738,
+        11.74257299862802,
+        15.272830001777038,
+        10.422168001241516
+      ]
+    },
+    {
+      "id": "lyft_trips",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'",
+      "value": 5705874,
+      "bytes_read": 12845175,
+      "duckdb_bytes_read": 0,
+      "row_groups_scanned": 48,
+      "row_groups_total": 171,
+      "rows_scanned": 5806979,
+      "files_read": null,
+      "time_ms": 1.756908000970725,
+      "times_ms": [
+        2.164560999517562,
+        1.756908000970725,
+        1.6551349981455132,
+        2.2802989988122135,
+        1.4853380016575102
+      ]
+    },
+    {
+      "id": "lyft_shared_trips",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+      "value": 2545,
+      "bytes_read": 25165943,
+      "duckdb_bytes_read": 0,
+      "row_groups_scanned": 48,
+      "row_groups_total": 171,
+      "rows_scanned": 5806979,
+      "files_read": null,
+      "time_ms": 4.6458379983960185,
+      "times_ms": [
+        5.369181999412831,
+        4.883252000581706,
+        4.6458379983960185,
+        4.4761540011677425,
+        4.616752001311397
+      ]
+    },
+    {
+      "id": "uber_tips_manhattan",
+      "sql": "SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'",
+      "value": 9612893.319999076,
+      "bytes_read": 96206967,
+      "duckdb_bytes_read": 65011712,
+      "row_groups_scanned": 124,
+      "row_groups_total": 171,
+      "rows_scanned": 15237120,
+      "files_read": null,
+      "time_ms": 22.293652000371367,
+      "times_ms": [
+        27.89481999934651,
+        21.805145999678643,
+        20.99174900286016,
+        22.293652000371367,
+        25.368720998812933
+      ]
+    },
+    {
+      "id": "uber_avg_trip_miles",
+      "sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "value": 5.03358074627948,
+      "bytes_read": 65273975,
+      "duckdb_bytes_read": 32505856,
+      "row_groups_scanned": 124,
+      "row_groups_total": 171,
+      "rows_scanned": 15237120,
+      "files_read": null,
+      "time_ms": 9.142949002125533,
+      "times_ms": [
+        17.037620000337483,
+        13.71661499797483,
+        9.142949002125533,
+        9.124110998527613,
+        8.9809620003507
+      ]
+    },
+    {
+      "id": "uber_driver_pay_july_15",
+      "sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "value": 11198393.33999994,
+      "bytes_read": 6029431,
+      "duckdb_bytes_read": 3932160,
+      "row_groups_scanned": 7,
+      "row_groups_total": 171,
+      "rows_scanned": 829440,
+      "files_read": null,
+      "time_ms": 1.7011710006045178,
+      "times_ms": [
+        1.8404360016575083,
+        1.6691719974915031,
+        1.5608739995514043,
+        1.7011710006045178,
+        2.085780000925297
+      ]
+    },
+    {
+      "id": "uber_avg_trip_minutes",
+      "sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "value": 19.755333594692342,
+      "bytes_read": 65273976,
+      "duckdb_bytes_read": 32505856,
+      "row_groups_scanned": 124,
+      "row_groups_total": 171,
+      "rows_scanned": 15237120,
+      "files_read": null,
+      "time_ms": 10.846205997950165,
+      "times_ms": [
+        12.04058400253416,
+        17.327653000393184,
+        10.846205997950165,
+        10.209079999185633,
+        10.267288998875301
+      ]
+    },
+    {
+      "id": "lyft_tips_manhattan",
+      "sql": "SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'",
+      "value": 3513113.639999942,
+      "bytes_read": 37748856,
+      "duckdb_bytes_read": 25165824,
+      "row_groups_scanned": 48,
+      "row_groups_total": 171,
+      "rows_scanned": 5806979,
+      "files_read": null,
+      "time_ms": 9.466686999076046,
+      "times_ms": [
+        9.928452000167454,
+        9.41751600112184,
+        9.56904800113989,
+        9.466686999076046,
+        9.33175700265565
+      ]
+    },
+    {
+      "id": "lyft_avg_trip_miles",
+      "sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "value": 4.742621663044118,
+      "bytes_read": 29098104,
+      "duckdb_bytes_read": 16515072,
+      "row_groups_scanned": 48,
+      "row_groups_total": 171,
+      "rows_scanned": 5806979,
+      "files_read": null,
+      "time_ms": 4.3247869980405085,
+      "times_ms": [
+        4.9603309998929035,
+        4.970468999090372,
+        4.3247869980405085,
+        4.1414539991819765,
+        4.054236000229139
+      ]
+    },
+    {
+      "id": "lyft_driver_pay_july_15",
+      "sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "value": 3346701.0900000185,
+      "bytes_read": 2883704,
+      "duckdb_bytes_read": 1835008,
+      "row_groups_scanned": 3,
+      "row_groups_total": 171,
+      "rows_scanned": 342016,
+      "files_read": null,
+      "time_ms": 1.7420270014554262,
+      "times_ms": [
+        1.7772279970813543,
+        1.6558810020796955,
+        1.7923509985848796,
+        1.7420270014554262,
+        1.4727609996043611
+      ]
+    },
+    {
+      "id": "lyft_avg_trip_minutes",
+      "sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "value": 18.786552337701497,
+      "bytes_read": 25428089,
+      "duckdb_bytes_read": 12582912,
+      "row_groups_scanned": 48,
+      "row_groups_total": 171,
+      "rows_scanned": 5806979,
+      "files_read": null,
+      "time_ms": 6.106321998231579,
+      "times_ms": [
+        6.5254440014541615,
+        6.765730002371129,
+        5.510644001333276,
+        6.106321998231579,
+        5.0166889996035025
+      ]
+    }
+  ],
+  "totals": {
+    "bytes_read": 462161304,
+    "duckdb_bytes_read": 190054400,
+    "row_groups_scanned": 870,
+    "row_groups_total": 2052,
+    "rows_scanned": 106391951,
+    "time_ms": 85.85819699510466
+  }
+}

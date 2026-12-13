@@ -1,0 +1,245 @@
+{
+  "measured_at": "2026-12-11",
+  "duckdb_version": "2.0.1",
+  "layout": "parquet",
+  "trips": "data/parquet/trips",
+  "trips_rows": 20921219,
+  "questions": [
+    {
+      "id": "uber_trips",
+      "sql": "SELECT count(*) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) WHERE hvfhs_license_num = 'HV0003'",
+      "value": 15215345,
+      "bytes_read": 1025830,
+      "duckdb_bytes_read": 1025716,
+      "row_groups_scanned": 136,
+      "row_groups_total": 185,
+      "rows_scanned": 15215345,
+      "files_read": 31,
+      "time_ms": 11.490378998132655,
+      "times_ms": [
+        10.659122999641113,
+        9.768575000634883,
+        12.59639199997764,
+        13.15278700349154,
+        11.490378998132655
+      ]
+    },
+    {
+      "id": "uber_shared_trips",
+      "sql": "SELECT count(*) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+      "value": 163472,
+      "bytes_read": 1520542,
+      "duckdb_bytes_read": 1520425,
+      "row_groups_scanned": 136,
+      "row_groups_total": 185,
+      "rows_scanned": 163472,
+      "files_read": 31,
+      "time_ms": 16.218265998759307,
+      "times_ms": [
+        15.071245998115046,
+        16.218265998759307,
+        15.510319997702027,
+        46.12614600046072,
+        37.05934500248986
+      ]
+    },
+    {
+      "id": "lyft_trips",
+      "sql": "SELECT count(*) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) WHERE hvfhs_license_num = 'HV0005'",
+      "value": 5705874,
+      "bytes_read": 1022517,
+      "duckdb_bytes_read": 1022400,
+      "row_groups_scanned": 80,
+      "row_groups_total": 185,
+      "rows_scanned": 5705874,
+      "files_read": 31,
+      "time_ms": 9.034563998284284,
+      "times_ms": [
+        9.167363001324702,
+        9.034563998284284,
+        8.304970000608591,
+        8.21741599793313,
+        9.49510699865641
+      ]
+    },
+    {
+      "id": "lyft_shared_trips",
+      "sql": "SELECT count(*) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+      "value": 2545,
+      "bytes_read": 1163354,
+      "duckdb_bytes_read": 1163236,
+      "row_groups_scanned": 79,
+      "row_groups_total": 185,
+      "rows_scanned": 2545,
+      "files_read": 31,
+      "time_ms": 11.494428999867523,
+      "times_ms": [
+        11.494428999867523,
+        12.093559002096299,
+        12.236375001521083,
+        9.729122000862844,
+        10.786336999444757
+      ]
+    },
+    {
+      "id": "uber_tips_manhattan",
+      "sql": "SELECT sum(t.tips) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'",
+      "value": 9612893.319999106,
+      "bytes_read": 32301306,
+      "duckdb_bytes_read": 32039043,
+      "row_groups_scanned": 136,
+      "row_groups_total": 185,
+      "rows_scanned": 5574499,
+      "files_read": 31,
+      "time_ms": 55.71570400206838,
+      "times_ms": [
+        45.64082899742061,
+        53.977719999238616,
+        64.85070599956089,
+        55.71570400206838,
+        62.832070001604734
+      ]
+    },
+    {
+      "id": "uber_avg_trip_miles",
+      "sql": "SELECT avg(t.trip_miles) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t WHERE t.hvfhs_license_num = 'HV0003'",
+      "value": 5.033580746279507,
+      "bytes_read": 30902813,
+      "duckdb_bytes_read": 30902693,
+      "row_groups_scanned": 136,
+      "row_groups_total": 185,
+      "rows_scanned": 15215345,
+      "files_read": 31,
+      "time_ms": 27.851867002027575,
+      "times_ms": [
+        27.851867002027575,
+        26.049800999317085,
+        24.8337619996164,
+        29.78974500001641,
+        48.748736997367814
+      ]
+    },
+    {
+      "id": "uber_driver_pay_july_15",
+      "sql": "SELECT sum(t.driver_pay) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16' AND t.pickup_date = '2026-07-15'",
+      "value": 11198393.339999937,
+      "bytes_read": 2607359,
+      "duckdb_bytes_read": 2607239,
+      "row_groups_scanned": 5,
+      "row_groups_total": 6,
+      "rows_scanned": 515222,
+      "files_read": 1,
+      "time_ms": 5.486300000484334,
+      "times_ms": [
+        5.25709399880725,
+        5.486300000484334,
+        5.454108999401797,
+        5.7634619988675695,
+        5.726816998503637
+      ]
+    },
+    {
+      "id": "uber_avg_trip_minutes",
+      "sql": "SELECT avg(t.trip_time / 60.0) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t WHERE t.hvfhs_license_num = 'HV0003'",
+      "value": 19.75533359469248,
+      "bytes_read": 30692811,
+      "duckdb_bytes_read": 30692691,
+      "row_groups_scanned": 136,
+      "row_groups_total": 185,
+      "rows_scanned": 15215345,
+      "files_read": 31,
+      "time_ms": 28.676150999672245,
+      "times_ms": [
+        30.62518899969291,
+        31.87872800117475,
+        28.676150999672245,
+        26.219888997729868,
+        28.132236999226734
+      ]
+    },
+    {
+      "id": "lyft_tips_manhattan",
+      "sql": "SELECT sum(t.tips) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'",
+      "value": 3513113.639999957,
+      "bytes_read": 16476130,
+      "duckdb_bytes_read": 16213865,
+      "row_groups_scanned": 80,
+      "row_groups_total": 185,
+      "rows_scanned": 1844898,
+      "files_read": 31,
+      "time_ms": 21.928414000285557,
+      "times_ms": [
+        31.51037000134238,
+        21.928414000285557,
+        21.420080000098096,
+        21.58349299861584,
+        34.44069899705937
+      ]
+    },
+    {
+      "id": "lyft_avg_trip_miles",
+      "sql": "SELECT avg(t.trip_miles) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t WHERE t.hvfhs_license_num = 'HV0005'",
+      "value": 4.7426216630441775,
+      "bytes_read": 22185102,
+      "duckdb_bytes_read": 22184981,
+      "row_groups_scanned": 80,
+      "row_groups_total": 185,
+      "rows_scanned": 5705874,
+      "files_read": 31,
+      "time_ms": 18.929081001260784,
+      "times_ms": [
+        26.83065000019269,
+        28.38826299921493,
+        18.929081001260784,
+        18.29680700029712,
+        17.568661001860164
+      ]
+    },
+    {
+      "id": "lyft_driver_pay_july_15",
+      "sql": "SELECT sum(t.driver_pay) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16' AND t.pickup_date = '2026-07-15'",
+      "value": 3346701.0899999975,
+      "bytes_read": 1026459,
+      "duckdb_bytes_read": 1026337,
+      "row_groups_scanned": 2,
+      "row_groups_total": 6,
+      "rows_scanned": 170365,
+      "files_read": 1,
+      "time_ms": 6.512975000077859,
+      "times_ms": [
+        5.580106000707019,
+        7.4839510016317945,
+        9.89345299967681,
+        6.512975000077859,
+        5.416598000010708
+      ]
+    },
+    {
+      "id": "lyft_avg_trip_minutes",
+      "sql": "SELECT avg(t.trip_time / 60.0) FROM read_parquet('data/parquet/trips/*/*.parquet', hive_partitioning = true) t WHERE t.hvfhs_license_num = 'HV0005'",
+      "value": 18.78655233770186,
+      "bytes_read": 15448651,
+      "duckdb_bytes_read": 15448529,
+      "row_groups_scanned": 80,
+      "row_groups_total": 185,
+      "rows_scanned": 5705874,
+      "files_read": 31,
+      "time_ms": 17.401504999725148,
+      "times_ms": [
+        17.01374800177291,
+        16.27521800037357,
+        17.72613999855821,
+        17.401504999725148,
+        18.232723999972222
+      ]
+    }
+  ],
+  "totals": {
+    "bytes_read": 156372874,
+    "duckdb_bytes_read": 155847155,
+    "row_groups_scanned": 1086,
+    "row_groups_total": 1862,
+    "rows_scanned": 71034658,
+    "time_ms": 230.73963500064565
+  }
+}

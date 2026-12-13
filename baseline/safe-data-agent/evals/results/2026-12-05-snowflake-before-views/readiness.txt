@@ -1,0 +1,22 @@
+table_descriptions: 80/100 - 4 of 5 tables described
+  source: https://docs.snowflake.com/en/sql-reference/info-schema/tables
+  query: SELECT COUNT(*), COUNT(CASE WHEN COMMENT <> '' THEN 1 END) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'TLC'
+column_descriptions: 96/100 - 48 of 50 columns described
+  source: https://docs.snowflake.com/en/sql-reference/info-schema/columns
+  query: SELECT COUNT(*), COUNT(CASE WHEN COMMENT <> '' THEN 1 END) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'TLC'
+no_sensitive_columns: 100/100 - the company roles read no column matching the personal-data pattern
+  source: https://docs.snowflake.com/en/sql-reference/info-schema/columns
+  query: SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'TLC' AND TABLE_NAME IN ('TRIPS', 'ZONES', 'DAILY') ORDER BY 1, 2
+rls_on_company_tables: 100/100 - 2 of 2 company tables have an active row access policy
+  source: https://docs.snowflake.com/en/sql-reference/functions/policy_references
+  query: SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'TLC' AND COLUMN_NAME = 'HVFHS_LICENSE_NUM' ORDER BY 1
+agent_cannot_write: 100/100 - the company roles hold only USAGE and SELECT, and no role
+  source: https://docs.snowflake.com/en/sql-reference/sql/show-grants
+  query: SHOW GRANTS TO ROLE SDA_UBER
+statement_timeout: 100/100 - warehouse SDA_WH cuts a statement at 300 s
+  source: https://docs.snowflake.com/en/sql-reference/parameters#statement-timeout-in-seconds
+  query: SHOW PARAMETERS LIKE 'STATEMENT_TIMEOUT_IN_SECONDS' IN WAREHOUSE SDA_WH
+resource_monitor: 100/100 - warehouse SDA_WH has monitor SDA_MONITOR
+  source: https://docs.snowflake.com/en/sql-reference/sql/show-warehouses
+  query: SHOW WAREHOUSES LIKE 'SDA_WH'
+total: 96.6/100

@@ -1,0 +1,641 @@
+{
+  "sqlglot_version": "30.40.0",
+  "dialects": [
+    "snowflake",
+    "bigquery",
+    "databricks"
+  ],
+  "nodes": {
+    "model.trips": {
+      "kind": "model",
+      "duckdb_sql": "-- The trips the agent reads: every row that is not impossible, suspect ones included.\nselect * exclude (row_id, reasons, suspect)\nfrom \"warehouse\".\"audit\".\"trips_flagged\"\nwhere array_length(reasons) = 0\norder by hvfhs_license_num, pickup_datetime",
+      "translations": {
+        "snowflake": {
+          "sql": "/* The trips the agent reads: every row that is not impossible, suspect ones included. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_SIZE(reasons) = 0 ORDER BY hvfhs_license_num, pickup_datetime",
+          "read_back": true,
+          "round_trip_sql": "/* The trips the agent reads: every row that is not impossible, suspect ones included. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 ORDER BY hvfhs_license_num, pickup_datetime"
+        },
+        "bigquery": {
+          "sql": "/* The trips the agent reads: every row that is not impossible, suspect ones included. */ SELECT * EXCEPT (row_id, reasons, suspect) FROM `warehouse`.`audit`.`trips_flagged` WHERE ARRAY_LENGTH(reasons) = 0 ORDER BY hvfhs_license_num NULLS LAST, pickup_datetime NULLS LAST",
+          "read_back": true,
+          "round_trip_sql": "/* The trips the agent reads: every row that is not impossible, suspect ones included. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 ORDER BY hvfhs_license_num, pickup_datetime"
+        },
+        "databricks": {
+          "sql": "/* The trips the agent reads: every row that is not impossible, suspect ones included. */ SELECT * EXCEPT (row_id, reasons, suspect) FROM `warehouse`.`audit`.`trips_flagged` WHERE SIZE(reasons) = 0 ORDER BY hvfhs_license_num NULLS LAST, pickup_datetime NULLS LAST",
+          "read_back": true,
+          "round_trip_sql": "/* The trips the agent reads: every row that is not impossible, suspect ones included. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 ORDER BY hvfhs_license_num, pickup_datetime"
+        }
+      }
+    },
+    "model.zones": {
+      "kind": "model",
+      "duckdb_sql": "select * from \"warehouse\".\"staging\".\"stg_zones\"",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT * FROM \"warehouse\".\"staging\".\"stg_zones\"",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"warehouse\".\"staging\".\"stg_zones\""
+        },
+        "bigquery": {
+          "sql": "SELECT * FROM `warehouse`.`staging`.`stg_zones`",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"warehouse\".\"staging\".\"stg_zones\""
+        },
+        "databricks": {
+          "sql": "SELECT * FROM `warehouse`.`staging`.`stg_zones`",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"warehouse\".\"staging\".\"stg_zones\""
+        }
+      }
+    },
+    "model.stg_trips": {
+      "kind": "model",
+      "duckdb_sql": "select * from \"pg\".\"raw\".\"trips\"",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT * FROM \"pg\".\"raw\".\"trips\"",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"pg\".\"raw\".\"trips\""
+        },
+        "bigquery": {
+          "sql": "SELECT * FROM `pg`.`raw`.`trips`",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"pg\".\"raw\".\"trips\""
+        },
+        "databricks": {
+          "sql": "SELECT * FROM `pg`.`raw`.`trips`",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"pg\".\"raw\".\"trips\""
+        }
+      }
+    },
+    "model.stg_zones": {
+      "kind": "model",
+      "duckdb_sql": "select * from \"pg\".\"raw\".\"zones\"",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT * FROM \"pg\".\"raw\".\"zones\"",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"pg\".\"raw\".\"zones\""
+        },
+        "bigquery": {
+          "sql": "SELECT * FROM `pg`.`raw`.`zones`",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"pg\".\"raw\".\"zones\""
+        },
+        "databricks": {
+          "sql": "SELECT * FROM `pg`.`raw`.`zones`",
+          "read_back": true,
+          "round_trip_sql": "SELECT * FROM \"pg\".\"raw\".\"zones\""
+        }
+      }
+    },
+    "model.trips_strict": {
+      "kind": "model",
+      "duckdb_sql": "-- The strict variant of tlc.trips: no impossible row and no doubtful one.\nselect * exclude (row_id, reasons, suspect)\nfrom \"warehouse\".\"audit\".\"trips_flagged\"\nwhere array_length(reasons) = 0 and array_length(suspect) = 0",
+      "translations": {
+        "snowflake": {
+          "sql": "/* The strict variant of tlc.trips: no impossible row and no doubtful one. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_SIZE(reasons) = 0 AND ARRAY_SIZE(suspect) = 0",
+          "read_back": true,
+          "round_trip_sql": "/* The strict variant of tlc.trips: no impossible row and no doubtful one. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) = 0"
+        },
+        "bigquery": {
+          "sql": "/* The strict variant of tlc.trips: no impossible row and no doubtful one. */ SELECT * EXCEPT (row_id, reasons, suspect) FROM `warehouse`.`audit`.`trips_flagged` WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) = 0",
+          "read_back": true,
+          "round_trip_sql": "/* The strict variant of tlc.trips: no impossible row and no doubtful one. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) = 0"
+        },
+        "databricks": {
+          "sql": "/* The strict variant of tlc.trips: no impossible row and no doubtful one. */ SELECT * EXCEPT (row_id, reasons, suspect) FROM `warehouse`.`audit`.`trips_flagged` WHERE SIZE(reasons) = 0 AND SIZE(suspect) = 0",
+          "read_back": true,
+          "round_trip_sql": "/* The strict variant of tlc.trips: no impossible row and no doubtful one. */ SELECT * EXCLUDE (row_id, reasons, suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) = 0"
+        }
+      }
+    },
+    "model.trips_suspect": {
+      "kind": "model",
+      "duckdb_sql": "-- The clean rows that are doubtful: they are in tlc.trips too.\nselect * exclude (reasons)\nfrom \"warehouse\".\"audit\".\"trips_flagged\"\nwhere array_length(reasons) = 0 and array_length(suspect) > 0",
+      "translations": {
+        "snowflake": {
+          "sql": "/* The clean rows that are doubtful: they are in tlc.trips too. */ SELECT * EXCLUDE (reasons) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_SIZE(reasons) = 0 AND ARRAY_SIZE(suspect) > 0",
+          "read_back": true,
+          "round_trip_sql": "/* The clean rows that are doubtful: they are in tlc.trips too. */ SELECT * EXCLUDE (reasons) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) > 0"
+        },
+        "bigquery": {
+          "sql": "/* The clean rows that are doubtful: they are in tlc.trips too. */ SELECT * EXCEPT (reasons) FROM `warehouse`.`audit`.`trips_flagged` WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) > 0",
+          "read_back": true,
+          "round_trip_sql": "/* The clean rows that are doubtful: they are in tlc.trips too. */ SELECT * EXCLUDE (reasons) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) > 0"
+        },
+        "databricks": {
+          "sql": "/* The clean rows that are doubtful: they are in tlc.trips too. */ SELECT * EXCEPT (reasons) FROM `warehouse`.`audit`.`trips_flagged` WHERE SIZE(reasons) = 0 AND SIZE(suspect) > 0",
+          "read_back": true,
+          "round_trip_sql": "/* The clean rows that are doubtful: they are in tlc.trips too. */ SELECT * EXCLUDE (reasons) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) = 0 AND ARRAY_LENGTH(suspect) > 0"
+        }
+      }
+    },
+    "model.trips_quarantine": {
+      "kind": "model",
+      "duckdb_sql": "-- The impossible rows, with every reason each was stopped.\nselect * exclude (suspect)\nfrom \"warehouse\".\"audit\".\"trips_flagged\"\nwhere array_length(reasons) > 0",
+      "translations": {
+        "snowflake": {
+          "sql": "/* The impossible rows, with every reason each was stopped. */ SELECT * EXCLUDE (suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_SIZE(reasons) > 0",
+          "read_back": true,
+          "round_trip_sql": "/* The impossible rows, with every reason each was stopped. */ SELECT * EXCLUDE (suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) > 0"
+        },
+        "bigquery": {
+          "sql": "/* The impossible rows, with every reason each was stopped. */ SELECT * EXCEPT (suspect) FROM `warehouse`.`audit`.`trips_flagged` WHERE ARRAY_LENGTH(reasons) > 0",
+          "read_back": true,
+          "round_trip_sql": "/* The impossible rows, with every reason each was stopped. */ SELECT * EXCLUDE (suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) > 0"
+        },
+        "databricks": {
+          "sql": "/* The impossible rows, with every reason each was stopped. */ SELECT * EXCEPT (suspect) FROM `warehouse`.`audit`.`trips_flagged` WHERE SIZE(reasons) > 0",
+          "read_back": true,
+          "round_trip_sql": "/* The impossible rows, with every reason each was stopped. */ SELECT * EXCLUDE (suspect) FROM \"warehouse\".\"audit\".\"trips_flagged\" WHERE ARRAY_LENGTH(reasons) > 0"
+        }
+      }
+    },
+    "model.trips_flagged": {
+      "kind": "model",
+      "duckdb_sql": "-- Every raw row once, with its id, the reasons it is impossible and the flags that make it\n-- doubtful. The rules are those of sano.tlc.CLASSES, explained in docs/quarantine.md.\n\n\n\n\nwith numbered as (\n    -- Identical rows (nulls equal nulls) are interchangeable, so any of them may be the first.\n    select\n        *,\n        row_number() over (partition by \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\") as occurrence\n    from \"warehouse\".\"staging\".\"stg_trips\"\n),\n\nknown_zones as (\n    select location_id from \"warehouse\".\"staging\".\"stg_zones\" where location_id is not null\n)\n\nselect\n    \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\",\n    -- chr(31) separates the columns and chr(30) marks a null: neither is in the TLC's text.\n    md5(concat_ws(\n        chr(31)\n        \n        , coalesce(cast(\"hvfhs_license_num\" as varchar), chr(30))\n        \n        , coalesce(cast(\"dispatching_base_num\" as varchar), chr(30))\n        \n        , coalesce(cast(\"originating_base_num\" as varchar), chr(30))\n        \n        , coalesce(cast(\"request_datetime\" as varchar), chr(30))\n        \n        , coalesce(cast(\"on_scene_datetime\" as varchar), chr(30))\n        \n        , coalesce(cast(\"pickup_datetime\" as varchar), chr(30))\n        \n        , coalesce(cast(\"dropoff_datetime\" as varchar), chr(30))\n        \n        , coalesce(cast(\"pu_location_id\" as varchar), chr(30))\n        \n        , coalesce(cast(\"do_location_id\" as varchar), chr(30))\n        \n        , coalesce(cast(\"trip_miles\" as varchar), chr(30))\n        \n        , coalesce(cast(\"trip_time\" as varchar), chr(30))\n        \n        , coalesce(cast(\"base_passenger_fare\" as varchar), chr(30))\n        \n        , coalesce(cast(\"tolls\" as varchar), chr(30))\n        \n        , coalesce(cast(\"bcf\" as varchar), chr(30))\n        \n        , coalesce(cast(\"sales_tax\" as varchar), chr(30))\n        \n        , coalesce(cast(\"congestion_surcharge\" as varchar), chr(30))\n        \n        , coalesce(cast(\"airport_fee\" as varchar), chr(30))\n        \n        , coalesce(cast(\"tips\" as varchar), chr(30))\n        \n        , coalesce(cast(\"driver_pay\" as varchar), chr(30))\n        \n        , coalesce(cast(\"shared_request_flag\" as varchar), chr(30))\n        \n        , coalesce(cast(\"shared_match_flag\" as varchar), chr(30))\n        \n        , coalesce(cast(\"access_a_ride_flag\" as varchar), chr(30))\n        \n        , coalesce(cast(\"wav_request_flag\" as varchar), chr(30))\n        \n        , coalesce(cast(\"wav_match_flag\" as varchar), chr(30))\n        \n        , coalesce(cast(\"cbd_congestion_fee\" as varchar), chr(30))\n        \n    )) || '-' || occurrence as row_id,\n    list_filter([\n        case when trip_time <= 0 then 'non_positive_time' end,\n        case\n            when\n                pickup_datetime < timestamp '2026-07-01'\n                or pickup_datetime >= timestamp '2026-08-01'\n                then 'pickup_outside_month'\n        end,\n        case when dropoff_datetime < pickup_datetime then 'dropoff_before_pickup' end,\n        case\n            when\n                pu_location_id not in (select location_id from known_zones)\n                or do_location_id not in (select location_id from known_zones)\n                then 'unknown_zone'\n        end,\n        case when occurrence > 1 then 'duplicate_row' end,\n        case\n            when hvfhs_license_num is null or pickup_datetime is null or dropoff_datetime is null or pu_location_id is null or do_location_id is null or trip_miles is null or trip_time is null or base_passenger_fare is null or driver_pay is null then 'missing_required'\n        end\n    ], lambda reason: reason is not null)::varchar[] as reasons,\n    list_filter([\n        case when base_passenger_fare < 0 or tolls < 0 or bcf < 0 or sales_tax < 0 or congestion_surcharge < 0 or airport_fee < 0 or tips < 0 or driver_pay < 0 or cbd_congestion_fee < 0 then 'negative_amount' end,\n        case when trip_miles <= 0 then 'non_positive_miles' end\n    ], lambda flag: flag is not null)::varchar[] as suspect\nfrom numbered",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Every raw row once, with its id, the reasons it is impossible and the flags that make it */ /* doubtful. The rules are those of sano.tlc.CLASSES, explained in docs/quarantine.md. */ WITH numbered AS (/* Identical rows (nulls equal nulls) are interchangeable, so any of them may be the first. */ SELECT *, ROW_NUMBER() OVER (PARTITION BY \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\" ORDER BY \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\") AS occurrence FROM \"warehouse\".\"staging\".\"stg_trips\"), known_zones AS (SELECT location_id FROM \"warehouse\".\"staging\".\"stg_zones\" WHERE NOT location_id IS NULL) SELECT \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\", MD5(CONCAT_WS(CHR(31), COALESCE(COALESCE(CAST(\"hvfhs_license_num\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"dispatching_base_num\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"originating_base_num\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"request_datetime\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"on_scene_datetime\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"pickup_datetime\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"dropoff_datetime\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"pu_location_id\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"do_location_id\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"trip_miles\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"trip_time\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"base_passenger_fare\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"tolls\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"bcf\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"sales_tax\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"congestion_surcharge\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"airport_fee\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"tips\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"driver_pay\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"shared_request_flag\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"shared_match_flag\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"access_a_ride_flag\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"wav_request_flag\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"wav_match_flag\" AS VARCHAR), CHR(30)), ''), COALESCE(COALESCE(CAST(\"cbd_congestion_fee\" AS VARCHAR), CHR(30)), ''))) /* chr(31) separates the columns and chr(30) marks a null: neither is in the TLC's text. */ || '-' || occurrence AS row_id, CAST(FILTER([CASE WHEN trip_time <= 0 THEN 'non_positive_time' END, CASE WHEN pickup_datetime < CAST('2026-07-01' AS TIMESTAMPNTZ) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMPNTZ) THEN 'pickup_outside_month' END, CASE WHEN dropoff_datetime < pickup_datetime THEN 'dropoff_before_pickup' END, CASE WHEN NOT pu_location_id IN (SELECT location_id FROM known_zones) OR NOT do_location_id IN (SELECT location_id FROM known_zones) THEN 'unknown_zone' END, CASE WHEN occurrence > 1 THEN 'duplicate_row' END, CASE WHEN hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL THEN 'missing_required' END], reason -> NOT reason IS NULL) AS ARRAY(VARCHAR)) AS reasons, CAST(FILTER([CASE WHEN base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0 THEN 'negative_amount' END, CASE WHEN trip_miles <= 0 THEN 'non_positive_miles' END], flag -> NOT flag IS NULL) AS ARRAY(VARCHAR)) AS suspect FROM numbered",
+          "read_back": true,
+          "round_trip_sql": "/* Every raw row once, with its id, the reasons it is impossible and the flags that make it */ /* doubtful. The rules are those of sano.tlc.CLASSES, explained in docs/quarantine.md. */ WITH numbered AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\" ORDER BY \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\") AS occurrence FROM \"warehouse\".\"staging\".\"stg_trips\"), known_zones AS (SELECT location_id FROM \"warehouse\".\"staging\".\"stg_zones\" WHERE NOT location_id IS NULL) SELECT \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\", MD5(CASE WHEN CHR(31) IS NULL OR COALESCE(COALESCE(CAST(\"hvfhs_license_num\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"dispatching_base_num\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"originating_base_num\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"request_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"on_scene_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"pickup_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"dropoff_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"pu_location_id\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"do_location_id\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"trip_miles\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"trip_time\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"base_passenger_fare\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"tolls\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"bcf\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"sales_tax\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"congestion_surcharge\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"airport_fee\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"tips\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"driver_pay\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"shared_request_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"shared_match_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"access_a_ride_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"wav_request_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"wav_match_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"cbd_congestion_fee\" AS TEXT), CHR(30)), '') IS NULL THEN NULL ELSE CONCAT_WS(CHR(31), COALESCE(COALESCE(CAST(\"hvfhs_license_num\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"dispatching_base_num\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"originating_base_num\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"request_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"on_scene_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"pickup_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"dropoff_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"pu_location_id\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"do_location_id\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"trip_miles\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"trip_time\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"base_passenger_fare\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"tolls\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"bcf\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"sales_tax\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"congestion_surcharge\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"airport_fee\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"tips\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"driver_pay\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"shared_request_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"shared_match_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"access_a_ride_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"wav_request_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"wav_match_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"cbd_congestion_fee\" AS TEXT), CHR(30)), '')) END) /* chr(31) separates the columns and chr(30) marks a null: neither is in the TLC's text. */ || '-' || occurrence AS row_id, CAST(LIST_FILTER([CASE WHEN trip_time <= 0 THEN 'non_positive_time' END, CASE WHEN pickup_datetime < CAST('2026-07-01' AS TIMESTAMP) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP) THEN 'pickup_outside_month' END, CASE WHEN dropoff_datetime < pickup_datetime THEN 'dropoff_before_pickup' END, CASE WHEN NOT pu_location_id IN (SELECT location_id FROM known_zones) OR NOT do_location_id IN (SELECT location_id FROM known_zones) THEN 'unknown_zone' END, CASE WHEN occurrence > 1 THEN 'duplicate_row' END, CASE WHEN hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL THEN 'missing_required' END], LAMBDA reason : NOT reason IS NULL) AS TEXT[]) AS reasons, CAST(LIST_FILTER([CASE WHEN base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0 THEN 'negative_amount' END, CASE WHEN trip_miles <= 0 THEN 'non_positive_miles' END], LAMBDA flag : NOT flag IS NULL) AS TEXT[]) AS suspect FROM numbered"
+        },
+        "bigquery": {
+          "sql": "/* Every raw row once, with its id, the reasons it is impossible and the flags that make it */ /* doubtful. The rules are those of sano.tlc.CLASSES, explained in docs/quarantine.md. */ WITH numbered AS (/* Identical rows (nulls equal nulls) are interchangeable, so any of them may be the first. */ SELECT *, ROW_NUMBER() OVER (PARTITION BY `hvfhs_license_num`, `dispatching_base_num`, `originating_base_num`, `request_datetime`, `on_scene_datetime`, `pickup_datetime`, `dropoff_datetime`, `pu_location_id`, `do_location_id`, `trip_miles`, `trip_time`, `base_passenger_fare`, `tolls`, `bcf`, `sales_tax`, `congestion_surcharge`, `airport_fee`, `tips`, `driver_pay`, `shared_request_flag`, `shared_match_flag`, `access_a_ride_flag`, `wav_request_flag`, `wav_match_flag`, `cbd_congestion_fee`) AS occurrence FROM `warehouse`.`staging`.`stg_trips`), known_zones AS (SELECT location_id FROM `warehouse`.`staging`.`stg_zones` WHERE NOT location_id IS NULL) SELECT `hvfhs_license_num`, `dispatching_base_num`, `originating_base_num`, `request_datetime`, `on_scene_datetime`, `pickup_datetime`, `dropoff_datetime`, `pu_location_id`, `do_location_id`, `trip_miles`, `trip_time`, `base_passenger_fare`, `tolls`, `bcf`, `sales_tax`, `congestion_surcharge`, `airport_fee`, `tips`, `driver_pay`, `shared_request_flag`, `shared_match_flag`, `access_a_ride_flag`, `wav_request_flag`, `wav_match_flag`, `cbd_congestion_fee`, TO_HEX(MD5(CONCAT_WS(CHR(31), COALESCE(COALESCE(CAST(`hvfhs_license_num` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`dispatching_base_num` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`originating_base_num` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`request_datetime` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`on_scene_datetime` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`pickup_datetime` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`dropoff_datetime` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`pu_location_id` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`do_location_id` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`trip_miles` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`trip_time` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`base_passenger_fare` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`tolls` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`bcf` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`sales_tax` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`congestion_surcharge` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`airport_fee` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`tips` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`driver_pay` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`shared_request_flag` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`shared_match_flag` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`access_a_ride_flag` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`wav_request_flag` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`wav_match_flag` AS STRING), CHR(30)), ''), COALESCE(COALESCE(CAST(`cbd_congestion_fee` AS STRING), CHR(30)), '')))) /* chr(31) separates the columns and chr(30) marks a null: neither is in the TLC's text. */ || '-' || occurrence AS row_id, CAST(ARRAY(SELECT reason FROM UNNEST([CASE WHEN trip_time <= 0 THEN 'non_positive_time' END, CASE WHEN pickup_datetime < CAST('2026-07-01' AS DATETIME) OR pickup_datetime >= CAST('2026-08-01' AS DATETIME) THEN 'pickup_outside_month' END, CASE WHEN dropoff_datetime < pickup_datetime THEN 'dropoff_before_pickup' END, CASE WHEN NOT pu_location_id IN (SELECT location_id FROM known_zones) OR NOT do_location_id IN (SELECT location_id FROM known_zones) THEN 'unknown_zone' END, CASE WHEN occurrence > 1 THEN 'duplicate_row' END, CASE WHEN hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL THEN 'missing_required' END]) AS reason WHERE NOT reason IS NULL) AS ARRAY<STRING>) AS reasons, CAST(ARRAY(SELECT flag FROM UNNEST([CASE WHEN base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0 THEN 'negative_amount' END, CASE WHEN trip_miles <= 0 THEN 'non_positive_miles' END]) AS flag WHERE NOT flag IS NULL) AS ARRAY<STRING>) AS suspect FROM numbered",
+          "read_back": true,
+          "round_trip_sql": "/* Every raw row once, with its id, the reasons it is impossible and the flags that make it */ /* doubtful. The rules are those of sano.tlc.CLASSES, explained in docs/quarantine.md. */ WITH numbered AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\") AS occurrence FROM \"warehouse\".\"staging\".\"stg_trips\"), known_zones AS (SELECT location_id FROM \"warehouse\".\"staging\".\"stg_zones\" WHERE NOT location_id IS NULL) SELECT \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\", MD5(CASE WHEN CHR(31) IS NULL OR COALESCE(COALESCE(CAST(\"hvfhs_license_num\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"dispatching_base_num\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"originating_base_num\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"request_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"on_scene_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"pickup_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"dropoff_datetime\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"pu_location_id\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"do_location_id\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"trip_miles\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"trip_time\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"base_passenger_fare\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"tolls\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"bcf\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"sales_tax\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"congestion_surcharge\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"airport_fee\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"tips\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"driver_pay\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"shared_request_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"shared_match_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"access_a_ride_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"wav_request_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"wav_match_flag\" AS TEXT), CHR(30)), '') IS NULL OR COALESCE(COALESCE(CAST(\"cbd_congestion_fee\" AS TEXT), CHR(30)), '') IS NULL THEN NULL ELSE CONCAT_WS(CHR(31), COALESCE(COALESCE(CAST(\"hvfhs_license_num\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"dispatching_base_num\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"originating_base_num\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"request_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"on_scene_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"pickup_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"dropoff_datetime\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"pu_location_id\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"do_location_id\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"trip_miles\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"trip_time\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"base_passenger_fare\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"tolls\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"bcf\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"sales_tax\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"congestion_surcharge\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"airport_fee\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"tips\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"driver_pay\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"shared_request_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"shared_match_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"access_a_ride_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"wav_request_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"wav_match_flag\" AS TEXT), CHR(30)), ''), COALESCE(COALESCE(CAST(\"cbd_congestion_fee\" AS TEXT), CHR(30)), '')) END) /* chr(31) separates the columns and chr(30) marks a null: neither is in the TLC's text. */ || '-' || occurrence AS row_id, CAST(ARRAY(SELECT reason FROM UNNEST([CASE WHEN trip_time <= 0 THEN 'non_positive_time' END, CASE WHEN pickup_datetime < CAST('2026-07-01' AS TIMESTAMP) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP) THEN 'pickup_outside_month' END, CASE WHEN dropoff_datetime < pickup_datetime THEN 'dropoff_before_pickup' END, CASE WHEN NOT pu_location_id IN (SELECT location_id FROM known_zones) OR NOT do_location_id IN (SELECT location_id FROM known_zones) THEN 'unknown_zone' END, CASE WHEN occurrence > 1 THEN 'duplicate_row' END, CASE WHEN hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL THEN 'missing_required' END]) AS _t0(reason) WHERE NOT reason IS NULL) AS TEXT[]) AS reasons, CAST(ARRAY(SELECT flag FROM UNNEST([CASE WHEN base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0 THEN 'negative_amount' END, CASE WHEN trip_miles <= 0 THEN 'non_positive_miles' END]) AS _t1(flag) WHERE NOT flag IS NULL) AS TEXT[]) AS suspect FROM numbered"
+        },
+        "databricks": {
+          "sql": "/* Every raw row once, with its id, the reasons it is impossible and the flags that make it */ /* doubtful. The rules are those of sano.tlc.CLASSES, explained in docs/quarantine.md. */ WITH numbered AS (/* Identical rows (nulls equal nulls) are interchangeable, so any of them may be the first. */ SELECT *, ROW_NUMBER() OVER (PARTITION BY `hvfhs_license_num`, `dispatching_base_num`, `originating_base_num`, `request_datetime`, `on_scene_datetime`, `pickup_datetime`, `dropoff_datetime`, `pu_location_id`, `do_location_id`, `trip_miles`, `trip_time`, `base_passenger_fare`, `tolls`, `bcf`, `sales_tax`, `congestion_surcharge`, `airport_fee`, `tips`, `driver_pay`, `shared_request_flag`, `shared_match_flag`, `access_a_ride_flag`, `wav_request_flag`, `wav_match_flag`, `cbd_congestion_fee` ORDER BY `hvfhs_license_num`, `dispatching_base_num`, `originating_base_num`, `request_datetime`, `on_scene_datetime`, `pickup_datetime`, `dropoff_datetime`, `pu_location_id`, `do_location_id`, `trip_miles`, `trip_time`, `base_passenger_fare`, `tolls`, `bcf`, `sales_tax`, `congestion_surcharge`, `airport_fee`, `tips`, `driver_pay`, `shared_request_flag`, `shared_match_flag`, `access_a_ride_flag`, `wav_request_flag`, `wav_match_flag`, `cbd_congestion_fee`) AS occurrence FROM `warehouse`.`staging`.`stg_trips`), known_zones AS (SELECT location_id FROM `warehouse`.`staging`.`stg_zones` WHERE NOT location_id IS NULL) SELECT `hvfhs_license_num`, `dispatching_base_num`, `originating_base_num`, `request_datetime`, `on_scene_datetime`, `pickup_datetime`, `dropoff_datetime`, `pu_location_id`, `do_location_id`, `trip_miles`, `trip_time`, `base_passenger_fare`, `tolls`, `bcf`, `sales_tax`, `congestion_surcharge`, `airport_fee`, `tips`, `driver_pay`, `shared_request_flag`, `shared_match_flag`, `access_a_ride_flag`, `wav_request_flag`, `wav_match_flag`, `cbd_congestion_fee`, MD5(CONCAT_WS(CHR(31), COALESCE(CAST(`hvfhs_license_num` AS STRING), CHR(30)), COALESCE(CAST(`dispatching_base_num` AS STRING), CHR(30)), COALESCE(CAST(`originating_base_num` AS STRING), CHR(30)), COALESCE(CAST(`request_datetime` AS STRING), CHR(30)), COALESCE(CAST(`on_scene_datetime` AS STRING), CHR(30)), COALESCE(CAST(`pickup_datetime` AS STRING), CHR(30)), COALESCE(CAST(`dropoff_datetime` AS STRING), CHR(30)), COALESCE(CAST(`pu_location_id` AS STRING), CHR(30)), COALESCE(CAST(`do_location_id` AS STRING), CHR(30)), COALESCE(CAST(`trip_miles` AS STRING), CHR(30)), COALESCE(CAST(`trip_time` AS STRING), CHR(30)), COALESCE(CAST(`base_passenger_fare` AS STRING), CHR(30)), COALESCE(CAST(`tolls` AS STRING), CHR(30)), COALESCE(CAST(`bcf` AS STRING), CHR(30)), COALESCE(CAST(`sales_tax` AS STRING), CHR(30)), COALESCE(CAST(`congestion_surcharge` AS STRING), CHR(30)), COALESCE(CAST(`airport_fee` AS STRING), CHR(30)), COALESCE(CAST(`tips` AS STRING), CHR(30)), COALESCE(CAST(`driver_pay` AS STRING), CHR(30)), COALESCE(CAST(`shared_request_flag` AS STRING), CHR(30)), COALESCE(CAST(`shared_match_flag` AS STRING), CHR(30)), COALESCE(CAST(`access_a_ride_flag` AS STRING), CHR(30)), COALESCE(CAST(`wav_request_flag` AS STRING), CHR(30)), COALESCE(CAST(`wav_match_flag` AS STRING), CHR(30)), COALESCE(CAST(`cbd_congestion_fee` AS STRING), CHR(30)))) /* chr(31) separates the columns and chr(30) marks a null: neither is in the TLC's text. */ || '-' || occurrence AS row_id, CAST(FILTER(ARRAY(CASE WHEN trip_time <= 0 THEN 'non_positive_time' END, CASE WHEN pickup_datetime < CAST('2026-07-01' AS TIMESTAMP_NTZ) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP_NTZ) THEN 'pickup_outside_month' END, CASE WHEN dropoff_datetime < pickup_datetime THEN 'dropoff_before_pickup' END, CASE WHEN NOT pu_location_id IN (SELECT location_id FROM known_zones) OR NOT do_location_id IN (SELECT location_id FROM known_zones) THEN 'unknown_zone' END, CASE WHEN occurrence > 1 THEN 'duplicate_row' END, CASE WHEN hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL THEN 'missing_required' END), reason -> NOT reason IS NULL) AS ARRAY<STRING>) AS reasons, CAST(FILTER(ARRAY(CASE WHEN base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0 THEN 'negative_amount' END, CASE WHEN trip_miles <= 0 THEN 'non_positive_miles' END), flag -> NOT flag IS NULL) AS ARRAY<STRING>) AS suspect FROM numbered",
+          "read_back": true,
+          "round_trip_sql": "/* Every raw row once, with its id, the reasons it is impossible and the flags that make it */ /* doubtful. The rules are those of sano.tlc.CLASSES, explained in docs/quarantine.md. */ WITH numbered AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\" ORDER BY \"hvfhs_license_num\" NULLS FIRST, \"dispatching_base_num\" NULLS FIRST, \"originating_base_num\" NULLS FIRST, \"request_datetime\" NULLS FIRST, \"on_scene_datetime\" NULLS FIRST, \"pickup_datetime\" NULLS FIRST, \"dropoff_datetime\" NULLS FIRST, \"pu_location_id\" NULLS FIRST, \"do_location_id\" NULLS FIRST, \"trip_miles\" NULLS FIRST, \"trip_time\" NULLS FIRST, \"base_passenger_fare\" NULLS FIRST, \"tolls\" NULLS FIRST, \"bcf\" NULLS FIRST, \"sales_tax\" NULLS FIRST, \"congestion_surcharge\" NULLS FIRST, \"airport_fee\" NULLS FIRST, \"tips\" NULLS FIRST, \"driver_pay\" NULLS FIRST, \"shared_request_flag\" NULLS FIRST, \"shared_match_flag\" NULLS FIRST, \"access_a_ride_flag\" NULLS FIRST, \"wav_request_flag\" NULLS FIRST, \"wav_match_flag\" NULLS FIRST, \"cbd_congestion_fee\" NULLS FIRST) AS occurrence FROM \"warehouse\".\"staging\".\"stg_trips\"), known_zones AS (SELECT location_id FROM \"warehouse\".\"staging\".\"stg_zones\" WHERE NOT location_id IS NULL) SELECT \"hvfhs_license_num\", \"dispatching_base_num\", \"originating_base_num\", \"request_datetime\", \"on_scene_datetime\", \"pickup_datetime\", \"dropoff_datetime\", \"pu_location_id\", \"do_location_id\", \"trip_miles\", \"trip_time\", \"base_passenger_fare\", \"tolls\", \"bcf\", \"sales_tax\", \"congestion_surcharge\", \"airport_fee\", \"tips\", \"driver_pay\", \"shared_request_flag\", \"shared_match_flag\", \"access_a_ride_flag\", \"wav_request_flag\", \"wav_match_flag\", \"cbd_congestion_fee\", MD5(CONCAT_WS(CHR(31), COALESCE(CAST(\"hvfhs_license_num\" AS TEXT), CHR(30)), COALESCE(CAST(\"dispatching_base_num\" AS TEXT), CHR(30)), COALESCE(CAST(\"originating_base_num\" AS TEXT), CHR(30)), COALESCE(CAST(\"request_datetime\" AS TEXT), CHR(30)), COALESCE(CAST(\"on_scene_datetime\" AS TEXT), CHR(30)), COALESCE(CAST(\"pickup_datetime\" AS TEXT), CHR(30)), COALESCE(CAST(\"dropoff_datetime\" AS TEXT), CHR(30)), COALESCE(CAST(\"pu_location_id\" AS TEXT), CHR(30)), COALESCE(CAST(\"do_location_id\" AS TEXT), CHR(30)), COALESCE(CAST(\"trip_miles\" AS TEXT), CHR(30)), COALESCE(CAST(\"trip_time\" AS TEXT), CHR(30)), COALESCE(CAST(\"base_passenger_fare\" AS TEXT), CHR(30)), COALESCE(CAST(\"tolls\" AS TEXT), CHR(30)), COALESCE(CAST(\"bcf\" AS TEXT), CHR(30)), COALESCE(CAST(\"sales_tax\" AS TEXT), CHR(30)), COALESCE(CAST(\"congestion_surcharge\" AS TEXT), CHR(30)), COALESCE(CAST(\"airport_fee\" AS TEXT), CHR(30)), COALESCE(CAST(\"tips\" AS TEXT), CHR(30)), COALESCE(CAST(\"driver_pay\" AS TEXT), CHR(30)), COALESCE(CAST(\"shared_request_flag\" AS TEXT), CHR(30)), COALESCE(CAST(\"shared_match_flag\" AS TEXT), CHR(30)), COALESCE(CAST(\"access_a_ride_flag\" AS TEXT), CHR(30)), COALESCE(CAST(\"wav_request_flag\" AS TEXT), CHR(30)), COALESCE(CAST(\"wav_match_flag\" AS TEXT), CHR(30)), COALESCE(CAST(\"cbd_congestion_fee\" AS TEXT), CHR(30)))) /* chr(31) separates the columns and chr(30) marks a null: neither is in the TLC's text. */ || '-' || occurrence AS row_id, CAST(LIST_FILTER([CASE WHEN trip_time <= 0 THEN 'non_positive_time' END, CASE WHEN pickup_datetime < CAST('2026-07-01' AS TIMESTAMP) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP) THEN 'pickup_outside_month' END, CASE WHEN dropoff_datetime < pickup_datetime THEN 'dropoff_before_pickup' END, CASE WHEN NOT pu_location_id IN (SELECT location_id FROM known_zones) OR NOT do_location_id IN (SELECT location_id FROM known_zones) THEN 'unknown_zone' END, CASE WHEN occurrence > 1 THEN 'duplicate_row' END, CASE WHEN hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL THEN 'missing_required' END], LAMBDA reason : NOT reason IS NULL) AS TEXT[]) AS reasons, CAST(LIST_FILTER([CASE WHEN base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0 THEN 'negative_amount' END, CASE WHEN trip_miles <= 0 THEN 'non_positive_miles' END], LAMBDA flag : NOT flag IS NULL) AS TEXT[]) AS suspect FROM numbered"
+        }
+      }
+    },
+    "test.duplicate_row": {
+      "kind": "test",
+      "duckdb_sql": "-- Uniqueness: one row per later copy of a row equal in every column (nulls equal nulls);\n-- the first copy is not counted. The copy numbers come from a plain row_number, not from a\n-- table function, so that the SQL translates to Snowflake, BigQuery and Databricks SQL.\nwith grouped as (\n    select *, count(*) as copies\n    from \"warehouse\".\"staging\".\"stg_trips\"\n    group by all\n    having count(*) > 1\n),\n\nnumbers as (\n    select n\n    from (\n        select row_number() over () as n\n        from \"warehouse\".\"staging\".\"stg_trips\"\n    ) as counted\n    where n < (select max(copies) from grouped)\n)\n\nselect grouped.*\nfrom grouped\ninner join numbers on numbers.n < grouped.copies",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Uniqueness: one row per later copy of a row equal in every column (nulls equal nulls); */ /* the first copy is not counted. The copy numbers come from a plain row_number, not from a */ /* table function, so that the SQL translates to Snowflake, BigQuery and Databricks SQL. */ WITH grouped AS (SELECT *, COUNT(*) AS copies FROM \"warehouse\".\"staging\".\"stg_trips\" GROUP BY ALL HAVING COUNT(*) > 1), numbers AS (SELECT n FROM (SELECT ROW_NUMBER() OVER (ORDER BY NULL) AS n FROM \"warehouse\".\"staging\".\"stg_trips\") AS counted WHERE n < (SELECT MAX(copies) FROM grouped)) SELECT grouped.* FROM grouped INNER JOIN numbers ON numbers.n < grouped.copies",
+          "read_back": true,
+          "round_trip_sql": "/* Uniqueness: one row per later copy of a row equal in every column (nulls equal nulls); */ /* the first copy is not counted. The copy numbers come from a plain row_number, not from a */ /* table function, so that the SQL translates to Snowflake, BigQuery and Databricks SQL. */ WITH grouped AS (SELECT *, COUNT(*) AS copies FROM \"warehouse\".\"staging\".\"stg_trips\" GROUP BY ALL HAVING COUNT(*) > 1), numbers AS (SELECT n FROM (SELECT ROW_NUMBER() OVER (ORDER BY NULL) AS n FROM \"warehouse\".\"staging\".\"stg_trips\") AS counted WHERE n < (SELECT MAX(copies) FROM grouped)) SELECT grouped.* FROM grouped INNER JOIN numbers ON numbers.n < grouped.copies"
+        },
+        "bigquery": {
+          "sql": "/* Uniqueness: one row per later copy of a row equal in every column (nulls equal nulls); */ /* the first copy is not counted. The copy numbers come from a plain row_number, not from a */ /* table function, so that the SQL translates to Snowflake, BigQuery and Databricks SQL. */ WITH grouped AS (SELECT *, COUNT(*) AS copies FROM `warehouse`.`staging`.`stg_trips` GROUP BY ALL HAVING COUNT(*) > 1), numbers AS (SELECT n FROM (SELECT ROW_NUMBER() OVER () AS n FROM `warehouse`.`staging`.`stg_trips`) AS counted WHERE n < (SELECT MAX(copies) FROM grouped)) SELECT grouped.* FROM grouped INNER JOIN numbers ON numbers.n < grouped.copies",
+          "read_back": true,
+          "round_trip_sql": "/* Uniqueness: one row per later copy of a row equal in every column (nulls equal nulls); */ /* the first copy is not counted. The copy numbers come from a plain row_number, not from a */ /* table function, so that the SQL translates to Snowflake, BigQuery and Databricks SQL. */ WITH grouped AS (SELECT *, COUNT(*) AS copies FROM \"warehouse\".\"staging\".\"stg_trips\" GROUP BY ALL HAVING COUNT(*) > 1), numbers AS (SELECT n FROM (SELECT ROW_NUMBER() OVER () AS n FROM \"warehouse\".\"staging\".\"stg_trips\") AS counted WHERE n < (SELECT MAX(copies) FROM grouped)) SELECT grouped.* FROM grouped INNER JOIN numbers ON numbers.n < grouped.copies"
+        },
+        "databricks": {
+          "sql": "/* Uniqueness: one row per later copy of a row equal in every column (nulls equal nulls); */ /* the first copy is not counted. The copy numbers come from a plain row_number, not from a */ /* table function, so that the SQL translates to Snowflake, BigQuery and Databricks SQL. */ WITH grouped AS (SELECT *, COUNT(*) AS copies FROM `warehouse`.`staging`.`stg_trips` GROUP BY ALL HAVING COUNT(*) > 1), numbers AS (SELECT n FROM (SELECT ROW_NUMBER() OVER (ORDER BY NULL) AS n FROM `warehouse`.`staging`.`stg_trips`) AS counted WHERE n < (SELECT MAX(copies) FROM grouped)) SELECT grouped.* FROM grouped INNER JOIN numbers ON numbers.n < grouped.copies",
+          "read_back": true,
+          "round_trip_sql": "/* Uniqueness: one row per later copy of a row equal in every column (nulls equal nulls); */ /* the first copy is not counted. The copy numbers come from a plain row_number, not from a */ /* table function, so that the SQL translates to Snowflake, BigQuery and Databricks SQL. */ WITH grouped AS (SELECT *, COUNT(*) AS copies FROM \"warehouse\".\"staging\".\"stg_trips\" GROUP BY ALL HAVING COUNT(*) > 1), numbers AS (SELECT n FROM (SELECT ROW_NUMBER() OVER (ORDER BY NULL NULLS FIRST) AS n FROM \"warehouse\".\"staging\".\"stg_trips\") AS counted WHERE n < (SELECT MAX(copies) FROM grouped)) SELECT grouped.* FROM grouped INNER JOIN numbers ON numbers.n < grouped.copies"
+        }
+      }
+    },
+    "test.missing_required": {
+      "kind": "test",
+      "duckdb_sql": "-- Completeness: a row without a value the trip cannot be read without.\nselect *\nfrom \"warehouse\".\"staging\".\"stg_trips\"\nwhere\n    hvfhs_license_num is null\n    or pickup_datetime is null\n    or dropoff_datetime is null\n    or pu_location_id is null\n    or do_location_id is null\n    or trip_miles is null\n    or trip_time is null\n    or base_passenger_fare is null\n    or driver_pay is null",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Completeness: a row without a value the trip cannot be read without. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL",
+          "read_back": true,
+          "round_trip_sql": "/* Completeness: a row without a value the trip cannot be read without. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL"
+        },
+        "bigquery": {
+          "sql": "/* Completeness: a row without a value the trip cannot be read without. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL",
+          "read_back": true,
+          "round_trip_sql": "/* Completeness: a row without a value the trip cannot be read without. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL"
+        },
+        "databricks": {
+          "sql": "/* Completeness: a row without a value the trip cannot be read without. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL",
+          "read_back": true,
+          "round_trip_sql": "/* Completeness: a row without a value the trip cannot be read without. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE hvfhs_license_num IS NULL OR pickup_datetime IS NULL OR dropoff_datetime IS NULL OR pu_location_id IS NULL OR do_location_id IS NULL OR trip_miles IS NULL OR trip_time IS NULL OR base_passenger_fare IS NULL OR driver_pay IS NULL"
+        }
+      }
+    },
+    "test.negative_amount": {
+      "kind": "test",
+      "duckdb_sql": "-- Valid ranges: a money amount below zero.\nselect *\nfrom \"warehouse\".\"staging\".\"stg_trips\"\nwhere\n    base_passenger_fare < 0\n    or tolls < 0\n    or bcf < 0\n    or sales_tax < 0\n    or congestion_surcharge < 0\n    or airport_fee < 0\n    or tips < 0\n    or driver_pay < 0\n    or cbd_congestion_fee < 0",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Valid ranges: a money amount below zero. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a money amount below zero. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0"
+        },
+        "bigquery": {
+          "sql": "/* Valid ranges: a money amount below zero. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a money amount below zero. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0"
+        },
+        "databricks": {
+          "sql": "/* Valid ranges: a money amount below zero. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a money amount below zero. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE base_passenger_fare < 0 OR tolls < 0 OR bcf < 0 OR sales_tax < 0 OR congestion_surcharge < 0 OR airport_fee < 0 OR tips < 0 OR driver_pay < 0 OR cbd_congestion_fee < 0"
+        }
+      }
+    },
+    "test.non_positive_time": {
+      "kind": "test",
+      "duckdb_sql": "-- Valid ranges: a trip that took no time or less.\nselect *\nfrom \"warehouse\".\"staging\".\"stg_trips\"\nwhere trip_time <= 0",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Valid ranges: a trip that took no time or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_time <= 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a trip that took no time or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_time <= 0"
+        },
+        "bigquery": {
+          "sql": "/* Valid ranges: a trip that took no time or less. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE trip_time <= 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a trip that took no time or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_time <= 0"
+        },
+        "databricks": {
+          "sql": "/* Valid ranges: a trip that took no time or less. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE trip_time <= 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a trip that took no time or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_time <= 0"
+        }
+      }
+    },
+    "test.month_complete": {
+      "kind": "test",
+      "duckdb_sql": "-- Completeness: one row per licence and day of July 2026 with no pickup.\nwith recursive days as (\n    select date '2026-07-01' as day\n    union all\n    select cast(day + interval 1 day as date) from days where day < date '2026-07-31'\n),\n\nexpected as (\n    select licences.licence, days.day\n    from (values ('HV0003'), ('HV0005')) as licences (licence)\n    cross join days\n)\n\nselect expected.licence, expected.day\nfrom expected\nwhere not exists (\n    select 1\n    from \"warehouse\".\"staging\".\"stg_trips\" as trips\n    where\n        trips.hvfhs_license_num = expected.licence\n        and cast(trips.pickup_datetime as date) = expected.day\n)",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Completeness: one row per licence and day of July 2026 with no pickup. */ WITH RECURSIVE days AS (SELECT CAST('2026-07-01' AS DATE) AS day UNION ALL SELECT CAST(day + INTERVAL '1 DAY' AS DATE) FROM days WHERE day < CAST('2026-07-31' AS DATE)), expected AS (SELECT licences.licence, days.day FROM (VALUES ('HV0003'), ('HV0005')) AS licences(licence) CROSS JOIN days) SELECT expected.licence, expected.day FROM expected WHERE NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE trips.hvfhs_license_num = expected.licence AND CAST(trips.pickup_datetime AS DATE) = expected.day)",
+          "read_back": true,
+          "round_trip_sql": "/* Completeness: one row per licence and day of July 2026 with no pickup. */ WITH RECURSIVE days AS (SELECT CAST('2026-07-01' AS DATE) AS day UNION ALL SELECT CAST(day + INTERVAL '1' DAY AS DATE) FROM days WHERE day < CAST('2026-07-31' AS DATE)), expected AS (SELECT licences.licence, days.day FROM (VALUES ('HV0003'), ('HV0005')) AS licences(licence) CROSS JOIN days) SELECT expected.licence, expected.day FROM expected WHERE NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE trips.hvfhs_license_num = expected.licence AND CAST(trips.pickup_datetime AS DATE) = expected.day)"
+        },
+        "bigquery": {
+          "sql": "/* Completeness: one row per licence and day of July 2026 with no pickup. */ WITH RECURSIVE days AS (SELECT CAST('2026-07-01' AS DATE) AS day UNION ALL SELECT CAST(day + INTERVAL '1' DAY AS DATE) FROM days WHERE day < CAST('2026-07-31' AS DATE)), expected AS (SELECT licences.licence, days.day FROM UNNEST([STRUCT('HV0003' AS licence), STRUCT('HV0005' AS licence)]) AS licences CROSS JOIN days) SELECT expected.licence, expected.day FROM expected WHERE NOT EXISTS(SELECT 1 FROM `warehouse`.`staging`.`stg_trips` AS trips WHERE trips.hvfhs_license_num = expected.licence AND CAST(trips.pickup_datetime AS DATE) = expected.day)",
+          "read_back": true,
+          "round_trip_sql": "/* Completeness: one row per licence and day of July 2026 with no pickup. */ WITH RECURSIVE days AS (SELECT CAST('2026-07-01' AS DATE) AS day UNION ALL SELECT CAST(day + INTERVAL '1' DAY AS DATE) FROM days WHERE day < CAST('2026-07-31' AS DATE)), expected AS (SELECT licences.licence, days.day FROM (SELECT UNNEST([{'licence': 'HV0003'}, {'licence': 'HV0005'}], max_depth => 2)) AS licences CROSS JOIN days) SELECT expected.licence, expected.day FROM expected WHERE NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE trips.hvfhs_license_num = expected.licence AND CAST(trips.pickup_datetime AS DATE) = expected.day)"
+        },
+        "databricks": {
+          "sql": "/* Completeness: one row per licence and day of July 2026 with no pickup. */ WITH RECURSIVE days AS (SELECT CAST('2026-07-01' AS DATE) AS day UNION ALL SELECT CAST(day + INTERVAL '1' DAY AS DATE) FROM days WHERE day < CAST('2026-07-31' AS DATE)), expected AS (SELECT licences.licence, days.day FROM VALUES ('HV0003'), ('HV0005') AS licences(licence) CROSS JOIN days) SELECT expected.licence, expected.day FROM expected WHERE NOT EXISTS(SELECT 1 FROM `warehouse`.`staging`.`stg_trips` AS trips WHERE trips.hvfhs_license_num = expected.licence AND CAST(trips.pickup_datetime AS DATE) = expected.day)",
+          "read_back": true,
+          "round_trip_sql": "/* Completeness: one row per licence and day of July 2026 with no pickup. */ WITH RECURSIVE days AS (SELECT CAST('2026-07-01' AS DATE) AS day UNION ALL SELECT CAST(day + INTERVAL '1' DAY AS DATE) FROM days WHERE day < CAST('2026-07-31' AS DATE)), expected AS (SELECT licences.licence, days.day FROM (VALUES ('HV0003'), ('HV0005')) AS licences(licence) CROSS JOIN days) SELECT expected.licence, expected.day FROM expected WHERE NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE trips.hvfhs_license_num = expected.licence AND CAST(trips.pickup_datetime AS DATE) = expected.day)"
+        }
+      }
+    },
+    "test.non_positive_miles": {
+      "kind": "test",
+      "duckdb_sql": "-- Valid ranges: a trip of no distance or less.\nselect *\nfrom \"warehouse\".\"staging\".\"stg_trips\"\nwhere trip_miles <= 0",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Valid ranges: a trip of no distance or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_miles <= 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a trip of no distance or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_miles <= 0"
+        },
+        "bigquery": {
+          "sql": "/* Valid ranges: a trip of no distance or less. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE trip_miles <= 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a trip of no distance or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_miles <= 0"
+        },
+        "databricks": {
+          "sql": "/* Valid ranges: a trip of no distance or less. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE trip_miles <= 0",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a trip of no distance or less. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE trip_miles <= 0"
+        }
+      }
+    },
+    "test.pickup_outside_month": {
+      "kind": "test",
+      "duckdb_sql": "-- Valid ranges: a pickup outside July 2026.\nselect *\nfrom \"warehouse\".\"staging\".\"stg_trips\"\nwhere\n    pickup_datetime < timestamp '2026-07-01'\n    or pickup_datetime >= timestamp '2026-08-01'",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Valid ranges: a pickup outside July 2026. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE pickup_datetime < CAST('2026-07-01' AS TIMESTAMPNTZ) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMPNTZ)",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a pickup outside July 2026. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE pickup_datetime < CAST('2026-07-01' AS TIMESTAMP) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP)"
+        },
+        "bigquery": {
+          "sql": "/* Valid ranges: a pickup outside July 2026. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE pickup_datetime < CAST('2026-07-01' AS DATETIME) OR pickup_datetime >= CAST('2026-08-01' AS DATETIME)",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a pickup outside July 2026. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE pickup_datetime < CAST('2026-07-01' AS TIMESTAMP) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP)"
+        },
+        "databricks": {
+          "sql": "/* Valid ranges: a pickup outside July 2026. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE pickup_datetime < CAST('2026-07-01' AS TIMESTAMP_NTZ) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP_NTZ)",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a pickup outside July 2026. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE pickup_datetime < CAST('2026-07-01' AS TIMESTAMP) OR pickup_datetime >= CAST('2026-08-01' AS TIMESTAMP)"
+        }
+      }
+    },
+    "test.month_fresh": {
+      "kind": "test",
+      "duckdb_sql": "-- Freshness of a closed month: one row when the latest pickup is not on its last day (or there\n-- is no pickup at all). No clock is read.\nselect max(pickup_datetime) as latest_pickup\nfrom \"warehouse\".\"staging\".\"stg_trips\"\nhaving cast(max(pickup_datetime) as date) is distinct from date '2026-07-31'",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Freshness of a closed month: one row when the latest pickup is not on its last day (or there */ /* is no pickup at all). No clock is read. */ SELECT MAX(pickup_datetime) AS latest_pickup FROM \"warehouse\".\"staging\".\"stg_trips\" HAVING CAST(MAX(pickup_datetime) AS DATE) IS DISTINCT FROM CAST('2026-07-31' AS DATE)",
+          "read_back": true,
+          "round_trip_sql": "/* Freshness of a closed month: one row when the latest pickup is not on its last day (or there */ /* is no pickup at all). No clock is read. */ SELECT MAX(pickup_datetime) AS latest_pickup FROM \"warehouse\".\"staging\".\"stg_trips\" HAVING CAST(MAX(pickup_datetime) AS DATE) IS DISTINCT FROM CAST('2026-07-31' AS DATE)"
+        },
+        "bigquery": {
+          "sql": "/* Freshness of a closed month: one row when the latest pickup is not on its last day (or there */ /* is no pickup at all). No clock is read. */ SELECT MAX(pickup_datetime) AS latest_pickup FROM `warehouse`.`staging`.`stg_trips` HAVING CAST(MAX(pickup_datetime) AS DATE) IS DISTINCT FROM CAST('2026-07-31' AS DATE)",
+          "read_back": true,
+          "round_trip_sql": "/* Freshness of a closed month: one row when the latest pickup is not on its last day (or there */ /* is no pickup at all). No clock is read. */ SELECT MAX(pickup_datetime) AS latest_pickup FROM \"warehouse\".\"staging\".\"stg_trips\" HAVING CAST(MAX(pickup_datetime) AS DATE) IS DISTINCT FROM CAST('2026-07-31' AS DATE)"
+        },
+        "databricks": {
+          "sql": "/* Freshness of a closed month: one row when the latest pickup is not on its last day (or there */ /* is no pickup at all). No clock is read. */ SELECT MAX(pickup_datetime) AS latest_pickup FROM `warehouse`.`staging`.`stg_trips` HAVING CAST(MAX(pickup_datetime) AS DATE) IS DISTINCT FROM CAST('2026-07-31' AS DATE)",
+          "read_back": true,
+          "round_trip_sql": "/* Freshness of a closed month: one row when the latest pickup is not on its last day (or there */ /* is no pickup at all). No clock is read. */ SELECT MAX(pickup_datetime) AS latest_pickup FROM \"warehouse\".\"staging\".\"stg_trips\" HAVING CAST(MAX(pickup_datetime) AS DATE) IS DISTINCT FROM CAST('2026-07-31' AS DATE)"
+        }
+      }
+    },
+    "test.unknown_zone": {
+      "kind": "test",
+      "duckdb_sql": "-- Zone integrity: a pickup or drop-off zone that the zone lookup does not have.\n-- A missing zone id is missing_required's, not this test's.\nselect *\nfrom \"warehouse\".\"staging\".\"stg_trips\" as trips\nwhere\n    (\n        trips.pu_location_id is not null\n        and not exists (\n            select 1 from \"warehouse\".\"staging\".\"stg_zones\" as zones\n            where zones.location_id = trips.pu_location_id\n        )\n    )\n    or (\n        trips.do_location_id is not null\n        and not exists (\n            select 1 from \"warehouse\".\"staging\".\"stg_zones\" as zones\n            where zones.location_id = trips.do_location_id\n        )\n    )",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Zone integrity: a pickup or drop-off zone that the zone lookup does not have. */ /* A missing zone id is missing_required's, not this test's. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE (NOT trips.pu_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.pu_location_id)) OR (NOT trips.do_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.do_location_id))",
+          "read_back": true,
+          "round_trip_sql": "/* Zone integrity: a pickup or drop-off zone that the zone lookup does not have. */ /* A missing zone id is missing_required's, not this test's. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE (NOT trips.pu_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.pu_location_id)) OR (NOT trips.do_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.do_location_id))"
+        },
+        "bigquery": {
+          "sql": "/* Zone integrity: a pickup or drop-off zone that the zone lookup does not have. */ /* A missing zone id is missing_required's, not this test's. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` AS trips WHERE (NOT trips.pu_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM `warehouse`.`staging`.`stg_zones` AS zones WHERE zones.location_id = trips.pu_location_id)) OR (NOT trips.do_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM `warehouse`.`staging`.`stg_zones` AS zones WHERE zones.location_id = trips.do_location_id))",
+          "read_back": true,
+          "round_trip_sql": "/* Zone integrity: a pickup or drop-off zone that the zone lookup does not have. */ /* A missing zone id is missing_required's, not this test's. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE (NOT trips.pu_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.pu_location_id)) OR (NOT trips.do_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.do_location_id))"
+        },
+        "databricks": {
+          "sql": "/* Zone integrity: a pickup or drop-off zone that the zone lookup does not have. */ /* A missing zone id is missing_required's, not this test's. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` AS trips WHERE (NOT trips.pu_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM `warehouse`.`staging`.`stg_zones` AS zones WHERE zones.location_id = trips.pu_location_id)) OR (NOT trips.do_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM `warehouse`.`staging`.`stg_zones` AS zones WHERE zones.location_id = trips.do_location_id))",
+          "read_back": true,
+          "round_trip_sql": "/* Zone integrity: a pickup or drop-off zone that the zone lookup does not have. */ /* A missing zone id is missing_required's, not this test's. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" AS trips WHERE (NOT trips.pu_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.pu_location_id)) OR (NOT trips.do_location_id IS NULL AND NOT EXISTS(SELECT 1 FROM \"warehouse\".\"staging\".\"stg_zones\" AS zones WHERE zones.location_id = trips.do_location_id))"
+        }
+      }
+    },
+    "test.dropoff_before_pickup": {
+      "kind": "test",
+      "duckdb_sql": "-- Valid ranges: a drop-off before its pickup.\nselect *\nfrom \"warehouse\".\"staging\".\"stg_trips\"\nwhere dropoff_datetime < pickup_datetime",
+      "translations": {
+        "snowflake": {
+          "sql": "/* Valid ranges: a drop-off before its pickup. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE dropoff_datetime < pickup_datetime",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a drop-off before its pickup. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE dropoff_datetime < pickup_datetime"
+        },
+        "bigquery": {
+          "sql": "/* Valid ranges: a drop-off before its pickup. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE dropoff_datetime < pickup_datetime",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a drop-off before its pickup. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE dropoff_datetime < pickup_datetime"
+        },
+        "databricks": {
+          "sql": "/* Valid ranges: a drop-off before its pickup. */ SELECT * FROM `warehouse`.`staging`.`stg_trips` WHERE dropoff_datetime < pickup_datetime",
+          "read_back": true,
+          "round_trip_sql": "/* Valid ranges: a drop-off before its pickup. */ SELECT * FROM \"warehouse\".\"staging\".\"stg_trips\" WHERE dropoff_datetime < pickup_datetime"
+        }
+      }
+    },
+    "question.uber_trips": {
+      "kind": "question",
+      "duckdb_sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'"
+        },
+        "bigquery": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'"
+        },
+        "databricks": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'"
+        }
+      }
+    },
+    "question.uber_shared_trips": {
+      "kind": "question",
+      "duckdb_sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'"
+        },
+        "bigquery": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'"
+        },
+        "databricks": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'"
+        }
+      }
+    },
+    "question.lyft_trips": {
+      "kind": "question",
+      "duckdb_sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'"
+        },
+        "bigquery": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'"
+        },
+        "databricks": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'"
+        }
+      }
+    },
+    "question.lyft_shared_trips": {
+      "kind": "question",
+      "duckdb_sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'"
+        },
+        "bigquery": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'"
+        },
+        "databricks": {
+          "sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+          "read_back": true,
+          "round_trip_sql": "SELECT COUNT(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'"
+        }
+      }
+    },
+    "question.uber_tips_manhattan": {
+      "kind": "question",
+      "duckdb_sql": "SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'"
+        },
+        "bigquery": {
+          "sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'"
+        },
+        "databricks": {
+          "sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'"
+        }
+      }
+    },
+    "question.uber_avg_trip_miles": {
+      "kind": "question",
+      "duckdb_sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'"
+        },
+        "bigquery": {
+          "sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'"
+        },
+        "databricks": {
+          "sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'"
+        }
+      }
+    },
+    "question.uber_driver_pay_july_15": {
+      "kind": "question",
+      "duckdb_sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'"
+        },
+        "bigquery": {
+          "sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'"
+        },
+        "databricks": {
+          "sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'"
+        }
+      }
+    },
+    "question.uber_avg_trip_minutes": {
+      "kind": "question",
+      "duckdb_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'"
+        },
+        "bigquery": {
+          "sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'"
+        },
+        "databricks": {
+          "sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0003'"
+        }
+      }
+    },
+    "question.lyft_tips_manhattan": {
+      "kind": "question",
+      "duckdb_sql": "SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'"
+        },
+        "bigquery": {
+          "sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'"
+        },
+        "databricks": {
+          "sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.tips) FROM tlc.trips AS t LEFT JOIN tlc.zones AS z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'"
+        }
+      }
+    },
+    "question.lyft_avg_trip_miles": {
+      "kind": "question",
+      "duckdb_sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'"
+        },
+        "bigquery": {
+          "sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'"
+        },
+        "databricks": {
+          "sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_miles) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'"
+        }
+      }
+    },
+    "question.lyft_driver_pay_july_15": {
+      "kind": "question",
+      "duckdb_sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'"
+        },
+        "bigquery": {
+          "sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'"
+        },
+        "databricks": {
+          "sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+          "read_back": true,
+          "round_trip_sql": "SELECT SUM(t.driver_pay) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'"
+        }
+      }
+    },
+    "question.lyft_avg_trip_minutes": {
+      "kind": "question",
+      "duckdb_sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "translations": {
+        "snowflake": {
+          "sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'"
+        },
+        "bigquery": {
+          "sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'"
+        },
+        "databricks": {
+          "sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'",
+          "read_back": true,
+          "round_trip_sql": "SELECT AVG(t.trip_time / 60.0) FROM tlc.trips AS t WHERE t.hvfhs_license_num = 'HV0005'"
+        }
+      }
+    }
+  },
+  "failures": []
+}

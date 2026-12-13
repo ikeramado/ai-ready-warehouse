@@ -1,0 +1,47 @@
+[project]
+name = "safe-data-agent"
+version = "0.1.0"
+description = "Plain-language questions over NYC TLC trip records in Postgres, with an agent that cannot destroy or leak the data."
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.2",
+    "pgserver>=0.1.4",
+    "pglast>=7",
+    "psycopg[binary]>=3.2",
+    "pyarrow>=18",
+    "pyyaml>=6",
+    "snowflake-connector-python>=4",
+    "sqlglot>=30",
+]
+
+[project.scripts]
+sda = "safe_data_agent.cli:main"
+
+[dependency-groups]
+dev = [
+    "fakesnow>=0.13",
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Data files under tests/fixtures are not Python, even when a check names them one by one.
+force-exclude = true
+extend-exclude = ["tests/fixtures", "evals/results", "evals/*.json", "evals/*.yaml", "uv.lock"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

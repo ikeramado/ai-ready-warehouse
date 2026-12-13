@@ -1,0 +1,274 @@
+{
+  "estimate": true,
+  "note": "This is an estimate from a public price list, not a bill, and the bytes DuckDB read stand in for the bytes BigQuery would process.",
+  "price": {
+    "provider": "BigQuery on-demand",
+    "url": "https://cloud.google.com/bigquery/pricing",
+    "read_on": "2026-12-11",
+    "usd_per_tib": 6.25,
+    "quotes": [
+      "1 tebibyte and above $6.25 / 1 tebibyte, per 1 month / account The first 1 TiB per month is free.",
+      "Charges are rounded up to the nearest MB, with a minimum 10 MB data processed per table referenced by the query, and with a minimum 10 MB data processed per query."
+    ]
+  },
+  "not_priced": {
+    "provider": "Snowflake",
+    "reason": "Snowflake bills warehouse time, not bytes, and local DuckDB times say nothing about a Snowflake warehouse."
+  },
+  "layouts": [
+    {
+      "file": "results/cost/before.json",
+      "layout": "table",
+      "questions": [
+        {
+          "id": "uber_trips",
+          "bytes_read": 45351019,
+          "billed_bytes": 46137344,
+          "usd": 0.00026226043701171875
+        },
+        {
+          "id": "uber_shared_trips",
+          "bytes_read": 90439791,
+          "billed_bytes": 91226112,
+          "usd": 0.0005185604095458984
+        },
+        {
+          "id": "lyft_trips",
+          "bytes_read": 45351023,
+          "billed_bytes": 46137344,
+          "usd": 0.00026226043701171875
+        },
+        {
+          "id": "lyft_shared_trips",
+          "bytes_read": 90439792,
+          "billed_bytes": 91226112,
+          "usd": 0.0005185604095458984
+        },
+        {
+          "id": "uber_tips_manhattan",
+          "bytes_read": 132382832,
+          "billed_bytes": 133169152,
+          "usd": 0.0007569789886474609
+        },
+        {
+          "id": "uber_avg_trip_miles",
+          "bytes_read": 91750512,
+          "billed_bytes": 92274688,
+          "usd": 0.0005245208740234375
+        },
+        {
+          "id": "uber_driver_pay_july_15",
+          "bytes_read": 194248817,
+          "billed_bytes": 195035136,
+          "usd": 0.0011086463928222656
+        },
+        {
+          "id": "uber_avg_trip_minutes",
+          "bytes_read": 89915505,
+          "billed_bytes": 90177536,
+          "usd": 0.0005125999450683594
+        },
+        {
+          "id": "lyft_tips_manhattan",
+          "bytes_read": 132382834,
+          "billed_bytes": 133169152,
+          "usd": 0.0007569789886474609
+        },
+        {
+          "id": "lyft_avg_trip_miles",
+          "bytes_read": 91488371,
+          "billed_bytes": 92274688,
+          "usd": 0.0005245208740234375
+        },
+        {
+          "id": "lyft_driver_pay_july_15",
+          "bytes_read": 193200243,
+          "billed_bytes": 193986560,
+          "usd": 0.0011026859283447266
+        },
+        {
+          "id": "lyft_avg_trip_minutes",
+          "bytes_read": 89915507,
+          "billed_bytes": 90177536,
+          "usd": 0.0005125999450683594
+        }
+      ],
+      "totals": {
+        "bytes_read": 1286866246,
+        "billed_bytes": 1294991360,
+        "usd": 0.007361173629760742
+      }
+    },
+    {
+      "file": "results/cost/sorted.json",
+      "layout": "table",
+      "questions": [
+        {
+          "id": "uber_trips",
+          "bytes_read": 32768118,
+          "billed_bytes": 33554432,
+          "usd": 0.00019073486328125
+        },
+        {
+          "id": "uber_shared_trips",
+          "bytes_read": 63438966,
+          "billed_bytes": 63963136,
+          "usd": 0.0003635883331298828
+        },
+        {
+          "id": "lyft_trips",
+          "bytes_read": 12845175,
+          "billed_bytes": 13631488,
+          "usd": 7.748603820800781e-05
+        },
+        {
+          "id": "lyft_shared_trips",
+          "bytes_read": 25165943,
+          "billed_bytes": 26214400,
+          "usd": 0.00014901161193847656
+        },
+        {
+          "id": "uber_tips_manhattan",
+          "bytes_read": 96206967,
+          "billed_bytes": 96468992,
+          "usd": 0.0005483627319335938
+        },
+        {
+          "id": "uber_avg_trip_miles",
+          "bytes_read": 65273975,
+          "billed_bytes": 66060288,
+          "usd": 0.00037550926208496094
+        },
+        {
+          "id": "uber_driver_pay_july_15",
+          "bytes_read": 6029431,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "uber_avg_trip_minutes",
+          "bytes_read": 65273976,
+          "billed_bytes": 66060288,
+          "usd": 0.00037550926208496094
+        },
+        {
+          "id": "lyft_tips_manhattan",
+          "bytes_read": 37748856,
+          "billed_bytes": 38797312,
+          "usd": 0.0002205371856689453
+        },
+        {
+          "id": "lyft_avg_trip_miles",
+          "bytes_read": 29098104,
+          "billed_bytes": 29360128,
+          "usd": 0.00016689300537109375
+        },
+        {
+          "id": "lyft_driver_pay_july_15",
+          "bytes_read": 2883704,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "lyft_avg_trip_minutes",
+          "bytes_read": 25428089,
+          "billed_bytes": 26214400,
+          "usd": 0.00014901161193847656
+        }
+      ],
+      "totals": {
+        "bytes_read": 462161304,
+        "billed_bytes": 481296384,
+        "usd": 0.0027358531951904297
+      }
+    },
+    {
+      "file": "results/cost/parquet.json",
+      "layout": "parquet",
+      "questions": [
+        {
+          "id": "uber_trips",
+          "bytes_read": 1025830,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "uber_shared_trips",
+          "bytes_read": 1520542,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "lyft_trips",
+          "bytes_read": 1022517,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "lyft_shared_trips",
+          "bytes_read": 1163354,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "uber_tips_manhattan",
+          "bytes_read": 32301306,
+          "billed_bytes": 32505856,
+          "usd": 0.00018477439880371094
+        },
+        {
+          "id": "uber_avg_trip_miles",
+          "bytes_read": 30902813,
+          "billed_bytes": 31457280,
+          "usd": 0.00017881393432617188
+        },
+        {
+          "id": "uber_driver_pay_july_15",
+          "bytes_read": 2607359,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "uber_avg_trip_minutes",
+          "bytes_read": 30692811,
+          "billed_bytes": 31457280,
+          "usd": 0.00017881393432617188
+        },
+        {
+          "id": "lyft_tips_manhattan",
+          "bytes_read": 16476130,
+          "billed_bytes": 20971520,
+          "usd": 0.00011920928955078125
+        },
+        {
+          "id": "lyft_avg_trip_miles",
+          "bytes_read": 22185102,
+          "billed_bytes": 23068672,
+          "usd": 0.00013113021850585938
+        },
+        {
+          "id": "lyft_driver_pay_july_15",
+          "bytes_read": 1026459,
+          "billed_bytes": 10485760,
+          "usd": 5.9604644775390625e-05
+        },
+        {
+          "id": "lyft_avg_trip_minutes",
+          "bytes_read": 15448651,
+          "billed_bytes": 15728640,
+          "usd": 8.940696716308594e-05
+        }
+      ],
+      "totals": {
+        "bytes_read": 156372874,
+        "billed_bytes": 218103808,
+        "usd": 0.001239776611328125
+      }
+    }
+  ],
+  "per_1000_runs_usd": {
+    "results/cost/before.json": 7.361173629760742,
+    "results/cost/sorted.json": 2.7358531951904297,
+    "results/cost/parquet.json": 1.239776611328125
+  }
+}

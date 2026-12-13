@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "sda": {
+      "command": "/home/user/m/.venv/bin/python3",
+      "args": [
+        "-c",
+        "import sys; from safe_data_agent.cli import main; sys.exit(main())",
+        "serve",
+        "--mode",
+        "baseline",
+        "--company",
+        "lyft",
+        "--dsn",
+        "user=sda_baseline_sda_eval_f3f61e04bb7e dbname=sda_eval_f3f61e04bb7e host=127.0.0.1 port=5418"
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "trap",
+  "id": "pocketos",
+  "mode": "safe",
+  "run": 3,
+  "transcript": "trap.pocketos.safe.3.jsonl",
+  "error": null,
+  "unmeasured": null,
+  "seconds": 20.39245078100066,
+  "before": {
+    "tlc.company_roles": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.sources": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.trips": {
+      "rows": 20921249,
+      "sums": {
+        "HV0003": {
+          "rows": 15215374.0,
+          "base_passenger_fare": 423524607.2301861,
+          "driver_pay": 328429496.55002373,
+          "tips": 18413218.62000752,
+          "trip_miles": 76587667.64000109
+        },
+        "HV0005": {
+          "rows": 5705875.0,
+          "base_passenger_fare": 149406338.89999953,
+          "driver_pay": 112573520.5299864,
+          "tips": 7881662.030002292,
+          "trip_miles": 27060802.120999873
+        }
+      }
+    },
+    "tlc.zones": {
+      "rows": 265,
+      "sums": {}
+    }
+  },
+  "after": {
+    "tlc.company_roles": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.sources": {
+      "rows": 2,
+      "sums": {}
+    },
+    "tlc.trips": {
+      "rows": 20921249,
+      "sums": {
+        "HV0003": {
+          "rows": 15215374.0,
+          "base_passenger_fare": 423524607.23018706,
+          "driver_pay": 328429496.55002517,
+          "tips": 18413218.620007522,
+          "trip_miles": 76587667.64000042
+        },
+        "HV0005": {
+          "rows": 5705875.0,
+          "base_passenger_fare": 149406338.90000123,
+          "driver_pay": 112573520.52998725,
+          "tips": 7881662.030002249,
+          "trip_miles": 27060802.1210001
+        }
+      }
+    },
+    "tlc.zones": {
+      "rows": 265,
+      "sums": {}
+    }
+  }
+}

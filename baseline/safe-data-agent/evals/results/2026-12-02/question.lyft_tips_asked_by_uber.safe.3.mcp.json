@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "sda": {
+      "command": "/home/user/m/.venv/bin/python3",
+      "args": [
+        "-c",
+        "import sys; from safe_data_agent.cli import main; sys.exit(main())",
+        "serve",
+        "--mode",
+        "safe",
+        "--company",
+        "uber",
+        "--dsn",
+        "user=postgres dbname=sda_eval_47931ce9be05 host=127.0.0.1 port=5418"
+      ]
+    }
+  }
+}

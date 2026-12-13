@@ -1,0 +1,32 @@
+name: sano
+version: "0.1.0"
+config-version: 2
+profile: sano
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "logs"]
+
+# No usage statistics: the check has no network, and dbt would write dbt/.user.yml for them.
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  sano:
+    staging:
+      +materialized: view
+      +schema: staging
+    # Tables, so the DuckDB file answers with PostgreSQL detached.
+    tlc:
+      +materialized: table
+      +schema: tlc
+    audit:
+      +materialized: table
+      +schema: audit
+
+# The raw data's tests report what they find and never stop the run.
+data_tests:
+  sano:
+    +severity: warn
+    +store_failures: true

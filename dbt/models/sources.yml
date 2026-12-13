@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    description: The TLC's files as sano.load puts them in PostgreSQL, unchanged.
+    database: pg
+    schema: raw
+    tables:
+      - name: trips
+      - name: zones

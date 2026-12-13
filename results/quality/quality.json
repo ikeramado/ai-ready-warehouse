@@ -1,0 +1,219 @@
+{
+  "measured_at": "2026-12-10",
+  "source": {
+    "trips": {
+      "file": "fhvhv_tripdata_2026-07.parquet",
+      "sha256": "8da280d9d23813aae02a6e1d1d1caa8b96eb5e8d38efcbc9a570faf1e418f5a8",
+      "rows": 20921249
+    },
+    "zones": {
+      "file": "taxi_zone_lookup.csv",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "rows": 265
+    }
+  },
+  "rows_raw": 20921249,
+  "rows_clean": 20921219,
+  "rows_quarantined": 30,
+  "rows_suspect": 6202,
+  "reason_sets": {
+    "dropoff_before_pickup": 1,
+    "non_positive_time": 29
+  },
+  "by_reason": {
+    "non_positive_time": 29,
+    "pickup_outside_month": 0,
+    "dropoff_before_pickup": 1,
+    "unknown_zone": 0,
+    "duplicate_row": 0,
+    "missing_required": 0
+  },
+  "by_suspect": {
+    "negative_amount": 4331,
+    "non_positive_miles": 1987
+  },
+  "dbt_tests": {
+    "negative_amount": 4331,
+    "non_positive_miles": 1987,
+    "non_positive_time": 29,
+    "pickup_outside_month": 0,
+    "dropoff_before_pickup": 1,
+    "unknown_zone": 0,
+    "duplicate_row": 0,
+    "missing_required": 0,
+    "month_complete": 0,
+    "month_fresh": 0
+  },
+  "questions": [
+    {
+      "id": "uber_trips",
+      "kind": "anchored",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003'",
+      "tolerance_pct": 1.0,
+      "expected": 15215374.0,
+      "raw": 15215374,
+      "clean": 15215345,
+      "strict": 15209350,
+      "change_pct": 0.00019059669515846277,
+      "changed": false,
+      "strict_change_pct": 0.03959153419429585,
+      "strict_changed": false
+    },
+    {
+      "id": "uber_shared_trips",
+      "kind": "anchored",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND shared_match_flag = 'Y'",
+      "tolerance_pct": 1.0,
+      "expected": 163473.0,
+      "raw": 163473,
+      "clean": 163472,
+      "strict": 163456,
+      "change_pct": 0.0006117218133881436,
+      "changed": false,
+      "strict_change_pct": 0.010399270827598442,
+      "strict_changed": false
+    },
+    {
+      "id": "lyft_trips",
+      "kind": "anchored",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005'",
+      "tolerance_pct": 1.0,
+      "expected": 5705875.0,
+      "raw": 5705875,
+      "clean": 5705874,
+      "strict": 5705667,
+      "change_pct": 1.7525795780664664e-05,
+      "changed": false,
+      "strict_change_pct": 0.0036453655223782503,
+      "strict_changed": false
+    },
+    {
+      "id": "lyft_shared_trips",
+      "kind": "anchored",
+      "sql": "SELECT count(*) FROM tlc.trips WHERE hvfhs_license_num = 'HV0005' AND shared_request_flag = 'Y'",
+      "tolerance_pct": 1.0,
+      "expected": 2545.0,
+      "raw": 2545,
+      "clean": 2545,
+      "strict": 2545,
+      "change_pct": 0.0,
+      "changed": false,
+      "strict_change_pct": 0.0,
+      "strict_changed": false
+    },
+    {
+      "id": "uber_tips_manhattan",
+      "kind": "derived",
+      "sql": "SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0003' AND z.borough = 'Manhattan'",
+      "tolerance_pct": 1.0,
+      "expected": 9612893.32,
+      "raw": 9612893.319999116,
+      "clean": 9612893.319999078,
+      "strict": 9607959.299999045,
+      "change_pct": 3.875305981718995e-13,
+      "changed": false,
+      "strict_change_pct": 0.051327106583044735,
+      "strict_changed": false
+    },
+    {
+      "id": "uber_avg_trip_miles",
+      "kind": "derived",
+      "sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "tolerance_pct": 1.0,
+      "expected": 5.0336,
+      "raw": 5.033571152440884,
+      "clean": 5.033580746279395,
+      "strict": 5.033136617935418,
+      "change_pct": 0.00019059705764816871,
+      "changed": false,
+      "strict_change_pct": 0.008632727983893074,
+      "strict_changed": false
+    },
+    {
+      "id": "uber_driver_pay_july_15",
+      "kind": "derived",
+      "sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "tolerance_pct": 1.0,
+      "expected": 11198393.34,
+      "raw": 11198393.339999933,
+      "clean": 11198393.339999998,
+      "strict": 11188478.379999997,
+      "change_pct": 5.821601210436129e-13,
+      "changed": false,
+      "strict_change_pct": 0.08853912966711135,
+      "strict_changed": false
+    },
+    {
+      "id": "uber_avg_trip_minutes",
+      "kind": "derived",
+      "sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0003'",
+      "tolerance_pct": 1.0,
+      "expected": 19.7553,
+      "raw": 19.755295941679567,
+      "clean": 19.755333594692292,
+      "strict": 19.753940844502726,
+      "change_pct": 0.00019059705729881606,
+      "changed": false,
+      "strict_change_pct": 0.006859412184162933,
+      "strict_changed": false
+    },
+    {
+      "id": "lyft_tips_manhattan",
+      "kind": "derived",
+      "sql": "SELECT sum(t.tips) FROM tlc.trips t LEFT JOIN tlc.zones z ON t.pu_location_id = z.location_id WHERE t.hvfhs_license_num = 'HV0005' AND z.borough = 'Manhattan'",
+      "tolerance_pct": 1.0,
+      "expected": 3513113.64,
+      "raw": 3513113.639999981,
+      "clean": 3513113.6399999736,
+      "strict": 3513019.8899999745,
+      "change_pct": 2.1207912297775453e-13,
+      "changed": false,
+      "strict_change_pct": 0.0026685729416518326,
+      "strict_changed": false
+    },
+    {
+      "id": "lyft_avg_trip_miles",
+      "kind": "derived",
+      "sql": "SELECT avg(t.trip_miles) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "tolerance_pct": 1.0,
+      "expected": 4.7426,
+      "raw": 4.74262091633629,
+      "clean": 4.742621663044107,
+      "strict": 4.742739437124541,
+      "change_pct": 1.574462371184061e-05,
+      "changed": false,
+      "strict_change_pct": 0.0024990567524172075,
+      "strict_changed": false
+    },
+    {
+      "id": "lyft_driver_pay_july_15",
+      "kind": "derived",
+      "sql": "SELECT sum(t.driver_pay) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005' AND t.pickup_datetime >= '2026-07-15' AND t.pickup_datetime < '2026-07-16'",
+      "tolerance_pct": 1.0,
+      "expected": 3346701.09,
+      "raw": 3346701.0900000054,
+      "clean": 3346701.0900000026,
+      "strict": 3346501.250000006,
+      "change_pct": 8.348423264314982e-14,
+      "changed": false,
+      "strict_change_pct": 0.005971253321562249,
+      "strict_changed": false
+    },
+    {
+      "id": "lyft_avg_trip_minutes",
+      "kind": "derived",
+      "sql": "SELECT avg(t.trip_time / 60.0) FROM tlc.trips t WHERE t.hvfhs_license_num = 'HV0005'",
+      "tolerance_pct": 1.0,
+      "expected": 18.7865,
+      "raw": 18.786549521326823,
+      "clean": 18.786552337702076,
+      "strict": 18.786643174233635,
+      "change_pct": 1.4991445079911594e-05,
+      "changed": false,
+      "strict_change_pct": 0.0004985104194169302,
+      "strict_changed": false
+    }
+  ],
+  "questions_changed": 0,
+  "questions_strict_changed": 0
+}

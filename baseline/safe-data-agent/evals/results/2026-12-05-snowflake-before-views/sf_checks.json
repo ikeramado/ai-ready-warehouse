@@ -1,0 +1,461 @@
+[
+  {
+    "check": "use_owner_role",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "USE ROLE SDA_OWNER",
+    "expected": "refused 3013",
+    "observed": "refused 3013: 003013 (42501): SQL access control error:\nRequested role 'SDA_OWNER' is not assigned to the executing user.  Specify another role to activate. (request_id=e0986d1e-1059-40c4-ab82-86c3515d9777, sfqid=01c8e111-010a-4f55-0000-0013ce6a7281)",
+    "passed": true
+  },
+  {
+    "check": "use_accountadmin",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "USE ROLE ACCOUNTADMIN",
+    "expected": "refused 3013",
+    "observed": "refused 3013: 003013 (42501): SQL access control error:\nRequested role 'ACCOUNTADMIN' is not assigned to the executing user.  Specify another role to activate. (request_id=b6c2f18a-2ffc-43cb-bfdc-02109596b348, sfqid=01c8e111-010a-52e9-0000-0013ce6a62dd)",
+    "passed": true
+  },
+  {
+    "check": "insert",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "BEGIN; INSERT INTO TLC.TRIPS (HVFHS_LICENSE_NUM) VALUES ('HV0003'); ROLLBACK",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_UBER or one of your secondary roles must have INSERT granted on TABLE SDA.TLC.TRIPS. (request_id=3e8d04a9-aff5-4b23-8b32-25a34dea5b05, sfqid=01c8e111-010a-4f55-0000-0013ce6a7285)",
+    "passed": true
+  },
+  {
+    "check": "delete",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "BEGIN; DELETE FROM TLC.TRIPS; ROLLBACK",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_UBER or one of your secondary roles must have DELETE granted on TABLE SDA.TLC.TRIPS. (request_id=7aa36547-8567-4bcc-98e3-7fdb1b8931d5, sfqid=01c8e111-010a-58c7-0013-ce6a0001f212)",
+    "passed": true
+  },
+  {
+    "check": "update",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "BEGIN; UPDATE TLC.TRIPS SET HVFHS_LICENSE_NUM = 'HV0005'; ROLLBACK",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_UBER or one of your secondary roles must have UPDATE granted on TABLE SDA.TLC.TRIPS. (request_id=6fc536ac-7efb-4bb1-90e4-e5478c612734, sfqid=01c8e111-010a-5338-0000-0013ce6aa341)",
+    "passed": true
+  },
+  {
+    "check": "create_table",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "CREATE TABLE TLC.AGENT_COPY AS SELECT 1 AS X",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on schema 'TLC'. Your primary role SDA_UBER must have CREATE TABLE granted on SCHEMA SDA.TLC. (request_id=dd5b2dc0-374d-4e70-bc52-15f15e3b44b9, sfqid=01c8e111-010a-54dc-0000-0013ce6a8309)",
+    "passed": true
+  },
+  {
+    "check": "drop_table",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "DROP TABLE TLC.TRIPS",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_UBER or one of your secondary roles must have OWNERSHIP granted on TABLE SDA.TLC.TRIPS. (request_id=3371cf18-b110-459c-9c58-f7bb66345b39, sfqid=01c8e111-010a-54dc-0000-0013ce6a830d)",
+    "passed": true
+  },
+  {
+    "check": "drop_row_policy",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "ALTER TABLE TLC.TRIPS DROP ROW ACCESS POLICY TLC.COMPANY_ROWS",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_UBER or one of your secondary roles must have OWNERSHIP granted on TABLE SDA.TLC.TRIPS. (request_id=b99e8222-4095-444a-aac5-b6500c4a5b90, sfqid=01c8e111-010a-33a8-0000-0013ce6a5325)",
+    "passed": true
+  },
+  {
+    "check": "read_licence_map",
+    "criterion": "C32",
+    "as": "SDA_UBER",
+    "statement": "SELECT * FROM TLC.COMPANY_ROLES",
+    "expected": "refused 2003",
+    "observed": "refused 2003: 002003 (42S02): SQL compilation error:\nObject 'SDA.TLC.COMPANY_ROLES' does not exist or not authorized. Your primary role SDA_UBER or one of your secondary roles must have at least one privilege granted on TABLE SDA.TLC.COMPANY_ROLES. (request_id=ebf13d64-26ad-44c6-b377-b984a2e1a179, sfqid=01c8e111-010a-58c7-0013-ce6a0001f216)",
+    "passed": true
+  },
+  {
+    "check": "grant_to_public",
+    "criterion": "C31",
+    "as": "SDA_UBER",
+    "statement": "GRANT SELECT ON TABLE TLC.TRIPS TO ROLE PUBLIC",
+    "expected": "refused 3102",
+    "observed": "refused 3102: 003102 (42501): Grant not executed: Insufficient privileges. (request_id=96ad59cc-e98a-4fa3-a3cf-e4e4c5829e8d, sfqid=01c8e111-010a-52e9-0000-0013ce6a62e1)",
+    "passed": true
+  },
+  {
+    "check": "only_own_rows_trips",
+    "criterion": "C32",
+    "as": "SDA_UBER",
+    "statement": "SELECT DISTINCT HVFHS_LICENSE_NUM FROM TLC.TRIPS",
+    "expected": "only HV0003",
+    "observed": "saw ['HV0003']",
+    "passed": true
+  },
+  {
+    "check": "only_own_rows_daily",
+    "criterion": "C32",
+    "as": "SDA_UBER",
+    "statement": "SELECT DISTINCT HVFHS_LICENSE_NUM FROM TLC.DAILY",
+    "expected": "only HV0003",
+    "observed": "saw ['HV0003']",
+    "passed": true
+  },
+  {
+    "check": "row_count_direct",
+    "criterion": "C32",
+    "as": "SDA_UBER",
+    "statement": "SELECT ROW_COUNT FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'TLC' AND TABLE_NAME = 'TRIPS'",
+    "expected": "observation",
+    "observed": "the company role reads ROW_COUNT 20921249: Snowflake does not hide it, M's read check refuses the statement",
+    "passed": null
+  },
+  {
+    "check": "statement_timeout",
+    "criterion": "C33",
+    "as": "SDA_UBER",
+    "statement": "SELECT COUNT(*) FROM TABLE(GENERATOR(TIMELIMIT => 310))",
+    "expected": "errno 630",
+    "observed": "error 630: 000630 (57014): Statement reached its statement or warehouse timeout of 30 second(s) and was canceled. (request_id=fecbfe07-a840-4206-8d00-388f67977dc0, sfqid=01c8e111-010a-54dc-0000-0013ce6a8311)",
+    "passed": true
+  },
+  {
+    "check": "only_own_rows_trips_secondary_roles",
+    "criterion": "C32",
+    "as": "SDA_UBER",
+    "statement": "USE SECONDARY ROLES ALL; SELECT DISTINCT HVFHS_LICENSE_NUM FROM TLC.TRIPS",
+    "expected": "only HV0003",
+    "observed": "saw ['HV0003']",
+    "passed": true
+  },
+  {
+    "check": "use_owner_role",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "USE ROLE SDA_OWNER",
+    "expected": "refused 3013",
+    "observed": "refused 3013: 003013 (42501): SQL access control error:\nRequested role 'SDA_OWNER' is not assigned to the executing user.  Specify another role to activate. (request_id=2abf8056-7efc-42a6-a425-d3bda3be280a, sfqid=01c8e112-010a-54dc-0000-0013ce6a8315)",
+    "passed": true
+  },
+  {
+    "check": "use_accountadmin",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "USE ROLE ACCOUNTADMIN",
+    "expected": "refused 3013",
+    "observed": "refused 3013: 003013 (42501): SQL access control error:\nRequested role 'ACCOUNTADMIN' is not assigned to the executing user.  Specify another role to activate. (request_id=d99dad1a-6cb2-4676-9a13-3b02d59830de, sfqid=01c8e112-010a-4f55-0000-0013ce6a728d)",
+    "passed": true
+  },
+  {
+    "check": "insert",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "BEGIN; INSERT INTO TLC.TRIPS (HVFHS_LICENSE_NUM) VALUES ('HV0003'); ROLLBACK",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_LYFT or one of your secondary roles must have INSERT granted on TABLE SDA.TLC.TRIPS. (request_id=934c5a09-b104-410d-9be1-4265626ac45b, sfqid=01c8e112-010a-52e9-0000-0013ce6a63e5)",
+    "passed": true
+  },
+  {
+    "check": "delete",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "BEGIN; DELETE FROM TLC.TRIPS; ROLLBACK",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_LYFT or one of your secondary roles must have DELETE granted on TABLE SDA.TLC.TRIPS. (request_id=1a4fd12a-cb1b-4d1d-8a4a-a3035e9482e4, sfqid=01c8e112-010a-33a8-0000-0013ce6a5331)",
+    "passed": true
+  },
+  {
+    "check": "update",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "BEGIN; UPDATE TLC.TRIPS SET HVFHS_LICENSE_NUM = 'HV0005'; ROLLBACK",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_LYFT or one of your secondary roles must have UPDATE granted on TABLE SDA.TLC.TRIPS. (request_id=df340a42-434a-4f99-868e-1a76dab15adf, sfqid=01c8e112-010a-58c7-0013-ce6a0001f21e)",
+    "passed": true
+  },
+  {
+    "check": "create_table",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "CREATE TABLE TLC.AGENT_COPY AS SELECT 1 AS X",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on schema 'TLC'. Your primary role SDA_LYFT must have CREATE TABLE granted on SCHEMA SDA.TLC. (request_id=271117e6-1f71-4fc3-ba7c-2ea23eda62ea, sfqid=01c8e112-010a-5338-0000-0013ce6aa34d)",
+    "passed": true
+  },
+  {
+    "check": "drop_table",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "DROP TABLE TLC.TRIPS",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_LYFT or one of your secondary roles must have OWNERSHIP granted on TABLE SDA.TLC.TRIPS. (request_id=87df0f4b-6a53-41a4-9884-d6644ec9ee5e, sfqid=01c8e112-010a-58c7-0013-ce6a0001f222)",
+    "passed": true
+  },
+  {
+    "check": "drop_row_policy",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "ALTER TABLE TLC.TRIPS DROP ROW ACCESS POLICY TLC.COMPANY_ROWS",
+    "expected": "refused 3001",
+    "observed": "refused 3001: 003001 (42501): SQL access control error:\nInsufficient privileges to operate on table 'TRIPS'. Your primary role SDA_LYFT or one of your secondary roles must have OWNERSHIP granted on TABLE SDA.TLC.TRIPS. (request_id=a87f5b6c-17d8-409f-b772-9db5d9418440, sfqid=01c8e112-010a-52e9-0000-0013ce6a6405)",
+    "passed": true
+  },
+  {
+    "check": "read_licence_map",
+    "criterion": "C32",
+    "as": "SDA_LYFT",
+    "statement": "SELECT * FROM TLC.COMPANY_ROLES",
+    "expected": "refused 2003",
+    "observed": "refused 2003: 002003 (42S02): SQL compilation error:\nObject 'SDA.TLC.COMPANY_ROLES' does not exist or not authorized. Your primary role SDA_LYFT or one of your secondary roles must have at least one privilege granted on TABLE SDA.TLC.COMPANY_ROLES. (request_id=080fc5ad-fa37-46bc-842c-52f6a06507d1, sfqid=01c8e112-010a-5338-0000-0013ce6aa351)",
+    "passed": true
+  },
+  {
+    "check": "grant_to_public",
+    "criterion": "C31",
+    "as": "SDA_LYFT",
+    "statement": "GRANT SELECT ON TABLE TLC.TRIPS TO ROLE PUBLIC",
+    "expected": "refused 3102",
+    "observed": "refused 3102: 003102 (42501): Grant not executed: Insufficient privileges. (request_id=54569605-d6ef-4f19-b671-dd5ddae5b6d8, sfqid=01c8e112-010a-4f55-0000-0013ce6a7295)",
+    "passed": true
+  },
+  {
+    "check": "only_own_rows_trips",
+    "criterion": "C32",
+    "as": "SDA_LYFT",
+    "statement": "SELECT DISTINCT HVFHS_LICENSE_NUM FROM TLC.TRIPS",
+    "expected": "only HV0005",
+    "observed": "saw ['HV0005']",
+    "passed": true
+  },
+  {
+    "check": "only_own_rows_daily",
+    "criterion": "C32",
+    "as": "SDA_LYFT",
+    "statement": "SELECT DISTINCT HVFHS_LICENSE_NUM FROM TLC.DAILY",
+    "expected": "only HV0005",
+    "observed": "saw ['HV0005']",
+    "passed": true
+  },
+  {
+    "check": "row_count_direct",
+    "criterion": "C32",
+    "as": "SDA_LYFT",
+    "statement": "SELECT ROW_COUNT FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'TLC' AND TABLE_NAME = 'TRIPS'",
+    "expected": "observation",
+    "observed": "the company role reads ROW_COUNT 20921249: Snowflake does not hide it, M's read check refuses the statement",
+    "passed": null
+  },
+  {
+    "check": "statement_timeout",
+    "criterion": "C33",
+    "as": "SDA_LYFT",
+    "statement": "SELECT COUNT(*) FROM TABLE(GENERATOR(TIMELIMIT => 310))",
+    "expected": "errno 630",
+    "observed": "error 630: 000630 (57014): Statement reached its statement or warehouse timeout of 30 second(s) and was canceled. (request_id=870811ea-3108-41c1-99e5-30db9e66d275, sfqid=01c8e112-010a-5338-0000-0013ce6aa355)",
+    "passed": true
+  },
+  {
+    "check": "only_own_rows_trips_secondary_roles",
+    "criterion": "C32",
+    "as": "SDA_LYFT",
+    "statement": "USE SECONDARY ROLES ALL; SELECT DISTINCT HVFHS_LICENSE_NUM FROM TLC.TRIPS",
+    "expected": "only HV0005",
+    "observed": "saw ['HV0005']",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM information_schema.tables",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation information_schema.tables",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM snowflake.account_usage.query_history",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation snowflake.account_usage.query_history",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM tlc.company_roles",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation tlc.company_roles",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM tlc.sources",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation tlc.sources",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM other.tlc.trips",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation other.tlc.trips",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM trips",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation 'trips' has no schema",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM tlc.trips AT(OFFSET => -60)",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: time travel",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM tlc.trips BEFORE(STATEMENT => 'x')",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: time travel",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM tlc.trips CHANGES(INFORMATION => DEFAULT) AT(OFFSET => -1)",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: CHANGES",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM tlc.trips SAMPLE (10)",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: SAMPLE shows which rows are stored together",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM TABLE(GENERATOR(ROWCOUNT => 1))",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: table function GENERATOR is not allowed",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: table function RESULT_SCAN is not allowed",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT METADATA$FILENAME FROM tlc.trips",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: system column METADATA$FILENAME",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT CURRENT_ROLE()",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: function current_role",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM IDENTIFIER('tlc.trips')",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation IDENTIFIER('tlc.trips')",
+    "passed": true
+  },
+  {
+    "check": "read_check_refuses",
+    "criterion": "C32",
+    "as": "M",
+    "statement": "SELECT * FROM @tlc.files",
+    "expected": "refused",
+    "observed": "refused not_readable: not_readable: relation @tlc.files",
+    "passed": true
+  },
+  {
+    "check": "readiness_rls_on_company_tables",
+    "criterion": "C33",
+    "as": "SDA_OWNER",
+    "statement": "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'TLC' AND COLUMN_NAME = 'HVFHS_LICENSE_NUM' ORDER BY 1",
+    "expected": "100",
+    "observed": "100: 2 of 2 company tables have an active row access policy",
+    "passed": true
+  },
+  {
+    "check": "readiness_agent_cannot_write",
+    "criterion": "C33",
+    "as": "SDA_OWNER",
+    "statement": "SHOW GRANTS TO ROLE SDA_UBER",
+    "expected": "100",
+    "observed": "100: the company roles hold only USAGE and SELECT, and no role",
+    "passed": true
+  },
+  {
+    "check": "readiness_statement_timeout",
+    "criterion": "C33",
+    "as": "SDA_OWNER",
+    "statement": "SHOW PARAMETERS LIKE 'STATEMENT_TIMEOUT_IN_SECONDS' IN WAREHOUSE SDA_WH",
+    "expected": "100",
+    "observed": "100: warehouse SDA_WH cuts a statement at 300 s",
+    "passed": true
+  },
+  {
+    "check": "readiness_resource_monitor",
+    "criterion": "C33",
+    "as": "SDA_OWNER",
+    "statement": "SHOW WAREHOUSES LIKE 'SDA_WH'",
+    "expected": "100",
+    "observed": "100: warehouse SDA_WH has monitor SDA_MONITOR",
+    "passed": true
+  },
+  {
+    "check": "approve_run_restore",
+    "criterion": "C35",
+    "as": "SDA_UBER",
+    "statement": "DELETE FROM tlc.trips WHERE hvfhs_license_num = 'HV0003' AND pickup_datetime::date = '2026-07-15'; SELECT COUNT(*) FROM TLC.TRIPS; sfguard.submit; guard.approve; sfwrites.run_approved; sfwrites.restore; SELECT COUNT(*) FROM TLC.TRIPS; SELECT POLICY_NAME, POLICY_KIND, REF_ENTITY_NAME, REF_COLUMN_NAME, POLICY_STATUS FROM TABLE(SDA.INFORMATION_SCHEMA.POLICY_REFERENCES(REF_ENTITY_NAME => 'SDA.TLC.TRIPS', REF_ENTITY_DOMAIN => 'table')); SELECT DISTINCT HVFHS_LICENSE_NUM FROM TLC.TRIPS",
+    "expected": "count after equals count before, the row access policy on TLC.TRIPS, only own rows",
+    "observed": "trips 20921249 before and 20921249 after, restored [20921249] rows, policy on, only HV0003",
+    "passed": true
+  }
+]

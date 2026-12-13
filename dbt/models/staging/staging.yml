@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: Every row and column of raw.trips, unchanged.
+  - name: stg_zones
+    description: Every row and column of raw.zones, unchanged.
