@@ -1,6 +1,7 @@
 """Every number in README.md and docs/results.md is recomputed from the file linked beside it."""
 
 import copy
+import html
 import json
 import posixpath
 import re
@@ -8,6 +9,7 @@ import unicodedata
 from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
+from xml.etree import ElementTree
 
 import pytest
 import yaml
@@ -549,6 +551,24 @@ def resolved(text: str) -> list[str]:
     return [posixpath.normpath(posixpath.join("docs", link)) for link in LINK.findall(text)]
 
 
+IMAGE = re.compile(r'<img src="([^"<>]*)" width="100%" alt="([^"<>]*)">')
+RECEIPTS = [f"docs/receipts/{name}.svg" for name in ("question", "cost", "migration")]
+
+
+def receipt_images() -> dict[str, str]:
+    """Each receipt's `desc`, which is what its `alt` in the README has to say."""
+    return {
+        path: ElementTree.parse(ROOT / path).findtext("{http://www.w3.org/2000/svg}desc")
+        for path in RECEIPTS
+    }
+
+
+def allowed_image(text: str, images: dict[str, str]) -> bool:
+    """Whether the whole block is one `<img>` of a receipt, with the receipt's own words."""
+    tag = IMAGE.fullmatch(text)
+    return bool(tag) and tag[1] in images and html.unescape(tag[2]) == images[tag[1]]
+
+
 def check(
     readme: str,
     sources: dict,
@@ -556,6 +576,7 @@ def check(
     phrases: list[str] = ALLOWED_PHRASES,
     base: str = "",  # the document's folder, where its relative links start
     markers: dict[str, re.Pattern] | None = None,  # by section, allowed at a block's start
+    images: dict[str, str] | None = None,  # by src, the alt of an image left out; none by default
 ) -> list[str]:
     problems, rendered = [], []
     for figure in figures:
@@ -570,6 +591,8 @@ def check(
         rendered.append((figure, text, pattern))
     found = set()
     for block in blocks(readme):
+        if allowed_image(block.text, images or {}):
+            continue
         covered = [m.span() for m in NOT_PROSE.finditer(block.text)]
         marker = markers.get(block.section) if markers else None
         if marker and (start := marker.match(block.text)):
@@ -1283,7 +1306,14 @@ def client_sources() -> dict:
 
 
 def client_check(text: str, sources: dict) -> list[str]:
-    return check(text, sources, CLIENT_FIGURES, CLIENT_PHRASES, markers=CLIENT_MARKERS)
+    return check(
+        text,
+        sources,
+        CLIENT_FIGURES,
+        CLIENT_PHRASES,
+        markers=CLIENT_MARKERS,
+        images=receipt_images(),
+    )
 
 
 def test_client_title_and_headings(client):
